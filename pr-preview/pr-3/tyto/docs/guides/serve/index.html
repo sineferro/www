@@ -1,0 +1,1102 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Serve a node | Sine Ferro</title><link rel="canonical" href="https://www.sineferro.dev/pr-preview/pr-3/tyto/docs/guides/serve/"/><link rel="sitemap" href="/pr-preview/pr-3/sitemap-index.xml"/><link rel="shortcut icon" href="/pr-preview/pr-3/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Serve a node"/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.sineferro.dev/pr-preview/pr-3/tyto/docs/guides/serve/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:site_name" content="Sine Ferro"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:image" content="https://www.sineferro.dev/social.png"/><meta property="og:image:alt" content="Sine Ferro: Break the hardware you don’t have"/><meta name="robots" content="noindex"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-3/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-3/_astro/common.CYhs6AQu.css"><script type="module" src="/pr-preview/pr-3/_astro/page.DAczVPFL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-3/" class="site-title sl-flex" data-astro-cid-6rvad3va><img class="light:sl-hidden print:hidden" alt src="/pr-preview/pr-3/_astro/mark-dark.Cj_8xD_j.svg" width="50" height="39" data-astro-cid-6rvad3va><img class="dark:sl-hidden print:block" alt src="/pr-preview/pr-3/_astro/mark-light.CaurTnH-.svg" width="50" height="39" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Sine Ferro</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-3/_astro/Search.astro_astro_type_script_index_0_lang.K6Cebu48.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-3/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1oy18dm" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>About tyto</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/concepts/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Concepts</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/test-a-tool/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Test a tool against a node</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/serve/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Serve a node</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/operator/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Drive a node with the operator API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/ipmi/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Use IPMI over LAN</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/host-vm/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Run a computer&#39;s host in a virtual machine</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/host-program/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Run a program as a host&#39;s software</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/emulate/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Run a BMC from its firmware image</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/scenarios/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Write a scenario</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/run-scenarios/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Run tests</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/characterize/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Characterize a machine, start to finish</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/compare/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Compare what is served with what was captured</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/guides/add-a-capability/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Add a capability</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CLI reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/reference/config/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/reference/exit-codes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exit codes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/reference/glossary/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Glossary</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/reference/operator-api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Operator API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/reference/roost-check/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The roost check</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Design</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/design-decisions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Design decisions</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/architecture/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Architecture</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/data-path/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The data path</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/implementation-notes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How it works, and why this way</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/bounds/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bounds</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/development/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Development</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-3/tyto/docs/security/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Security</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-3/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-a-node-needs" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What a node needs</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#replay-a-sanitized-capture" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Replay a sanitized capture</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#model-a-machine-from-a-roost" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Model a machine from a roost</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#secure-boot" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Secure Boot</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#serve-a-scenarios-start" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Serve a scenario’s start</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#run-a-program-as-the-hosts-software" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Run a program as the host’s software</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#run-the-host-in-a-virtual-machine" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Run the host in a virtual machine</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-guests-identity-and-disks" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The guest’s identity and disks</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-guests-network" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The guest’s network</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-guests-pcie-slots" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The guest’s PCIe slots</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-pci-layout-in-the-guest" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The PCI layout, in the guest</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-state-of-the-machine-in-the-guest" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The state of the machine, in the guest</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#cables-and-virtual-media" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Cables and virtual media</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#run-the-bmc-from-its-firmware-image" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Run the BMC from its firmware image</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-an-emulated-bmc-serves" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What an emulated BMC serves</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-host-of-an-emulated-bmc" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The host of an emulated BMC</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#probe-an-image-first" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Probe an image first</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#choose-a-machine-or-platform" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Choose a machine or platform</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#read-the-runs-validity" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Read the run’s validity</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#where-a-value-came-from" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Where a value came from</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-operator-listener-and-stopping" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The operator listener and stopping</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#serve-the-operator-api-over-tls" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Serve the operator API over TLS</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#files-that-change-while-the-node-runs" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Files that change while the node runs</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-3/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-a-node-needs" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What a node needs</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#replay-a-sanitized-capture" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Replay a sanitized capture</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#model-a-machine-from-a-roost" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Model a machine from a roost</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#secure-boot" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Secure Boot</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#serve-a-scenarios-start" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Serve a scenario’s start</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#run-a-program-as-the-hosts-software" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Run a program as the host’s software</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#run-the-host-in-a-virtual-machine" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Run the host in a virtual machine</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-guests-identity-and-disks" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The guest’s identity and disks</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-guests-network" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The guest’s network</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-guests-pcie-slots" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The guest’s PCIe slots</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-pci-layout-in-the-guest" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The PCI layout, in the guest</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-state-of-the-machine-in-the-guest" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The state of the machine, in the guest</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#cables-and-virtual-media" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Cables and virtual media</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#run-the-bmc-from-its-firmware-image" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Run the BMC from its firmware image</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-an-emulated-bmc-serves" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What an emulated BMC serves</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-host-of-an-emulated-bmc" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The host of an emulated BMC</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#probe-an-image-first" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Probe an image first</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#choose-a-machine-or-platform" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Choose a machine or platform</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#read-the-runs-validity" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Read the run’s validity</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#where-a-value-came-from" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Where a value came from</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-operator-listener-and-stopping" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The operator listener and stopping</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#serve-the-operator-api-over-tls" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Serve the operator API over TLS</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#files-that-change-while-the-node-runs" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Files that change while the node runs</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-3/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><nav aria-label="Breadcrumbs" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-3/" data-astro-cid-vx4iavld>Sine Ferro</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-3/tyto/" data-astro-cid-vx4iavld>tyto</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-3/tyto/docs/" data-astro-cid-vx4iavld>Docs</a></li><li data-astro-cid-vx4iavld>Guides</li><li aria-current="page" data-astro-cid-vx4iavld>Serve a node</li></ol></nav><h1 id="_top" data-astro-cid-bebwqqxs>Serve a node</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p><code dir="auto">tyto serve</code> starts a simulated node: a Redfish endpoint over HTTPS for the tool under test, <a href="/pr-preview/pr-3/tyto/docs/guides/ipmi/">IPMI over LAN</a>
+where the platform has it, and an operator API on a separate listener for you. This guide starts a node from a sanitized
+capture, then from a platform tree that models the machine, shows how to read what the run tells you about itself, and
+stops it. To drive the node, read <a href="/pr-preview/pr-3/tyto/docs/guides/operator/">Drive a node with the operator API</a>, and to test a tool against it,
+<a href="/pr-preview/pr-3/tyto/docs/guides/test-a-tool/">Test a tool against a node</a>. Every flag is in <a href="/pr-preview/pr-3/tyto/docs/reference/cli/">CLI reference</a> and
+<a href="/pr-preview/pr-3/tyto/docs/reference/config/">Settings</a>.</p>
+<p>Build tyto first, from the repository root, with <code dir="auto">go build</code>. The commands below run <code dir="auto">tyto</code> from your path.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-a-node-needs">What a node needs</h2><a class="sl-anchor-link" href="#what-a-node-needs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What a node needs”</span></a></div>
+<ul>
+<li><strong>Accounts.</strong> The file <code dir="auto">--accounts</code> names holds one <code dir="auto">user:password:role</code> line per account. Keep it at mode 0600: <code dir="auto">serve</code>
+refuses <a href="/pr-preview/pr-3/tyto/docs/security/#boundaries">a file of credentials</a> that its group or others can read or write. With no file,
+tyto generates one Administrator and writes its password only to the file <code dir="auto">--inventory</code> names. That file is whole before
+<code dir="auto">serve</code> prints an address; where it cannot be written, <code dir="auto">serve</code> exits 2. A node whose BMC is
+<a href="#run-the-bmc-from-its-firmware-image">emulated</a> generates none: its firmware has its own.</li>
+<li><strong>An operator token.</strong> <code dir="auto">TYTO_ADMIN_TOKEN</code> gives it, or the file that <code dir="auto">--admin-token-file</code> names, but not both. It holds at
+least 16 bytes, white space at its end not counted, and is read from neither the command line nor the settings file.
+Without it, where <code dir="auto">--admin-addr</code> is a loopback address written as one (<code dir="auto">127.0.0.1</code>, the default,
+or <code dir="auto">::1</code>; not a name) or <code dir="auto">unix:&lt;path&gt;</code>, <code dir="auto">serve</code> draws a token from the system’s random source and prints it once on
+standard output, as <code dir="auto">token &lt;value&gt;</code> after the addresses; it is in no log, status or file that <code dir="auto">serve</code> writes, but
+whoever reads that output, or a file it is redirected to, has it. On any other address <code dir="auto">serve</code> exits 2 without it.</li>
+<li><strong>Something to serve.</strong> <code dir="auto">--replay</code> names a sanitized capture directory, or <code dir="auto">--platform</code> names a platform tree of the
+roost <code dir="auto">--roost</code> names.</li>
+</ul>
+<p>The examples use these, and the test roost, <code dir="auto">testing/roost/</code>, which holds no capture of a real machine:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/pr-preview/pr-3/_astro/ec.w36nc.css"><script type="module" src="/pr-preview/pr-3/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">(umask 077; echo 'admin:example-password-1:Administrator' &gt; accounts)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">export TYTO_ADMIN_TOKEN=$(head -c 24 /dev/urandom | base64)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="(umask 077; echo &#x27;admin:example-password-1:Administrator&#x27; > accounts)export TYTO_ADMIN_TOKEN=$(head -c 24 /dev/urandom | base64)"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="replay-a-sanitized-capture">Replay a sanitized capture</h2><a class="sl-anchor-link" href="#replay-a-sanitized-capture"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Replay a sanitized capture”</span></a></div>
+<p><code dir="auto">--replay</code> serves a capture directory as it was taken: each part is answered by the controller that answered it, and a
+write is refused as the family refuses it and changes nothing. A capture that still carries its <code dir="auto">UNSANITIZED</code> marker is
+refused with exit 4.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve --replay ~/roosts/lab/captures/sanitized/lab1-20261208T130052Z --roost ~/roosts/lab \</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">--accounts accounts --addr 127.0.0.1:8443 --admin-addr 127.0.0.1:9443</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve --replay ~/roosts/lab/captures/sanitized/lab1-20261208T130052Z --roost ~/roosts/lab \    --accounts accounts --addr 127.0.0.1:8443 --admin-addr 127.0.0.1:9443"><div></div></button></div></figure></div>
+<p><code dir="auto">serve</code> prints the addresses it listens on, then runs until it is stopped:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">redfish 127.0.0.1:8443</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">admin 127.0.0.1:9443</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="redfish 127.0.0.1:8443admin 127.0.0.1:9443"><div></div></button></div></figure></div>
+<p>Where the platform serves IPMI over LAN, at any of its bundles, a third line names its UDP address. <code dir="auto">--ipmi-addr</code> sets it,
+<code dir="auto">:8623</code> by default, every interface. With <code dir="auto">--ipmi-addr 127.0.0.1:8623</code> the line is:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ipmi 127.0.0.1:8623</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ipmi 127.0.0.1:8623"><div></div></button></div></figure></div>
+<p><a href="/pr-preview/pr-3/tyto/docs/guides/ipmi/">The IPMI guide</a> says how to reach it, as which user, and what it answers.</p>
+<p>The family of the node is the one the capture records. Name another with <code dir="auto">--family</code>, which a capture that records none
+needs. <code dir="auto">--roost</code> lets the roost’s own families load beside tyto’s. A capture is made with <a href="/pr-preview/pr-3/roost/docs/guides/capture/">capture.md</a>;
+it is safe to serve once <code dir="auto">tyto capture verify</code> exits 0 on it.</p>
+<p>A replay changes nothing a client writes. To let a client’s <code dir="auto">PATCH</code> of a captured resource stick, pass
+<code dir="auto">--replay-writes=pin</code>: the value is stored as an operator pin and reads back as written until you clear it. A pin is
+a stand-in, and the run’s status lists it.</p>
+<p>Point the tool under test at the first address, with an account of the file:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -sk -u admin:example-password-1 https://127.0.0.1:8443/redfish/v1/Systems</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -sk -u admin:example-password-1 https://127.0.0.1:8443/redfish/v1/Systems"><div></div></button></div></figure></div>
+<p>The certificate is made for the run, so a client must be told to trust it or to skip the check, as <code dir="auto">-k</code> does here.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="model-a-machine-from-a-roost">Model a machine from a roost</h2><a class="sl-anchor-link" href="#model-a-machine-from-a-roost"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Model a machine from a roost”</span></a></div>
+<p>A replay answers as the capture did and never moves. A <strong>platform tree</strong> of a roost models the machine behind the
+controller: its power, boot progress, firmware levels and controllers move as the tree states, and the operator can
+press its buttons. Name the tree with <code dir="auto">--platform</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve --roost testing/roost --platform boot --accounts accounts</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve --roost testing/roost --platform boot --accounts accounts"><div></div></button></div></figure></div>
+<p>The tree’s set names the capture it is served from, so <code dir="auto">--platform</code> alone serves the tree’s own capture. Add
+<code dir="auto">--replay DIR</code> to model another capture on the tree. The capture must fit the tree, and <code dir="auto">serve</code> refuses one that does
+not, with exit 4; <a href="/pr-preview/pr-3/roost/docs/reference/roost/">roost.md</a> says what a tree requires of it.</p>
+<p>A modelled node serves the same Redfish surface, with the machine’s state bound into the answers, and IPMI over LAN
+where its platform states it. A client that powers the system off sees it go off, after the delay the model gives. The
+operator API gains the machine’s acts, the controllers’ resets and lockdown, and snapshot and restore. A model is not
+served with <code dir="auto">--replay-writes=pin</code>.</p>
+<p>What a client may change beyond the machine’s power and boot is what the tree’s sets switch on
+(<a href="/pr-preview/pr-3/roost/docs/reference/capabilities/">capabilities.md</a>): firmware updates, staged BIOS settings, writes that do machine acts,
+event subscriptions and the event stream, a replaced certificate, the certificates of a collection and attested parts.
+A client may also write the account policy and the session timeout (<a href="/pr-preview/pr-3/tyto/docs/guides/operator/#accounts-and-sessions">Drive a node with the operator API</a>).</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="secure-boot">Secure Boot</h3><a class="sl-anchor-link" href="#secure-boot"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Secure Boot”</span></a></div>
+<p>A tree shows Secure Boot by three things: the choice of a part that <code dir="auto">SecureBootEnable</code> sets, with the resets that it waits
+for; the <code dir="auto">certificates</code> of the databases, the platform key’s with a choice of its own; and <code dir="auto">stated</code> rows that show both in
+words. The invented card of the test roost has them, and its scenario <code dir="auto">secure-boot</code> is what a client sends:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve --roost testing/roost --platform card --accounts accounts</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve --roost testing/roost --platform card --accounts accounts"><div></div></button></div></figure></div>
+<p>The card’s <code dir="auto">SecureBootCurrentBoot</code> reads <code dir="auto">Enabled</code> once both choices are in effect, and <code dir="auto">Disabled</code> without a platform key,
+whatever a client enabled. That is all that the certificates do. tyto checks no signature, no date and no chain by them, and
+starts an unsigned image as it does a signed one. The computer’s virtual machine or program is not given them: its firmware
+starts what it finds, with Secure Boot shown as enabled or not.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="serve-a-scenarios-start">Serve a scenario’s start</h2><a class="sl-anchor-link" href="#serve-a-scenarios-start"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Serve a scenario’s start”</span></a></div>
+<p>A scenario names where its machine starts. <code dir="auto">--scenario</code> serves a node there, so a tool under test meets the level a
+scenario would have begun on:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve --roost testing/roost --scenario relevel-fresh --machine levels --accounts accounts</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve --roost testing/roost --scenario relevel-fresh --machine levels --accounts accounts"><div></div></button></div></figure></div>
+<p>The machine is the one the scenario applies to (its <code dir="auto">needs</code> and <code dir="auto">roles</code>); <code dir="auto">--machine</code> names it, and may be left out
+when the scenario applies to one machine only. Applying here is <code dir="auto">needs</code> and <code dir="auto">roles</code> alone: the scenario’s <code dir="auto">require</code> is
+not judged, so a machine the harness would pass over for its <code dir="auto">require</code> still counts. The bundle is the machine’s own
+entry in the scenario’s <code dir="auto">machines</code>, else
+the scenario’s <code dir="auto">start</code>, else the tree’s only bundle. The node serves that bundle’s own capture of the machine, as
+<code dir="auto">--platform</code> and <code dir="auto">--bundle</code> would. A scenario’s steps are not run, but its <code dir="auto">schedule</code> is: the node is loaded with it
+before it is announced, so an
+<code dir="auto">after: 0s</code> entry has been made when a client first connects, and the others fall due on the node clock (wall time,
+unless you advance or rescale it). Every node of <code dir="auto">--count</code> has it. A node that refuses an entry ends the start with
+exit 4. The flag excludes <code dir="auto">--replay</code>, <code dir="auto">--platform</code>, <code dir="auto">--bundle</code>
+and <code dir="auto">--family</code>, and <code dir="auto">--machine</code> needs <code dir="auto">--scenario</code>. <code dir="auto">serve</code> refuses, with exit 2, a scenario the roost lacks, a machine it
+does not apply to, several machines and none named, and a tree of several bundles that the scenario gives no start; and,
+with exit 4, a scenario that does not read and a start its tree lacks. The node takes the <code dir="auto">level</code> act as a node served
+with <code dir="auto">--platform</code> does: it moves to the new bundle’s own capture. A machine with no tree has no such act.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="run-a-program-as-the-hosts-software">Run a program as the host’s software</h2><a class="sl-anchor-link" href="#run-a-program-as-the-hosts-software"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Run a program as the host’s software”</span></a></div>
+<p><code dir="auto">--host-program FILE</code> has a modelled node run a program of yours as the software of the computer’s host, from boot complete until
+the host goes down. <a href="/pr-preview/pr-3/tyto/docs/guides/host-program/">Run a program as a host’s software</a> has the rules. It excludes a <code dir="auto">--vm</code> file that gives <code dir="auto">qemu</code>; with
+<code dir="auto">--emulate</code>, whose file then gives <code dir="auto">emulator</code> alone, it runs beside the emulated controller.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="run-the-host-in-a-virtual-machine">Run the host in a virtual machine</h2><a class="sl-anchor-link" href="#run-the-host-in-a-virtual-machine"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Run the host in a virtual machine”</span></a></div>
+<p><a href="/pr-preview/pr-3/tyto/docs/guides/host-vm/">Run a computer’s host in a virtual machine</a> is the walk-through; this is the reference.</p>
+<p>By default the computer a modelled node’s BMC powers boots by the machine’s own timers: its POST, its OS and its answers
+to a graceful shutdown are the platform’s figures, and no guest is there. <code dir="auto">--vm FILE</code> has the node run that computer’s host
+as a virtual machine, a process of QEMU that the node starts when the computer is powered on and ends when it is powered
+off, so that a tool under test powers on, resets and shuts down something that boots. The computer’s power, its
+POST and its boot progress are still the machine’s: the guest is what the OS answers with, and what it does of its own
+accord (turn itself off, reset) the machine takes as the computer’s own act.</p>
+<p>The guest’s console is the computer’s console: what the guest writes, firmware included, is what serial over LAN and the
+operator’s console read, and what a client types goes to the guest. The machine holds the last 64 KiB of the output. Of
+what is typed, no more than 4 KiB waits for a guest that does not read it: what is typed past that is lost, though the client
+is told that it was taken, as a serial port loses what its host has no room for. A power loss or reset drops what the guest
+has not read, so none of it is typed at the next boot. The operator’s <code dir="auto">machine-console-write</code> is refused with 409, and
+<code dir="auto">machine-console</code> has nothing to give, as the guest reads what is typed itself.</p>
+<p>The console is the guest’s first serial port, <code dir="auto">ttyS0</code>, unless the platform’s host states <code dir="auto">consolePort: ttyS1</code> (see
+<a href="/pr-preview/pr-3/roost/docs/reference/roost/#hardwareyaml">hardware.yaml</a>). The guest has both, and the other leads nowhere. An operating system
+has to have its console on that port (<code dir="auto">console=ttyS1</code> on a Linux kernel’s command line), or serial over LAN shows the
+firmware’s text alone.</p>
+<p>The POST walks its states by the node’s clock up to the last one before boot complete, and waits there: the boot is
+complete when the guest’s firmware hands over to a boot entry that is a disk, a network or a medium. A firmware that reports
+no bootable entry, or that starts its own shell, leaves the host at the platform’s no-boot state where it names one, until
+you pick an entry there that it hands over to; a setup or boot menu is neither. A guest that resets begins the POST again. The
+<code dir="auto">post-hang</code> fault stops the guest while it stands, at the state it names or at the handover if that is sooner. Clearing it, or
+moving it to a state that the POST has passed, lets the guest go on and the boot complete.</p>
+<p>A boot order that you write is given to the guest’s firmware at its next boot, and one that the guest writes is shown once it
+reboots or goes off. An entry stands for a boot option by the device that its path names. The entry that an operating system
+makes for itself at its installation names a partition and a file, and so no device: it is no disk’s. A written order that
+starts with a disk puts the disk’s own entry, and the others it names, ahead of the operating system’s, and an order in which
+the operating system’s entry comes first is shown by the devices that follow it. A boot override changes no order: it is the
+firmware’s next boot (<code dir="auto">BootNext</code>) of each boot that it is for, in place of one that the guest asked for itself.</p>
+<p>A host that is killed while its firmware rearranges a full variable store can leave one that neither the firmware nor the node can
+read. The guest then stops before its first console output, and the next start of the node is refused for its variables. Remove
+<code dir="auto">vars.fd</code> from the node’s directory and start again: the node makes a new one from the template. The boot entries that the guest
+made, and its other variables, go with the old file; its disks do not.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">$ cat vm.yaml</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">qemu: /opt/qemu/bin/qemu-system-x86_64</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">directory: vms</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">$ tyto serve --roost testing/roost --platform boot --accounts accounts --vm vm.yaml</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ cat vm.yamlqemu: /opt/qemu/bin/qemu-system-x86_64directory: vms$ tyto serve --roost testing/roost --platform boot --accounts accounts --vm vm.yaml"><div></div></button></div></figure></div>
+<p>The file is YAML, and an unknown key is refused:</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">qemu</code></td>
+<td>the program: a path, or a name looked up on the path of programs; required. A script may stand in for it if it ends in <code dir="auto">exec</code> of the program: a tyto that is killed takes its own child with it and no process under that, so a script that runs the program as a command would leave it running</td>
+</tr>
+<tr>
+<td><code dir="auto">code</code> and <code dir="auto">vars</code></td>
+<td>the firmware’s code image and its variables’ template, both or neither; by default <code dir="auto">../share/qemu/edk2-x86_64-code.fd</code> and <code dir="auto">../share/qemu/edk2-i386-vars.fd</code> beside the program</td>
+</tr>
+<tr>
+<td><code dir="auto">memory</code></td>
+<td>MiB of memory, 2048 by default</td>
+</tr>
+<tr>
+<td><code dir="auto">processors</code></td>
+<td>how many, 2 by default</td>
+</tr>
+<tr>
+<td><code dir="auto">disk</code></td>
+<td>MiB of each disk file the node makes, 1024 by default; at most 1048576</td>
+</tr>
+<tr>
+<td><code dir="auto">accelerator</code></td>
+<td><code dir="auto">kvm</code> or <code dir="auto">tcg</code>, which is software emulation and slower; left out, the program takes KVM on Linux, or HVF on macOS, where it can, and <code dir="auto">tcg</code> where it cannot. With <code dir="auto">kvm</code> it never falls back: the start is refused where you cannot open <code dir="auto">/dev/kvm</code> for reading and writing</td>
+</tr>
+<tr>
+<td><code dir="auto">directory</code></td>
+<td>where the node keeps its files; required</td>
+</tr>
+<tr>
+<td><code dir="auto">network</code></td>
+<td>where the first network card leads, a mapping (<a href="#the-guests-network">below</a>); left out, nowhere</td>
+</tr>
+<tr>
+<td><code dir="auto">cards</code></td>
+<td>where each network card leads and its speed, a mapping in place of <code dir="auto">network</code> (<a href="#each-card-of-its-own">below</a>)</td>
+</tr>
+<tr>
+<td><code dir="auto">slots</code></td>
+<td>what is in the guest’s PCIe slots, a mapping by number (<a href="#the-guests-pcie-slots">below</a>); left out, there is no slot</td>
+</tr>
+<tr>
+<td><code dir="auto">state-port</code></td>
+<td><code dir="auto">true</code> for a port on which the guest reads the state of its machine (<a href="#the-state-of-the-machine-in-the-guest">below</a>); left out, there is none</td>
+</tr>
+<tr>
+<td><code dir="auto">pci-layout</code></td>
+<td><code dir="auto">true</code> to show the guest the PCI layout that the platform tree has for the computer (<a href="#the-pci-layout-in-the-guest">below</a>); left out, it has its own devices alone</td>
+</tr>
+</tbody>
+</table>
+<p>A relative path in the file is the file’s own directory’s, a program named without a directory excepted. Node <em>i</em> of
+<code dir="auto">--count</code> uses <code dir="auto">directory/node-i</code>, made if it is not there, with mode 0700 and locked while the node runs: a second node,
+or a second tyto, on the same directory refuses to start. It holds <code dir="auto">vars.fd</code>, which the node copies from the template the
+first time and writes the guest’s boot into, and the guest’s disks, <code dir="auto">disk0.raw</code>, <code dir="auto">disk1.raw</code> and so on
+(<a href="#the-guests-identity-and-disks">below</a>). The node proves the settings before it listens, by running the program once as it
+will run the host and ending it, and refuses the start, with exit 2 and the step named, when the program, the firmware, the
+variables or the directory is unusable or the program does not start.</p>
+<p>The program runs in QEMU’s seccomp sandbox, with spawning, raising privileges, setting resources and the obsolete system
+calls denied. Only Linux has it: on macOS and the BSDs, or with a QEMU built without seccomp, <code dir="auto">--no-sandbox</code> runs the program
+outside it, and nothing then filters the program’s system calls. Elsewhere than Linux, a node with <code dir="auto">--vm</code> and without
+<code dir="auto">--no-sandbox</code> refuses the start with exit 2, naming the flag, and <code dir="auto">--no-sandbox</code> without <code dir="auto">--vm</code> or <code dir="auto">--emulate</code> is a usage
+error. The flag is one for every QEMU the node runs, the host’s and an emulated controller’s.</p>
+<p>Where the kernel does not end a child with its parent, which is every system but Linux, each QEMU is run under a small
+reaper, the <code dir="auto">tyto</code> binary run again in a process group of its own, which starts the program in another, the program’s. When
+the node ends the program, or the node itself ends, by a crash or a signal it does not take too, the reaper kills the
+program’s whole group, waits for the program and then ends; a node that ends a program returns only once it is gone. A
+reaper that is killed or stopped from outside while the node runs is passed over: the node kills the program’s group itself
+when it ends the program. Only a reaper killed after the node has ended leaves the program running. On Linux the kernel
+ends the program with the node.</p>
+<p>Only a modelled node whose BMC powers a computer that has a host can run it: <code dir="auto">--vm</code> with <code dir="auto">--replay</code> alone is refused, as
+is a platform whose computer has no POST. A host of a node that was powered on when it started is running when the node is
+announced. The program and the guest end when the node does. On Linux that is so whichever way it ends; elsewhere a tyto that
+crashes, or is ended by any signal but SIGINT, SIGTERM and SIGHUP, leaves the program running, to be ended by hand. A host that vanishes without the
+node’s say (the program killed from outside, or crashing) is a power loss to the computer: it turns off, and <code dir="auto">failures</code>
+lists it with kind <code dir="auto">host</code> and the computer’s id, a marker the log names too. The operator’s <code dir="auto">snapshot</code> and <code dir="auto">restore</code>
+answer 409 while the computer is on or changing its power, and a restore does for a snapshot that holds it so: a process is
+no part of a snapshot. A graceful restart asks the guest to shut down, and powers the computer on again only if the guest is
+off within five minutes by the node’s clock. A move to another level, by the operator or by a firmware update, leaves the guest
+running.</p>
+<p>The guest’s RTC and the clock of the node’s controllers are one clock. The program starts, and starts again at each power-on
+and DC cycle, with its RTC at the node’s time plus the offset the machine holds for the computer, which is none at first;
+so a guest’s clock reads what Redfish and IPMI show. A guest that sets its RTC sets the offset: the controllers’ times follow
+it from then on, on Redfish, IPMI and the logs, while what they have dated already keeps its date. A controller whose NTP is on
+tells the node’s time whatever the RTC, and a time that a client set keeps its distance from the RTC’s. The offset is part of
+the machine, so it outlives power off, AC loss, a snapshot and a move to another level. A change of
+under two seconds from the offset held is no set.
+The node’s clock is the RTC’s reference and runs at the real rate, so the operator’s <code dir="auto">clock-advance</code> and <code dir="auto">clock-scale</code> are refused
+with 409 on a node that runs a host, as are a schedule entry or scenario that would make either; the clock a test of tyto itself
+drives is another matter.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-guests-identity-and-disks">The guest’s identity and disks</h3><a class="sl-anchor-link" href="#the-guests-identity-and-disks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The guest’s identity and disks”</span></a></div>
+<p>The guest reads its identity from the machine, not from the settings: the manufacturer, model, serial number, UUID and
+SKU of the ComputerSystem the node serves for that computer, and the manufacturer, serial number and asset tag of the first
+chassis it links, as its firmware’s system and chassis tables, so a tool that reads the guest’s DMI data and one that
+reads Redfish see the same. Each replica of <code dir="auto">--count</code> has the identity its own tree serves. A value the machine does
+not show, or that a table cannot carry (longer than 64 characters, or not printable ASCII), is left to the program’s
+default and never made up, and a UUID that is not in the 8-4-4-4-12 form is left out.</p>
+<p>The guest has one NVMe disk for each Drive of that system’s Storage resources that the served tree holds, in the order
+of the links, each with the drive’s serial number. A drive whose <code dir="auto">Status.State</code> is <code dir="auto">Absent</code> is none, and so is one the
+tree has no resource for. A SimpleStorage resource is not read: it lists devices inline and has no Drive to take a serial
+from. A model with no drives gives the guest no disk. At most 64 are held; a computer with more refuses the start (exit 2),
+and so does one that lists more than 1024 Storage resources, or more than 1024 drives in all of them, empty bays
+included. The disks are read when the node starts: a move to another level, or a firmware update, leaves the guest as it
+was opened.</p>
+<p>NVMe serials are at most 20 characters. A longer one is cut to its last 20 characters, and a drive that shows no serial,
+or one that an earlier disk shows, or one that is not printable ASCII, is <code dir="auto">disk</code> and its place in the list (<code dir="auto">disk1</code>
+for the second). The node’s directory holds the disks as <code dir="auto">disk0.raw</code>, <code dir="auto">disk1.raw</code> and so on, by place in the list, a
+sparse file of <code dir="auto">disk</code> MiB made the first time the node opens. What the guest discards, formats or writes zeros over takes
+no room in it, where the file system can give it back. A file that is there is the disk as it is: never
+truncated, grown or replaced, so what the guest wrote stays through a power cycle, a kill and a new tyto, and an image
+put at <code dir="auto">disk0.raw</code> before the first start is what the first disk holds, and what the guest boots if the machine has a
+drive at all. The files go by place in the list, not by drive, so give the node a new directory when the machine’s
+drives change. A <code dir="auto">disk.raw</code> left by an earlier tyto is no longer attached, and is not touched.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-guests-network">The guest’s network</h3><a class="sl-anchor-link" href="#the-guests-network"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The guest’s network”</span></a></div>
+<p>The guest has one network card, virtio unless <a href="#each-card-of-its-own"><code dir="auto">cards</code></a> gives it another model, for each
+EthernetInterface of the system that the served tree holds, in the order of the collection, at the PCI addresses <code dir="auto">0x10.0</code> to
+<code dir="auto">0x10.7</code>. A card’s address is the interface’s <code dir="auto">MACAddress</code>, or else its <code dir="auto">PermanentMACAddress</code>; an interface that is <code dir="auto">Absent</code>,
+or has no unicast address of its own, or repeats one that an earlier has, is no card, and each replica of <code dir="auto">--count</code> has the
+addresses its own tree serves. Where a row of the platform gives the address to a part, the card has that of the part in the
+machine as QEMU starts: after a <a href="/pr-preview/pr-3/tyto/docs/guides/operator/#a-new-part-has-its-own-numbers"><code dir="auto">machine-replace</code></a> the guest that runs keeps the old
+one until QEMU starts anew, at its next power-on at the latest, and the boot entries of the card are then at the new one, in their
+order. A machine that shows no card has one, with the address <code dir="auto">52:54:00:12:34:55</code> plus the node’s number. At most eight cards are
+given: the rest are listed among the run’s divergences, as <code dir="auto">host-boot</code>, with the words “network cards with no room”, for as long
+as the guest lives.</p>
+<p>The boot options of the system stand for the cards in order: the first network option for the first card, the second for the
+second, and so for the options of an HTTP boot. A request for <code dir="auto">Pxe</code> or <code dir="auto">UefiHttp</code> is of the first card.</p>
+<p>Each card leads nowhere unless the file’s <code dir="auto">network</code> mapping says where the first one does. Left out, none does: a guest
+that boots by network finds no server. The mapping holds either <code dir="auto">tap</code> or the others, and is refused with exit 2 if it does not
+read:</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">tap</code></td>
+<td>the name of a tap that you made for the node’s user, with no script (<code dir="auto">ip tuntap add dev NAME mode tap user USER</code>), which the first card is on; <code dir="auto">%n</code> stands for the node’s number, and more than one node needs it. A tap that is not there or cannot be opened ends the start with exit 2, naming it; the other cards lead nowhere. Taps are for Linux</td>
+</tr>
+<tr>
+<td><code dir="auto">tftp</code></td>
+<td>a directory, relative to the file’s own, that the program’s own network serves by TFTP; this and the keys below put the first card on that network, which is unrestricted: it reaches what the machine reaches</td>
+</tr>
+<tr>
+<td><code dir="auto">bootfile</code></td>
+<td>the name of the file in <code dir="auto">tftp</code> that a network boot is told to fetch; needs <code dir="auto">tftp</code></td>
+</tr>
+<tr>
+<td><code dir="auto">http</code></td>
+<td>an <code dir="auto">http</code> or <code dir="auto">https</code> address, with no login and of at most 1024 characters, that an HTTP boot fetches: the boot entry that the node makes for an HTTP boot holds it</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">network: {}</code> is the program’s own network alone, with outside access. An address of the machine that runs the node is reached
+from the guest as <code dir="auto">10.0.2.2</code>.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="each-card-of-its-own">Each card of its own</h4><a class="sl-anchor-link" href="#each-card-of-its-own"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Each card of its own”</span></a></div>
+<p><code dir="auto">cards</code>, in place of <code dir="auto">network</code>, says it of any card, by the <code dir="auto">Id</code> of the card’s EthernetInterface, which is the port that
+<code dir="auto">machine-cable</code> takes too. A program that cables many machines writes one entry for each end of a cable:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">qemu</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">/opt/qemu/bin/qemu-system-x86_64</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">directory</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">vms</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">cards</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">NIC.1</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">socket</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">/run/site/n1-nic1</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#111111">peer</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">/run/site/sw1-port1</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#111111">speed</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">25000</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">NIC.2</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">socket</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">/run/site/n1-nic2</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#111111">peer</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">/run/site/sw2-port1</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#111111">speed</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">25000</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">NIC.3</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">outside</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="qemu: /opt/qemu/bin/qemu-system-x86_64directory: vmscards:  NIC.1: {socket: /run/site/n1-nic1, peer: /run/site/sw1-port1, speed: 25000}  NIC.2: {socket: /run/site/n1-nic2, peer: /run/site/sw2-port1, speed: 25000}  NIC.3: {outside: true}"><div></div></button></div></figure></div>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">socket</code> and <code dir="auto">peer</code></td>
+<td>the two ends of a cable, both given: the unix datagram socket that this card has, which the node’s program makes, and the one of the card at the other end, whose file has the two the other way round. Each Ethernet frame is one datagram. The other end need not be there: what is sent then is lost, and it may come and go. The directory of <code dir="auto">socket</code> has to be there, a socket that an earlier run left in its place is replaced, and anything else in its place, a socket that a program still has open too, ends the start with exit 2</td>
+</tr>
+<tr>
+<td><code dir="auto">tap</code>, <code dir="auto">tftp</code>, <code dir="auto">bootfile</code>, <code dir="auto">http</code></td>
+<td>as in <code dir="auto">network</code></td>
+</tr>
+<tr>
+<td><code dir="auto">outside</code></td>
+<td><code dir="auto">true</code> for the program’s own network alone, as <code dir="auto">network: {}</code> is</td>
+</tr>
+<tr>
+<td><code dir="auto">speed</code></td>
+<td>the speed in Mb/s that the guest reads of the card, with full duplex. It is what the card says and slows nothing; Redfish shows its own. Left out, the guest reads none</td>
+</tr>
+<tr>
+<td><code dir="auto">model</code></td>
+<td><code dir="auto">virtio</code>, which is meant where it is left out, or <code dir="auto">e1000e</code>, QEMU’s Intel 82574L, whose interface Linux has on the PCI device itself, and whose driver the guest needs. It is at the same PCI address and has the same MAC, and the firmware of QEMU 11.1 boots from it by network and by HTTP as from a virtio card. It shows 1000 Mb/s, and its <code dir="auto">speed</code> can be no other</td>
+</tr>
+</tbody>
+</table>
+<p>An entry that says nowhere to lead, as <code dir="auto">{speed: 25000}</code>, leaves the card leading nowhere, and so does a card with no entry. A
+path may be relative to the file’s directory, may have <code dir="auto">%n</code> for the node’s number, which more than one node needs in <code dir="auto">socket</code>,
+and is at most as long as a unix socket’s name may be, 107 bytes on Linux. Refused with exit 2 are an entry that mixes
+<code dir="auto">socket</code>, <code dir="auto">tap</code> and the user network, a tap or <code dir="auto">socket</code> that two cards have, however its path is written, a <code dir="auto">model</code> of any
+other name, and an <code dir="auto">Id</code> that is empty or that no card has. The card that a machine without an EthernetInterface has cannot be
+named.</p>
+<p>The sockets carry frames and no state of the link, which each node is told: that a cable is pulled by <code dir="auto">machine-cable</code>, and that
+the other end has no power by <code dir="auto">machine-link</code> or <code dir="auto">machine-links</code>, so that neither undoes the other. An HTTP
+boot of a card has the address of the card’s own entry.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-guests-pcie-slots">The guest’s PCIe slots</h3><a class="sl-anchor-link" href="#the-guests-pcie-slots"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The guest’s PCIe slots”</span></a></div>
+<p><code dir="auto">slots</code> puts a PCI device that another program serves by vfio-user into a slot of the guest, whose own driver then finds it:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">qemu</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">/opt/qemu/bin/qemu-system-x86_64</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">directory</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">vms</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">slots</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">vfio-user</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">run/card</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">vfio-user</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">run/card-%n</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#F78C6C;--1:#AA0982">3</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">vfio-user</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">run/nic</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#111111">functions</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">count</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">16</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#111111">vfio-user</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">run/nic.vf%f</span><span style="--0:#D6DEEB;--1:#403F53">}}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="qemu: /opt/qemu/bin/qemu-system-x86_64directory: vmsslots:  1: {vfio-user: run/card}  2: {vfio-user: run/card-%n}  3: {vfio-user: run/nic, functions: {count: 16, vfio-user: run/nic.vf%f}}"><div></div></button></div></figure></div>
+<p>The key is the slot’s number, 1 to 8, and <code dir="auto">vfio-user</code> the path of the unix socket at which that program listens. The path follows
+the rules of a card’s <code dir="auto">socket</code>: relative to the file’s directory, <code dir="auto">%n</code> for the node’s number, which more than one node needs, at
+most 107 bytes, and no two devices with one socket, a card’s included. A mapping that breaks them is refused with exit 2. Slots
+are for Linux, and need a QEMU that has <code dir="auto">vfio-user-pci</code>, which the start checks. <code dir="auto">functions</code> gives the device
+<a href="#virtual-functions">virtual functions</a>, and <code dir="auto">part</code> has it follow <a href="#a-slot-with-a-part">a part of the machine</a>.</p>
+<ul>
+<li><strong>The port.</strong> Each slot given is a PCIe root port, of 32 GT/s and 16 lanes, with the slot’s number, at PCI <code dir="auto">0x8.0</code> for slot 1 to
+<code dir="auto">0xf.0</code> for slot 8; the device is alone on the bus behind it, with its virtual functions. No other device moves for it. A slot
+not given has no port.</li>
+<li><strong>The guest’s memory</strong> is shared with every such program, which reads and writes it by itself.</li>
+<li><strong>When it connects.</strong> The node connects each time that it starts QEMU for the host: at a power-on, at the end of a power cycle,
+and at a reset that gives the boot a target, a new boot order or the like. QEMU’s end, as at a power-off, closes the connection.
+So the other program has to take a new connection after the last has ended, and can take the two for the device’s power. Any
+other reset keeps the connection, and the device is told of it. The run of QEMU that proves the settings before the node listens
+does not connect, and a boot that finds nothing to boot has no slots, as it has no disks.</li>
+<li><strong>Nobody listens.</strong> tyto and the other program may start in either order, but at a power-on the program has to be there. If it
+is not, the host does not start, which is a loss as of any host that ends unbidden: the computer turns off, and <code dir="auto">failures</code> lists
+it. The slot is named among the run’s divergences, as <code dir="auto">host-boot</code>, with the words “slot 1 with no program at its socket”, until
+the next start, and the log names the path as the cause of the loss. The node looks without connecting.</li>
+<li><strong>The program ends while the guest runs.</strong> The guest runs on with a device whose reads and writes fail, as if it had gone dead
+in its slot. It stays so until QEMU starts again: a program that has come back is not connected to before the next power-on. A
+reset of such a guest may end QEMU (11.1 does), which is a loss of the host as above, with the slot named the same way.</li>
+<li><strong>The program is stopped, but not dead.</strong> Its socket is still there, so no slot is named. At a power-on QEMU gives up on a
+program that takes the connection and does not answer after 5 seconds of its own, and the host is lost. Under a guest that
+runs, each access of the guest to the device waits 5 seconds in QEMU (11.1). A reset then does not come to an end in the 10
+seconds that the node gives QEMU to answer, and the host is lost: the computer turns off.</li>
+</ul>
+<div class="sl-heading-wrapper level-h4"><h4 id="a-slot-with-a-part">A slot with a part</h4><a class="sl-anchor-link" href="#a-slot-with-a-part"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A slot with a part”</span></a></div>
+<p>tyto’s machine may have a part for the card that the slot holds. Without more the two know nothing of each other: pull the part,
+and the guest still has the card. <code dir="auto">part</code> names it, as the platform’s <code dir="auto">hardware.yaml</code> does:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">slots</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">part</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">card1</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#111111">vfio-user</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">run/card</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="slots:  1: {part: card1, vfio-user: run/card}"><div></div></button></div></figure></div>
+<p>The device is then in the guest for as long as the part works: it and all that carries it are in, it has power, no interrupted
+flash left it dark, and its link is up where it has one. A part that the machine does not have, or that two slots name, is
+refused with exit 2.</p>
+<ul>
+<li>
+<p><strong>It goes once the guest lets go of it.</strong> Any act or fault that takes the part out, its power or its link has the guest asked for
+the device by ACPI, as for an orderly removal. The device works until the guest’s operating system has let go of it, which takes
+Linux some milliseconds where no driver has it, and as long as the driver takes where one has. Then the connection to the other
+program ends. A card that is pulled from a running server gives the guest no such time: its driver finds the device gone. No act
+on the machine waits for the guest.</p>
+</li>
+<li>
+<p><strong>A guest that does not let go</strong> has the device still, and it works: a firmware, an operating system without ACPI hot plug, or a
+guest that is stopped. It is asked again each 5 seconds, so an operating system that was only starting lets go some seconds after
+it is up. Any reset, the guest’s own too, and a power-off end it.</p>
+</li>
+<li>
+<p><strong>It comes back</strong> with the part, by a new connection, which the other program can take for the card’s power as at a power-on. A
+<code dir="auto">machine-reseat</code> or <code dir="auto">machine-replace</code> of a part that is in takes the old device out and puts a new one in, once the guest has
+let go of the old one. So does a reset of the host that cuts the part’s power for a moment.</p>
+</li>
+<li>
+<p><strong>At a start</strong> of the host a part that does not work has an empty port, and nobody need listen at its socket.</p>
+</li>
+<li>
+<p><strong>Where the guest differs</strong> from the machine, a divergence says so, as <code dir="auto">host-boot</code>, until it is over:</p>
+<table>
+<thead>
+<tr>
+<th>words</th>
+<th>what is so</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slot 1 with no program at its socket</td>
+<td>the part is back and nobody listens. The host runs on, and the node looks again each 5 seconds</td>
+</tr>
+<tr>
+<td>slot 1 with its old device still, as the guest has not let go of it</td>
+<td>the part has gone, back or not, and the guest was asked again after 5 seconds</td>
+</tr>
+<tr>
+<td>slot 1 with a device that the program of the host did not take</td>
+<td>QEMU refused it, or the other program did not answer in 5 seconds: the log has what QEMU said. The next try is when the part has gone and come back, or at the next start</td>
+</tr>
+<tr>
+<td>slot 1 without its device, as the guest let go of it</td>
+<td>someone turned the slot off in the guest. The device is back as above</td>
+</tr>
+<tr>
+<td>slot 1 without its device until the host’s next start, as it has virtual functions</td>
+<td>see below</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>The other program is stopped, but not dead.</strong> QEMU waits 5 seconds for it as the guest lets go of the device, and 5 more as it
+is given the new one, which it then does not take. Where the guest’s driver talks to the device meanwhile, each access waits as
+long, and the host may be lost, as with a slot without a part. While QEMU waits it takes no other command: a reset, a press of
+the power button, and a change of the virtual media or the cables wait too, and so does what is asked after them. A forced
+power-off alone does not.</p>
+</li>
+<li>
+<p><strong>Virtual functions</strong> go with the device. But QEMU keeps their connections until it ends, and cannot be given them again. So the
+device is back when QEMU next starts for the host, as at a power cycle. Turn the computer off before you take such a card out.</p>
+</li>
+<li>
+<p><strong>The link.</strong> The guest reads the width and the speed that the other program’s device tells, at the device and at the port, and
+not the width that the part has in the machine: QEMU has no way to be told it. A width of 0, by <code dir="auto">machine-link</code> or a bad seat, is
+a part without a device. The empty port still reads as trained at the best that it can be.</p>
+</li>
+<li>
+<p><strong>Memory.</strong> The firmware leaves room in a port that is empty as the guest starts. A 32-bit memory region of 16 MiB found none
+there once the device came, where one of 1 MiB did, and 64-bit prefetchable ones of 4 GiB.</p>
+</li>
+<li>
+<p><strong>With <code dir="auto">pci-layout</code></strong> the functions of the layout that have the same <code dir="auto">part</code>, or one that it carries by <code dir="auto">board</code>, and what is
+below them, are not shown, as the slot has the device. The ports of the layout above them stay, with nothing behind them. The
+<code dir="auto">divergences</code> count what is left out.</p>
+</li>
+</ul>
+<div class="sl-heading-wrapper level-h4"><h4 id="virtual-functions">Virtual functions</h4><a class="sl-anchor-link" href="#virtual-functions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Virtual functions”</span></a></div>
+<p>A program that serves a device with SR-IOV has a socket for each function: the physical one’s, which is the slot’s <code dir="auto">vfio-user</code>,
+and one for each virtual function. <code dir="auto">functions</code> says how many the guest’s device has, <code dir="auto">count</code>, and where they are served, a
+<code dir="auto">vfio-user</code> in which <code dir="auto">%f</code> is the function’s number, from 1. <code dir="auto">%n</code> is the node’s number there too. It needs a QEMU whose
+<code dir="auto">vfio-user-pci</code> can be a virtual function (<code dir="auto">sriov-pf</code>): the project’s does from release <code dir="auto">11.1.3-sineferro-5</code> on. The start tries
+it, and refuses another with exit 2.</p>
+<ul>
+<li><strong>The sockets.</strong> The program has to have made all of them once the physical function’s is there: make that one last. A <code dir="auto">%f</code> is
+needed in the path where the count is more than 1, is refused in the slot’s own path, and no two functions may come to one
+socket: with several nodes keep the two numbers apart, as in <code dir="auto">run/nic-%n.vf%f</code>.</li>
+<li><strong>The directory</strong> needs room for a socket of the start’s own trial: the path of <code dir="auto">node-N/vf.sock</code> in it is at most 107 bytes.</li>
+<li><strong>In the guest.</strong> The device has the count as the most virtual functions that it can turn on, and none of them is there until
+the guest’s driver turns them on, as by <code dir="auto">sriov_numvfs</code>. The physical function is function 0 behind the slot’s port, and virtual
+function 1 is at <code dir="auto">00.1</code>, 7 at <code dir="auto">00.7</code>, 8 at <code dir="auto">01.0</code> and 127 at <code dir="auto">0f.7</code>, all on the port’s one bus: the port forwards ARI, so what
+is written as a device number is a part of the function’s.</li>
+<li><strong>What the programs have to agree in.</strong> QEMU makes the SR-IOV capability of the count, the numbers and the memory of the virtual
+functions given. It puts it where the physical function’s program has its own, which may not be the first extended capability
+and needs 8 bytes free behind it, for ARI. All virtual functions have the vendor of the physical one, and one device number and
+memory of one size. QEMU ends where that is not so, which is a loss of the host, and the log has its reason.</li>
+<li><strong>Another count</strong> takes a new start of QEMU: give it in the file, start the node again, and the guest has it from the next
+power-on. A reboot of the guest keeps what QEMU started with, and none is added while it runs.</li>
+<li><strong>Nobody listens</strong> at the socket of a virtual function: the host does not start, as above, and the divergence has the number,
+“slot 3 with no program at the socket of its virtual function 9”, or the first few of several, “slot 3 with no program at the
+sockets of 8 of its 16 virtual functions: 9, 10, 11 and 5 more”. That is also what a count that is higher than the program
+serves looks like.</li>
+<li><strong>How many.</strong> The devices of all slots of all nodes that <code dir="auto">--count</code> runs have at most 128 functions together, each physical one
+counted, also that of a slot without virtual ones: one device with 127 virtual functions, or eight with 15 each. More are
+refused with exit 2, but where none is virtual, as with 17 nodes of eight plain slots, the run starts and the log warns of it.
+QEMU and a bus would take 255 virtual functions for each slot. But QEMU hands every function’s program the guest’s
+memory as open files over the socket, two at a time to each at a start. Linux counts those that no program has read yet for
+all of your processes together, and once they are more than 1024, the usual limit of open files, other programs of yours fail
+to send theirs, a desktop’s windows first. 128 functions have 256 on the way at once. A program that hangs, and reads nothing
+for the 5 seconds that QEMU waits, leaves its own there, up to four of them for each start of the guest. If you run several
+tyto at once under one user, add their functions up. A program that serves a function has to receive what comes with each
+message and close what it does not use.</li>
+<li><strong>The log</strong> has the first few only of the warning that QEMU has for each virtual function from the eighth on, that a slot “is
+not valid”, which means nothing here.</li>
+</ul>
+<p>The state of the device is the other program’s. A <code dir="auto">snapshot</code> of the node is refused while the host is on, with slots as without,
+and one taken while it is off says nothing of the device.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-pci-layout-in-the-guest">The PCI layout, in the guest</h3><a class="sl-anchor-link" href="#the-pci-layout-in-the-guest"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The PCI layout, in the guest”</span></a></div>
+<p>With <code dir="auto">pci-layout: true</code> the guest is shown the PCI functions of the computer as well, from the file that the platform tree has
+under <code dir="auto">pci/</code> for the computer at the node’s bundle: its root buses, the ports and switches on them, and what is behind those.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">qemu</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">/opt/qemu/bin/qemu-system-x86_64</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">directory</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">vms</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">pci-layout</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="qemu: /opt/qemu/bin/qemu-system-x86_64directory: vmspci-layout: true"><div></div></button></div></figure></div>
+<p><strong>An endpoint is a stand-in: it is present, and it does not work.</strong> It has the vendor, device, class, subsystem, revision and link
+of the layout, and no memory, no interrupt and nothing behind them. It is there for what reads the list of PCI devices and how
+they hang together. An OS may load the driver that its numbers call for, which then finds no device to drive and fails; so may a
+driver that a cluster installs because it saw the numbers.</p>
+<ul>
+<li><strong>The guest’s own devices</strong> stay where they are on bus 00, with the key as without: its disks, cards, slots and controllers. So
+a tool that counts network cards counts those that work and the stand-ins of the layout’s too. The bus behind a slot’s port can
+be another. The firmware numbers the buses behind the ports of bus 00 in the order of their device numbers, so those behind a
+port of the layout at a lower one than the slot’s come first, and those at a higher one move nothing. With slot 1, which is at
+<code dir="auto">0x08</code>, and ports of the layout at <code dir="auto">00:02.0</code> and <code dir="auto">00:14.0</code> that have endpoints behind them, the device in the slot is at
+<code dir="auto">02:00.0</code>, and at <code dir="auto">01:00.0</code> without the layout.</li>
+<li><strong>What is as in the layout.</strong> The device and function number of all that is shown, and what it is behind; the number of a root
+bus of domain <code dir="auto">0000</code>, where that has room; the numbers of a stand-in; and links, by the greatest speed and width that QEMU has
+and the layout’s reaches.</li>
+<li><strong>What is not.</strong> The guest has one PCI domain, <code dir="auto">0000</code>, and <a href="#root-buses-of-other-domains">root buses of others</a> have other
+numbers. The buses below a root are numbered by the guest’s firmware. A bridge has the vendor, device and other numbers of
+QEMU’s own port or switch. Each further root bus is a device on bus 00 too: the first sixteen from <code dir="auto">0x19.0</code> to <code dir="auto">0x1a.7</code>, and any
+after them from <code dir="auto">0x06.0</code> to <code dir="auto">0x07.7</code>. There is no slot number, no hotplug and no NUMA node.</li>
+<li><strong>Places on bus 00.</strong> A function of the layout’s bus 00 is shown where the guest has no device of its own at that device number.
+<code dir="auto">0x00</code>, <code dir="auto">0x1d</code>, <code dir="auto">0x1e</code> and <code dir="auto">0x1f</code> are never free. By the settings and the machine <code dir="auto">0x08</code> to <code dir="auto">0x0f</code> go to slots 1 to 8, each only
+where it is given; <code dir="auto">0x10</code> to the network cards; <code dir="auto">0x11</code> to <code dir="auto">0x18</code> to the disks, eight at each; <code dir="auto">0x1b</code> to the state port; and
+<code dir="auto">0x1c</code> to a USB controller that a BMC run by <code dir="auto">--emulate</code> can have. So another slot or disk can take a function of the layout out
+of the guest. The layout’s own further roots take <code dir="auto">0x19</code>, and with more than 8, 16 or 24 of them <code dir="auto">0x1a</code>, <code dir="auto">0x06</code> and <code dir="auto">0x07</code>.</li>
+<li><strong>Ports beside a function 0 that is no port.</strong> A guest looks for the other functions of a device only where it has a function 0.
+On bus 00 that is a stand-in as any other. On a further root bus QEMU takes ports alone, so an empty port stands there in its
+place, which the layout does not have: it takes a bus, and the <code dir="auto">divergences</code> count it by words of its own, “PCI functions shown
+as an empty port, for the ports beside them: 2”.</li>
+<li><strong>Links.</strong> Where the layout says nothing of what a link can be, it is told as the least there is, 2.5 GT/s and one lane, or as
+what the link is where that is said. A stand-in whose link as it is is unsaid reads as trained at the best it can be, and one
+whose link is down as trained at the least, as QEMU has none that is down. A port reads the link of what is behind it, and one
+with nothing behind it, or a switch, as trained at the best it can be. A stand-in on bus 00 itself shows no link. A subsystem or
+a revision that is unsaid is 0.</li>
+<li><strong>Parts that are out.</strong> A function of which the layout names the <code dir="auto">part</code> is there while that part works, as <a href="#a-slot-with-a-part">the device of a
+slot</a> is. Pull the part, or cut its power or its link, and the function is gone with all that is below it
+when QEMU is next started for the host: at a power-on, at the end of a power cycle, and at a reset that gives the boot a target
+or the like. Until then the guest keeps it. A function with no <code dir="auto">part</code> is always there, so a layout made without the parts never
+changes. Where function 0 of a device is out, the whole device is, with what is below it, as a guest does not find the others
+without it. A part that a slot has is the slot’s device alone.</li>
+<li><strong>A move to another level</strong> leaves the layout as it was opened, though the <a href="#the-pci-address-of-a-part">state port</a> tells the
+addresses of the new level’s. A boot that finds nothing to boot has none.</li>
+</ul>
+<p>What QEMU cannot show is left out with all that is below it, and the run’s <code dir="auto">divergences</code> list each reason as <code dir="auto">host-boot</code>, with the
+number of functions, as in “PCI functions left out, behind no port: 12”:</p>
+<table>
+<thead>
+<tr>
+<th>words</th>
+<th>the functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>with an unsaid parent</td>
+<td>that the layout has behind a bridge it does not know</td>
+</tr>
+<tr>
+<td>behind no port</td>
+<td>endpoints on a further root bus, or on the bus inside a switch</td>
+</tr>
+<tr>
+<td>at a place on bus 00 that is not free</td>
+<td>functions of bus 00 at a device number where the guest has a device of its own, or a further root</td>
+</tr>
+<tr>
+<td>of storage or USB</td>
+<td>endpoints of class <code dir="auto">01</code> or <code dir="auto">0c03</code>, whose drivers go by the class: the firmware’s would wait for them at each boot</td>
+</tr>
+<tr>
+<td>behind a port by another device number than 0</td>
+<td>among them many virtual functions</td>
+</tr>
+<tr>
+<td>of a device whose function 0 is not shown</td>
+<td>which no guest looks for, such as root ports beside a function 0 that the layout lacks, or that is storage on bus 00</td>
+</tr>
+<tr>
+<td>of a bridge that is no port, or below one</td>
+<td>a bridge to conventional PCI by its programming interface, <code dir="auto">01</code>; a semi-transparent bridge, of class <code dir="auto">0609</code>; or one behind a port with no port behind itself</td>
+</tr>
+<tr>
+<td>on a root bus with no room</td>
+<td>on a root bus for which there are not enough numbers in a row left of the 256, or past the 32 further roots that a guest can have; those that keep their own number come first</td>
+</tr>
+</tbody>
+</table>
+<p>The start is refused with exit 2 where the platform tree has no layout for the computer at the bundle, where nothing of it can be
+shown, and where QEMU lacks a device that it takes: <code dir="auto">pcie-placeholder</code>, the stand-in, is in the project’s build and not in QEMU’s
+own. The node runs the program twice to prove the settings, the second time with the layout.</p>
+<p>A guest boots more slowly the more ports it has, as its firmware numbers them anew at each boot: with QEMU 11.1 under KVM one that
+was up in 2 seconds took 4 with 20 ports, 11 with 80, 55 with 152 and 85 with 192. Those are of one layout each. The time depends
+on the number of root buses and the shape of the tree too, so another layout with as many ports may take more or less: one with 41
+ports and switches on 21 root buses added 2 or 3 seconds.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="root-buses-of-other-domains">Root buses of other domains</h4><a class="sl-anchor-link" href="#root-buses-of-other-domains"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Root buses of other domains”</span></a></div>
+<p>On many servers each root port has a PCI domain of its own, often with its bus <code dir="auto">00</code>. The guest has one domain, so there those
+root buses are further ones of domain <code dir="auto">0000</code>, and the <code dir="auto">divergences</code> say how many, “PCI root buses shown at another address than
+their own: 12”.</p>
+<ul>
+<li><strong>Which.</strong> Every root bus of another domain. Of domain <code dir="auto">0000</code>, bus 00 where it has a port at device <code dir="auto">00</code>, which is the place of
+the guest’s own host bridge; and a root bus that would run into the next one’s number, or into the buses that the slots and the
+ports of bus 00 take.</li>
+<li><strong>The number.</strong> In the order of domain and bus, each takes the first bus number from which there is room for it and for a bus
+for each of its ports. They start at <code dir="auto">09</code>, past the buses of eight slots, whether or not there are any, and past one more for
+each port that is shown on or below bus 00. A layout with the root buses <code dir="auto">0001:00</code>, <code dir="auto">0002:00</code> and <code dir="auto">0002:80</code>, of two ports each,
+is shown as <code dir="auto">0000:09</code>, <code dir="auto">0000:0c</code> and <code dir="auto">0000:0f</code>.</li>
+<li><strong>What a reader loses.</strong> Every tool in the guest prints domain <code dir="auto">0000</code>, and an address of the layout, such as <code dir="auto">0002:80:00.0</code>,
+is not that of the guest. Do not look a device up by the address that it has on the real machine, nor tell by the domain which
+processor or root port it belongs to. Two functions are on one root bus in the guest where they are on one in the layout, and
+the device and function numbers on the way are the layout’s, so that what is near what still reads right. To find a root bus
+again, count: where they all are moved and none is left out, <code dir="auto">lspci -t</code> has them in the order of the layout.</li>
+</ul>
+<p>A bus 00 with a host bridge at <code dir="auto">00:00.0</code>, as a PC has, is the guest’s bus 00, and what collides there is left out. It is not moved,
+because on a further root bus only ports can be shown, and its endpoints would all be gone.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-state-of-the-machine-in-the-guest">The state of the machine, in the guest</h3><a class="sl-anchor-link" href="#the-state-of-the-machine-in-the-guest"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The state of the machine, in the guest”</span></a></div>
+<p>On a real server the operating system sees the machine that it runs on: a hot card, a link that has lost lanes, a part that is
+gone. With <code dir="auto">state-port: true</code> a program in the guest can read it, over a virtio-serial port that needs no network and no
+controller that answers. The port is named <code dir="auto">tyto.state</code>: Linux has it as <code dir="auto">/dev/virtio-ports/tyto.state</code> where udev runs, and else
+as the device in <code dir="auto">/sys/class/virtio-ports</code> whose <code dir="auto">name</code> is that. Its controller is a device of the guest’s own at PCI <code dir="auto">0x1b.0</code>; no
+other device moves for it, and without the setting there is none.</p>
+<p>What comes over it is lines, each one JSON object, in UTF-8:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">{"format":1,"all":{"card1.power":"on","q:card1.temp0":"40.7"},"unreadable":{},"facts":{"card1.pci-address":"0000:41:00.0"}}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">{"format":1,"set":{"q:card1.temp0":"41.2"}}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">{"format":1,"set":{"card1.power":"off","q:card1.temp0":null},"unreadable":{"q:card1.temp0":"unpowered"}}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">{"format":1,"set":{"f:card1.absent":""},"unreadable":{"q:card1.temp0":"absent"}}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{&quot;format&quot;:1,&quot;all&quot;:{&quot;card1.power&quot;:&quot;on&quot;,&quot;q:card1.temp0&quot;:&quot;40.7&quot;},&quot;unreadable&quot;:{},&quot;facts&quot;:{&quot;card1.pci-address&quot;:&quot;0000:41:00.0&quot;}}{&quot;format&quot;:1,&quot;set&quot;:{&quot;q:card1.temp0&quot;:&quot;41.2&quot;}}{&quot;format&quot;:1,&quot;set&quot;:{&quot;card1.power&quot;:&quot;off&quot;,&quot;q:card1.temp0&quot;:null},&quot;unreadable&quot;:{&quot;q:card1.temp0&quot;:&quot;unpowered&quot;}}{&quot;format&quot;:1,&quot;set&quot;:{&quot;f:card1.absent&quot;:&quot;&quot;},&quot;unreadable&quot;:{&quot;q:card1.temp0&quot;:&quot;absent&quot;}}"><div></div></button></div></figure></div>
+<ul>
+<li><strong><code dir="auto">format</code></strong> is on every line and is 1. It becomes another number only where a program that reads this one would go
+wrong; pass over a member or a key that you do not know. It stands for the form of the lines and not for the keys,
+which are roost’s and hold as <a href="/pr-preview/pr-3/roost/docs/reference/keys/">its format</a> does.</li>
+<li><strong><code dir="auto">all</code></strong> is the whole state, and is sent each time that the port is opened. <strong><code dir="auto">set</code></strong> is what is another since the line
+before, with <code dir="auto">null</code> for a key that is no more. A later <code dir="auto">all</code>, with the <code dir="auto">unreadable</code> and the <code dir="auto">facts</code> beside it, takes the
+place of everything.</li>
+<li><strong><code dir="auto">unreadable</code></strong> has the keys that <code dir="auto">all</code> would have if they could be read now, each with the word that the operator API has for
+why, its <code dir="auto">validity</code>: <code dir="auto">unpowered</code>, <code dir="auto">absent</code>, <code dir="auto">not-sampled</code> (no reading, as of one past the range of a number) or <code dir="auto">failed</code>
+(of a firmware’s version, where the image in the flash is found bad). Beside <code dir="auto">all</code> it is the whole list, <code dir="auto">{}</code> if there is none. After that it is what is another since the line before, with <code dir="auto">null</code> for a key that can be
+read again or is no more, and is left out where nothing is; a line may have it with no <code dir="auto">set</code>. A fault is never in it.</li>
+<li><strong><code dir="auto">facts</code></strong> has what the roost states of the machine and is no state of it: <code dir="auto">card1.pci-address</code>, <a href="#the-pci-address-of-a-part">the PCI address of a
+part</a>. It is told as <code dir="auto">unreadable</code> is: whole beside <code dir="auto">all</code>, and after that only what is another, as
+after a move to another level, with <code dir="auto">null</code> for one that is no more.</li>
+<li><strong>An older tyto</strong> has neither: an <code dir="auto">all</code> without <code dir="auto">unreadable</code> beside it is of one that does not say why a value is missing, and
+one without <code dir="auto">facts</code> of one that tells no address. <code dir="auto">{}</code> says that there is none.</li>
+<li><strong>Begin at the first <code dir="auto">all</code>.</strong> The port may still hold the end of what an earlier reader left, which is a part of a line, or
+changes to a state that you have not seen; QEMU tells of openings at most once a second, so <code dir="auto">all</code> can take that long. An empty
+line comes before each <code dir="auto">all</code> and means nothing. Where a line after it cannot be read, open the port again for a new <code dir="auto">all</code>.</li>
+<li><strong>The keys</strong> are those of <code dir="auto">machine</code> in the <a href="/pr-preview/pr-3/tyto/docs/guides/operator/#follow-the-machine">operator API</a>, and each value is the text that it has
+there: <code dir="auto">q:</code> and a signal’s name, or a number of a part, as its serial number (<code dir="auto">q:card1.serial</code>), its UUID or the MAC address of
+a port (<a href="/pr-preview/pr-3/tyto/docs/guides/operator/#a-new-part-has-its-own-numbers">all of them</a>), which is told in one notation, that of the first place that
+shows it, where another place may write it otherwise: compare the digits; the <code dir="auto">power</code>, <code dir="auto">health</code> and <code dir="auto">link-width</code> of a part;
+the version of a firmware that is active (<code dir="auto">bios.fw.active</code>); and a fault of a part, which is there while it stands, whatever its
+value: <code dir="auto">f:card1.absent</code> (out), <code dir="auto">.misseat</code>, <code dir="auto">.dark</code> (dead after a flash) and <code dir="auto">.fallback</code> (on its other image).</li>
+<li><strong>What cannot be read</strong> is in <code dir="auto">unreadable</code> and not in <code dir="auto">all</code>, as the temperature of a part with no power. A key in neither is one
+that the machine does not have at its present level, or a fault that does not stand. The numbers of a part that is out stay.</li>
+<li><strong>How often</strong>: at each change of the machine, so mostly at each second, when the signals are sampled. Those of a part that gets
+its power back, or is put in, are read as it does, in the same line. Changes that come while a
+line is being read are one line after it.</li>
+<li><strong>Silence says nothing.</strong> A line comes only where something is another. No line means that the machine is quiet, or that its
+node hangs or is gone: the port has no sign of life.</li>
+<li><strong>A move to another level</strong> is a change like others: a <code dir="auto">set</code> of what is another. A restore meets no reader, as it is refused
+while the computer is on: a guest that starts after it opens the port and gets an <code dir="auto">all</code>.</li>
+<li><strong>The port’s other end stays open</strong> for as long as the virtual machine runs. An end of file means that it is gone.</li>
+<li><strong>A line has no bound of its own</strong>: an <code dir="auto">all</code> is as long as the machine has keys, so read to the end of the line.</li>
+</ul>
+<p>It is the machine as it is, whatever a controller shows of it or whether one answers. Never told are BIOS settings, which may
+be passwords, the addresses of images, what clients asked of the machine, a value that the machine knows only by its place in
+a Redfish body (so a number of a part is told only where a row of the node’s level gives it to the part), and that a fault or a
+hold was put on a signal or on the host by a test. No word in <code dir="auto">unreadable</code> tells of one: a sum that a hold drives past the range
+of a number is <code dir="auto">not-sampled</code>, as it is where a value given from outside does so.</p>
+<p>A guest that does not read, or stops, holds up nothing: the node keeps one line for it and no more. The port goes one way: what the
+guest writes to it is read and dropped.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="the-pci-address-of-a-part">The PCI address of a part</h4><a class="sl-anchor-link" href="#the-pci-address-of-a-part"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The PCI address of a part”</span></a></div>
+<p><code dir="auto">card1.pci-address</code> is where the platform’s PCI layout has the part, as the roost states it: domain, bus, device and function, in
+lower case hexadecimal, as <code dir="auto">0000:41:00.0</code>. <strong>It is not an address in the guest</strong>, where that place is empty or another device’s: the
+guest’s firmware numbers its own buses, and tyto does not know how. Use it to show where the layout has the part, not to open
+a device.</p>
+<p>It comes from the <a href="#the-pci-layout-in-the-guest">PCI layout</a> that the platform tree has for the computer at the node’s bundle,
+from the functions that name their <code dir="auto">part</code>; of several of one part it is the lowest. It is told whether or not <code dir="auto">pci-layout</code> shows
+the layout to the guest, and stays while the part is out. With no layout, or no function that names the part, there is no key. Nor
+is there one for a part that one of the guest’s <a href="#the-guests-pcie-slots"><code dir="auto">slots</code></a> has, or for one that it carries by <code dir="auto">board</code>: that
+device is real to the guest, which has its address.</p>
+<p>To give a roost the addresses, name the parts as the layout is made: <code dir="auto">tyto roost pci</code> with
+<code dir="auto">--parts 0000:41:00.0=card1,0000:61:00.0=card2</code> (<a href="/pr-preview/pr-3/roost/docs/guides/characterize/#the-pci-layout">the PCI layout</a>).</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="cables-and-virtual-media">Cables and virtual media</h3><a class="sl-anchor-link" href="#cables-and-virtual-media"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Cables and virtual media”</span></a></div>
+<p>A cable that the operator pulls (<code dir="auto">machine-cable</code>) puts that card’s link down in the guest, which sees its carrier go, and
+the interface’s <code dir="auto">LinkStatus</code> in Redfish follows; put back, both are up again. A <code dir="auto">machine-link</code> that takes the port’s link down
+does the same, as the port’s other end would: the card’s link is up only where the cable is in and that link is up. The port
+is the <code dir="auto">Id</code> of the card’s EthernetInterface, and a port that no card stands for does nothing. A guest started again has the
+cables and the links as they are.</p>
+<p>An image that a client inserts into a virtual media slot is fetched by the node from the address the client gave, so the node
+makes that request, from the machine that runs it: it follows the client’s address, and reaches what the machine reaches. The
+node fetches <code dir="auto">http</code> and <code dir="auto">https</code> only, through no proxy, without checking a certificate, sending no login (an address with one,
+or a redirect to one, is refused), and following at most three redirects. An image is at most 16 GiB; a transfer that gets no
+byte for 30 seconds has stalled, and one is ended at 30 minutes in all. The image is kept in a file in the node’s directory until it is ejected or the
+host is powered off, and a file that a run that died left is removed at the next start. A fetch never holds anything up:
+Redfish answers the insert as it does without a host, and the guest has the image once it is there.</p>
+<p>Each image is a read-only USB device on the guest’s controller at PCI <code dir="auto">0x1d.0</code>, a CD where it holds an ISO 9660 volume and a
+USB disk where it does not, plugged into the running guest, or, for a guest that starts, before it runs. At most four are held
+at once; the rest are listed. An eject takes the device out, waiting up to five seconds for the guest to let it go. A boot
+request of <code dir="auto">Cd</code> or <code dir="auto">UsbCd</code> is of the first CD and one of <code dir="auto">Usb</code> of the first USB disk; one with no such device is listed as
+no device. A boot that asks for one that is not there while an image is still on its way waits for the fetches to end, up to
+a minute, and a power-off, a newer start or reset and the end of the node cut the wait; a boot that asks for anything else
+goes on at once. A slot past the four takes the first place that an eject frees. A boot order that puts media first while
+its image is not in is put in at the first start that has it.</p>
+<p>An image that could not be given is listed among the run’s divergences, as <code dir="auto">host-boot</code>, with the words “virtual media”, the slot’s name and one cause for as long as the slot holds it:
+“an address that is neither http nor https”, “an address that refused, or did not answer”, “an answer that was no image”,
+“a transfer that stalled or took too long”, “an image that was too large”, “an image that could not be stored or attached” and
+“more images than the VM holds”. The address is never in it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="run-the-bmc-from-its-firmware-image">Run the BMC from its firmware image</h2><a class="sl-anchor-link" href="#run-the-bmc-from-its-firmware-image"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Run the BMC from its firmware image”</span></a></div>
+<p><a href="/pr-preview/pr-3/tyto/docs/guides/emulate/">Run a BMC from its firmware image</a> is the walk-through; this is the reference.</p>
+<p>By default the node’s BMC is the simulated controller. <code dir="auto">--emulate bmc --image bmc=FILE --vm SETTINGS</code> has the node run the
+BMC’s own firmware image in QEMU instead, as the platform tree’s <code dir="auto">emulation/bmc.yaml</code> says (see
+<a href="/pr-preview/pr-3/roost/docs/reference/roost/#emulationcontrolleryaml">the emulation file</a>): its flash is built from the image the first time, its
+boot environment is kept, and its Redfish service is what the firmware itself serves. The node still models the machine
+behind it, so the operator API reads and acts on the machine as before; AC loss and return take the firmware’s power and
+give it back, and the operator’s reset of the BMC is a reset of the emulated machine.</p>
+<p>The settings file gives <code dir="auto">emulator</code>, the program that runs the image (for example <code dir="auto">qemu-system-arm</code>), and <code dir="auto">directory</code>, where
+node <code dir="auto">i</code> keeps the controller’s files, in <code dir="auto">node-i/bmc</code>; it may leave out <code dir="auto">qemu</code>, and then the host runs no virtual machine
+and the file gives none of the host’s keys.
+The platform tree needs an emulation file with a recipe for the BMC’s level, and the node needs the emulator program and an
+image that the recipe’s storage holds. An image whose SHA-256 the recipe does not list runs, with a warning in the log. A
+firmware that does not answer within the recipe’s bound is logged as not ready, and logged again if it answers later.
+So is one that had answered, then restarted or was reset, and has not answered again within that bound; a service that
+stops answering with no restart is not watched for. One whose process ends, or whose monitor breaks, or that could not
+be started because its boot environment could not be written, is listed among the run’s failures as <code dir="auto">controller</code>. The
+firmware’s console is never in the log: when it is not ready in time, at first or after a restart, or is lost, the
+console’s last text (64 KiB at most) is written to <code dir="auto">console.log</code> in the controller’s
+directory, and the log says where. Each start removes the file of the start before.</p>
+<p>A controller that is lost stays so until an AC cycle, or AC lost and restored, starts it again: its process ended, its monitor
+broke, it could not be started, or its storage could not be built again. Until then a reset of it changes nothing, whoever asks. The operator’s <code dir="auto">controller-reset</code> and
+<code dir="auto">controller-factory-default</code>, made by a scenario or the schedule too, are refused with 409 and the reason <code dir="auto">controller-lost</code>. A
+lost BMC refuses each Redfish connection and answers no IPMI datagram. What a client asks of a lost HMC through a simulated BMC
+gets the BMC’s own not-ready answer.</p>
+<p><code dir="auto">--emulate hmc</code> runs the controller behind the BMC from its own image in the same way, in <code dir="auto">node-i/hmc</code>, and a simulated BMC relays to
+it what its clients ask of it. The settings file’s <code dir="auto">hmc-user</code> and <code dir="auto">hmc-password</code> give the account the BMC logs in to it with, by
+Basic authentication on each request it relays; the client’s own login never reaches it. Without them, it is asked with no
+login, and answers only what its firmware serves without one. Keep a file that holds the password at mode 0600: one that is open
+to its group or others is refused. Its flash and its reset to factory are as the BMC’s.</p>
+<p>The parts that the recipe’s <code dir="auto">i2c</code> list names are played by the node on the firmware’s buses, each over a socket in the
+controller’s directory: a temperature sensor follows a signal of the machine, an EEPROM holds a FRU device of the BMC’s IPMI,
+a register file reads the presence, power and firmware versions of the machine’s parts, a clock chip tells the
+controller’s time, and a PMBus power part reads the signals of a component. A part answers from what the node last gave it, the clock from the node’s time, and never waits on the
+emulator. A part that answers too late is cut off by the emulator and connected again, which
+loses one transfer; the firmware runs on.</p>
+<p>The recipe’s <code dir="auto">lines</code> join the firmware’s pins to the machine: its power, reset and NMI outputs act on the computer, and its
+inputs follow the computer’s power. The inputs that change together are set one at a time, in the order the recipe lists
+them and with the delays it states for each edge, as a board’s lines follow its power good: a firmware may miss an edge
+that comes too close behind another (see <a href="/pr-preview/pr-3/roost/docs/reference/roost/#emulationcontrolleryaml">the lines</a>).</p>
+<p>The emulator runs in QEMU’s seccomp sandbox (<code dir="auto">-sandbox</code>), which QEMU has on Linux alone: elsewhere <code dir="auto">tyto serve</code> refuses
+<code dir="auto">--emulate</code> and names <code dir="auto">--no-sandbox</code>, which runs the emulator outside the sandbox, as it runs the host’s program, and so
+with no filter on the firmware’s system calls. Where the emulator does not start in the sandbox, as one built without
+seccomp does not, the refusal names the flag too, unless it was given. The emulator runs in the controller’s directory, with
+no sound and networks that lead nowhere: only the firmware’s HTTPS port (443), its IPMI over LAN port (UDP 623) and the
+ports that a link of another emulated controller names toward it are forwarded, the TCP ones from sockets in the
+controller’s directory, the UDP one from a loopback port of the node’s own, and the firmware’s other ports are closed.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-an-emulated-bmc-serves">What an emulated BMC serves</h3><a class="sl-anchor-link" href="#what-an-emulated-bmc-serves"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What an emulated BMC serves”</span></a></div>
+<p>The node listens on <code dir="auto">--addr</code> and, where <code dir="auto">--ipmi-addr</code> is given, on <code dir="auto">--ipmi-addr</code>, and hands every connection and datagram to
+the firmware’s own service byte for byte. It reads no request and rewrites no answer, so what a client sees, its Redfish
+tree, its IPMI and its sessions, is the firmware’s, and the roost’s capture of the BMC is not what is served. The node
+refuses connections while the firmware does not answer: before it has, after an AC loss or a cycle until it answers again,
+and once it is lost. Connections and flows open when the firmware ends, or is reset, are ended with it. At most 256 connections
+are held at once; one more is reset. A client that shuts its end of a connection leaves the firmware’s end open for a minute
+at most, and one that does not take what the firmware sends it for a minute is reset. A connection that is only quiet stays. An IPMI client’s flow ends after a minute with no datagram.</p>
+<p>These faults work, since they need no request: <code dir="auto">reset</code>, <code dir="auto">hang</code> and <code dir="auto">latency</code> of Redfish connections, and <code dir="auto">ipmi-latency</code> and
+<code dir="auto">ipmi-drop</code> of IPMI datagrams, each with no <code dir="auto">method</code>, <code dir="auto">path</code>, <code dir="auto">netFn</code> or <code dir="auto">command</code>. They meet each connection, or datagram,
+where a simulated node’s meet each request, so <code dir="auto">count</code>, <code dir="auto">probability</code> and <code dir="auto">window</code> count connections and datagrams, and a
+connection a fault holds counts as <code dir="auto">holding</code> until it ends. An IPMI fault counts every datagram, presence pings and malformed
+ones included, where a simulated BMC counts only the commands it parses. A <code dir="auto">hang</code> has no <code dir="auto">bytes</code>. An <code dir="auto">ipmi-drop</code> has the
+firmware carry out the datagram and loses its answer; an <code dir="auto">ipmi-latency</code> holds the datagram back before the firmware sees it,
+and a datagram held back when the firmware ends, or is reset, is dropped and keeps its count.</p>
+<p>Since the node reads no datagram, it gives each answer of the firmware to the oldest datagram of that client not yet
+answered, and what the firmware sends while none waits, such as the console of serial over LAN, to the client as well. A
+datagram the firmware never answers, such as a request before its IPMI service is up, is forgotten once the
+client’s flow has had no answer for a second; until then, an <code dir="auto">ipmi-drop</code> after it lets its own datagram’s answer through and
+loses the next one’s.</p>
+<p>The HTTPS service is forwarded from a socket, <code dir="auto">https.sock</code> in the controller’s directory, which no other process can take. A
+directory whose path leaves no room for the socket’s name in a socket’s address (about a hundred bytes) is refused when the node
+opens the controller, as it is for the console’s and the parts’ sockets. The socket is left in the directory when the node
+ends, and the next start’s emulator binds it afresh. Many connections at once may find the emulator’s socket full for a moment;
+the node then dials again, for up to two seconds. The IPMI service needs a UDP port, which is chosen when the node opens the
+controller. Where another process has taken it by the time the emulator starts, the emulator is launched again on a fresh
+port, three launches in all; then the BMC is lost, the log says that its forward could not be set up, and the next start
+begins on yet another port.</p>
+<p>Everything that needs a request read or an answer rewritten is refused with 409 and the reason <code dir="auto">bmc-emulated-request</code>: the
+faults <code dir="auto">status</code>, <code dir="auto">tls</code>, <code dir="auto">truncate</code>, <code dir="auto">expire</code> and <code dir="auto">stale-etag</code>, <code dir="auto">ipmi-code</code>, <code dir="auto">ipmi-truncate</code> and <code dir="auto">ipmi-expire</code>, any fault with a
+<code dir="auto">method</code>, <code dir="auto">path</code>, <code dir="auto">netFn</code> or <code dir="auto">command</code>, a <code dir="auto">hang</code> with <code dir="auto">bytes</code>, pins and desync. The calls on the simulated controller are
+refused with the reason <code dir="auto">bmc-emulated-simulated</code>: the session timeout, <code dir="auto">controller-lockdown</code>, <code dir="auto">controller-unlock</code>,
+<code dir="auto">controller-reports</code>, <code dir="auto">controller-log</code>, <code dir="auto">controller-apply-fails</code>, a call on any controller but the BMC’s reset, <code dir="auto">surface-set</code>,
+the update expectations, refusals and stalls, the attestation symptoms, a level move, <code dir="auto">snapshot</code>,
+<code dir="auto">snapshot-take</code> and the restore, and the request logs <code dir="auto">requests</code>, <code dir="auto">redfish-requests</code> and <code dir="auto">ipmi-requests</code>, which only the
+simulated controller keeps. The node’s clock cannot be scaled or advanced, since the firmware runs on wall time.</p>
+<p>An update is the firmware’s own: it writes its flash and restarts, and the node reads none of its tasks or versions, so the
+machine’s versions and level do not change by it. Where an update leaves the boot environment without the file’s variables,
+the emulator is stopped, ended and started again on the same flash with them put back, once a start: a firmware that loses
+them again boots as it is, and the log says so. An AC loss writes nothing: the flash holds what the firmware had written. A
+factory default of the BMC builds its storage again beside the old, from the image only if its hash is still the one the node
+was started with, and starts it where it ran.</p>
+<p>A recipe with a <code dir="auto">clock</code>, or a <code dir="auto">clock</code> part on a bus, has the firmware given the controller’s time, the one its answers are
+dated by, and a time the firmware sets is the controller’s from then on, NTP turned off as a client turns it off to set the
+clock; without either the firmware is given no date. With a <code dir="auto">clock</code>, the firmware’s clock is read every 5 s, and not at a
+reset, whose registers the emulator has cleared by then: a set in the 5 s before a reset or an AC loss can be lost. The acts
+on the machine, AC, buttons, the host, are the node’s own and work as before, and the operator’s reset of the BMC is a reset
+of the emulated machine, which ends the connections the firmware held.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-host-of-an-emulated-bmc">The host of an emulated BMC</h3><a class="sl-anchor-link" href="#the-host-of-an-emulated-bmc"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The host of an emulated BMC”</span></a></div>
+<p>A recipe’s <code dir="auto">kcs</code> or <code dir="auto">ssif</code> gives the host’s virtual machine an IPMI interface to the firmware, and its <code dir="auto">console</code> joins a serial
+port of the firmware to the host’s console. The interface of the host follows the firmware: a KCS port for a <code dir="auto">kcs</code> channel, an
+SMBus device for an <code dir="auto">ssif</code>. A request of the host is passed to the firmware one at a time, in the order they come, and its answer
+comes back; one the firmware does not answer in time is answered with a completion code that says so, and the next goes on as
+normal. Over KCS the node plays a Linux host’s driver: it waits up to 5 seconds for the firmware to take or give each byte, and a
+wait that runs out, or a channel in a state the step does not expect, is followed by an abort and the request sent again, until
+the third such failure, the aborts’ own included. What bounds a request is its caller: a request of the host’s guest is answered
+within 3.5 seconds, before the emulator answers the guest with a timeout of its own at 4, so a wait of 5 never runs out for it,
+though a channel astray is still recovered from; the BIOS’s ask has its 10 seconds, room for one recovery; the clear has its 15,
+room for two; and no request takes more than 30 seconds. A request cut short leaves the channel to the next one’s start, which
+aborts what is left of it. Over SMBus a request that gets no answer is sent again after a pause of some seconds, a few times,
+before the host is told it failed. A firmware that refuses to be read over SMBus, as one on the register set that takes writes
+alone does, is refused by name once, in the log, and each request of the host is then answered with an error.</p>
+<p>When the host’s power comes on, the node plays its BIOS. It asks the firmware for the system’s boot options, takes the
+answer as the host’s boot request (a request that is not valid, or names no device, is none), and clears a request for one
+boot alone in the firmware once the machine has it. The host’s start waits for the answer, for at most 10 seconds: POST does
+not begin and the host’s virtual machine does not launch before. A firmware that answers late, refuses, or restarts leaves
+the host to start after the wait with no boot request, whatever one an earlier start left, and the node logs it once for the
+start. The clear has a bound of its own, 15 seconds, so an answer that comes late in the wait is cleared all the same, and a
+clear the firmware refuses is logged. The operator’s level move, a snapshot and a restore are refused on such a node. Where
+the node moves itself to the level of new firmware during the wait, the start goes on waiting for the same answer. Every
+start is held so, be it by power coming on, by a reset of the host or by one that its guest makes itself, since a BIOS reads
+its controller’s boot request at every POST; a reset that comes during a wait is part of that wait. A start that installs an
+image is not, nor one that the hardware keeps from running. Only a node that emulates its BMC does this: a start under a
+simulated controller is never held.</p>
+<p>What the host writes to its serial console is typed at the firmware’s port, and what the firmware writes to the port reaches the
+host as typed text, from the moment the node serves. Each direction holds a bounded amount, and the text that comes past it
+is lost.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="probe-an-image-first">Probe an image first</h3><a class="sl-anchor-link" href="#probe-an-image-first"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Probe an image first”</span></a></div>
+<p>Before an image has an emulation file, <code dir="auto">tyto fw probe --machine TYPE --image FILE</code> boots it with no machine behind it
+and says what it wanted: how far the boot got, both the furthest stage and the stage at the end, how long the console
+had then been silent, the restarts, the units that failed to start or were started again once started, the GPIO lines
+the console says were not found, the pins of the SoC’s main GPIO controller the firmware drove, and, from an emulator
+that traces them, the I2C addresses nothing answered. Pins of other controllers, such as a second GPIO controller or
+serial GPIO, are not read. Where the monitor stops answering, or no read of every pin completed, the report says the
+pins are not known. It then prints an emulation file as far as the run tells, which <code dir="auto">tyto roost check</code> reads once it is
+in the platform tree. Lines and parts are left to you, since only you know the board.</p>
+<p>The addresses are listed where the emulator has the <code dir="auto">i2c_start_unanswered</code> trace event (<code dir="auto">qemu-system-arm -trace help</code>
+lists it): by bus, with each address, whether the start was to send or to receive, and how often it was seen. Stock QEMU
+has no such event, and the report then says that the list is not available. The list needs an emulator built with the
+<code dir="auto">log</code> trace backend: with <code dir="auto">simple</code> the file is binary and reads as no addresses and lines not understood, and with
+<code dir="auto">syslog</code> the report says the trace could not be read. Once the trace is longer than is read of it, the probe turns the
+event off and the report says the list was cut.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto fw probe --machine ast2600-evb --image obmc.static.mtd --out probe-out</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto fw probe --machine ast2600-evb --image obmc.static.mtd --out probe-out"><div></div></button></div></figure></div>
+<p>Without <code dir="auto">--emulation</code> the image is put whole at the start of one flash of its size, and the board has one network port,
+the first the machine wires. An image laid out or wired otherwise needs a file that says so, given with <code dir="auto">--emulation</code>; run
+the probe again with each change. The exit code is 0 when the service root answered and 1 when it did not, when the run
+was interrupted, or when a file of <code dir="auto">--out</code> could not be written at the end, with the report printed in each case. Where
+the emulator ended or did not start, its own last messages go to standard error and follow the report in <code dir="auto">report.txt</code>. A
+printed file from a run whose service root did not answer says so above its ready bound, which is then the one the run
+used. The run’s own directory, made under <code dir="auto">--out</code> or else the temporary directory, holds a unix socket, so that path
+must be short. See <a href="/pr-preview/pr-3/tyto/docs/reference/cli/#tyto-fw-probe">the command line</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="choose-a-machine-or-platform">Choose a machine or platform</h2><a class="sl-anchor-link" href="#choose-a-machine-or-platform"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Choose a machine or platform”</span></a></div>
+<p>List the roost’s <code dir="auto">platforms/</code> directory: each subdirectory is a tree you can serve. Each holds the <code dir="auto">bundles/</code> that say
+which firmware level every controller runs.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">$ ls testing/roost/platforms</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">boot  card  counted  desync  ...</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ ls testing/roost/platformsboot  card  counted  desync  ..."><div></div></button></div></figure></div>
+<ul>
+<li>
+<p>A tree with one bundle needs no more than <code dir="auto">--platform</code>.</p>
+</li>
+<li>
+<p>A tree with several refuses, with exit 2, until you choose one with <code dir="auto">--bundle</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">$ tyto serve --roost testing/roost --platform levels --accounts accounts</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve: platforms/levels is refused: the tree has several bundles: name one</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">$ tyto serve --roost testing/roost --platform levels --bundle b2 --accounts accounts</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="$ tyto serve --roost testing/roost --platform levels --accounts accountstyto serve: platforms/levels is refused: the tree has several bundles: name one$ tyto serve --roost testing/roost --platform levels --bundle b2 --accounts accounts"><div></div></button></div></figure></div>
+</li>
+<li>
+<p>A machine is a file in <code dir="auto">machines/</code>. It is the data a fixture is built from, and a tree’s set may name it as its
+capture. You choose a machine by choosing the tree that models it. <a href="/pr-preview/pr-3/roost/docs/reference/roost/">roost.md</a> says how a tree
+names its capture, and <a href="/pr-preview/pr-3/tyto/docs/concepts/">Concepts</a> says what a machine is.</p>
+</li>
+<li>
+<p>A name that is not in the roost is refused with exit 4, as <code dir="auto">platforms/nope is refused: the platform tree does not load</code>. Naming neither <code dir="auto">--replay</code> nor <code dir="auto">--platform</code> is a usage error, exit 2.</p>
+</li>
+</ul>
+<p>To serve several nodes in one process, give <code dir="auto">--count N</code>. Node <code dir="auto">i</code> takes the ports <code dir="auto">--addr</code>, <code dir="auto">--admin-addr</code> and
+<code dir="auto">--ipmi-addr</code> name plus <code dir="auto">i-1</code>, and serves its own identity, drawn from the capture’s under <code dir="auto">--deployment-id</code> and its
+number: its own serials, UUIDs, MACs, addresses and names, in the bodies and the headers of its answers. A serial that is a
+JSON number is drawn as a number of as many digits. The path of a resource and its <code dir="auto">Id</code> are the capture’s on every node,
+even where they hold a serial, since links, pins, places and scenarios name a resource by them. <code dir="auto">--inventory</code> writes
+a JSON record for each node, at mode 0600: its number, addresses, first Administrator and password, the serials, UUIDs
+and MACs it serves, and its places. The operator API’s address is <code dir="auto">api</code>, a <code dir="auto">host:port</code> or <code dir="auto">unix:&lt;path&gt;</code> as <code dir="auto">--admin-addr</code>
+takes it, and <code dir="auto">apiTLS</code> is <code dir="auto">true</code> where the API <a href="#serve-the-operator-api-over-tls">speaks TLS</a>.</p>
+<p>To start the nodes of a deployment one by one, give each <code dir="auto">--node-number i</code> with the same <code dir="auto">--deployment-id</code>: it has the
+identity that node <code dir="auto">i</code> of one run with <code dir="auto">--count</code> has, on the addresses given. The numbers go to 64.</p>
+<p>Where a machine stands is not its identity. A platform tree that has a <a href="/pr-preview/pr-3/roost/docs/reference/roost/#placementyaml"><code dir="auto">placement.yaml</code></a> names
+what the machine shows of it, and <code dir="auto">--place</code> gives it:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve --roost my-roost --platform my-tray --deployment-id rack-a --node-number 5 --place slot=12,index=4 ...</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve --roost my-roost --platform my-tray --deployment-id rack-a --node-number 5 --place slot=12,index=4 ..."><div></div></button></div></figure></div>
+<p>Every resource the place points at then shows the value. A text over IPMI, as a FRU field, shows it too where its source is
+one of the place’s pointers and the place is a string; a FRU field is empty for a string it cannot hold, as one of a single
+character. The value is the start’s: a move to another level, a crash and a restore of a snapshot taken elsewhere leave it as
+given, and no snapshot holds it. A place not given shows as captured. A name the platform lacks, a value out of the
+place’s range and a string with a comma in it are refused with exit 2, and so is any place on a node whose BMC runs its own
+firmware. With <code dir="auto">--count</code> above 1, every node shows the same places.</p>
+<p><code dir="auto">--test-ca</code> has a node whose tree attests parts re-sign them under a test certificate authority, whose root is drawn
+from <code dir="auto">--deployment-id</code>, so that every node of a deployment shares it. A client that trusts the root, which the operator
+API gives at <code dir="auto">attestation/root</code>, can verify each part’s chain and signed measurements
+(<a href="/pr-preview/pr-3/tyto/docs/guides/operator/#attestation">Drive a node with the operator API</a>). Anyone who knows the deployment’s id can draw its keys: trust the root only in
+a test.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="read-the-runs-validity">Read the run’s validity</h2><a class="sl-anchor-link" href="#read-the-runs-validity"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Read the run’s validity”</span></a></div>
+<p>A simulator that silently invents answers misleads the tool under test, so every node says what it invented. Read it from
+the operator API, which answers plain HTTP unless it is given
+<a href="#serve-the-operator-api-over-tls">a certificate</a>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "Authorization: Bearer $TYTO_ADMIN_TOKEN" http://127.0.0.1:9443/admin/v1/status</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;Authorization: Bearer $TYTO_ADMIN_TOKEN&quot; http://127.0.0.1:9443/admin/v1/status"><div></div></button></div></figure></div>
+<p>The answer is one object, <code dir="auto">runValidity</code>. Its members:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">mode.run</code></td>
+<td><code dir="auto">R-replay</code> for a replay, <code dir="auto">L0</code> for a node modelled on a platform tree</td>
+</tr>
+<tr>
+<td><code dir="auto">unvalidated</code></td>
+<td>each controller running on no profile of its own: its key, and why</td>
+</tr>
+<tr>
+<td><code dir="auto">source</code></td>
+<td>each value in use that no capture supplied: its controller, name, value (text, or a list) and <code dir="auto">from</code></td>
+</tr>
+<tr>
+<td><code dir="auto">pins</code></td>
+<td>the operator pins in force</td>
+</tr>
+<tr>
+<td><code dir="auto">warnings</code></td>
+<td>what the import noted, in fixed words, such as <code dir="auto">importer: the bodies give no platform key</code>, and <a href="/pr-preview/pr-3/tyto/docs/guides/ipmi/#what-a-node-does-without">what the family’s IPMI states and the node does without</a></td>
+</tr>
+<tr>
+<td><code dir="auto">unknown</code></td>
+<td>answers no fingerprint of the family names, served as the BMC’s</td>
+</tr>
+<tr>
+<td><code dir="auto">exposure</code></td>
+<td>true when the operator listener is on an address the tool under test could reach</td>
+</tr>
+<tr>
+<td><code dir="auto">placement</code></td>
+<td>each place the platform declares: its name, the value the node shows and <code dir="auto">from</code>, <code dir="auto">start</code> for one given with <code dir="auto">--place</code> and <code dir="auto">capture</code> for one left as captured</td>
+</tr>
+<tr>
+<td><code dir="auto">uncalibrated</code></td>
+<td>the capacity values (session cap, connection cap, socket guard) no capture calibrated</td>
+</tr>
+<tr>
+<td><code dir="auto">fixtures</code></td>
+<td>the capture each controller’s set came from: its level, when it was taken and its age on the node clock</td>
+</tr>
+<tr>
+<td><code dir="auto">unmodelledWrite</code></td>
+<td>a modelled node’s writes no model stands behind, which it refused, each counted</td>
+</tr>
+<tr>
+<td><code dir="auto">dark</code></td>
+<td>the controllers a bundle the node was at served and its bundle now does not, their state held aside</td>
+</tr>
+<tr>
+<td><code dir="auto">divergences</code></td>
+<td>ways the run answers otherwise than the platform would</td>
+</tr>
+<tr>
+<td><code dir="auto">failures</code></td>
+<td>a panic recovered at a node’s boundary, which restarts its controllers as their reset does (each keeps its store, lockdown, accounts and metric report entries, unless the crash left them unreadable, when it starts as composed and that panic is listed under its id, and loses its sessions; unlike a reset, their request logs start empty, the old entries counted as dropped; a replay restarts as after an AC restore), a Redfish or IPMI port that could not be listened on again, or a host run by <code dir="auto">--vm</code> that vanished or a <code dir="auto">--host-program</code> that crashed, each with its marker; absent until one occurs</td>
+</tr>
+<tr>
+<td><code dir="auto">requestsDropped</code></td>
+<td>how many entries the log of the requests over Redfish gave way to newer ones</td>
+</tr>
+<tr>
+<td><code dir="auto">ipmiRequestsDropped</code></td>
+<td>how many the log of those over IPMI did</td>
+</tr>
+<tr>
+<td><code dir="auto">solCharactersLost</code></td>
+<td>how many characters a host wrote for an active console of serial over LAN that were dropped before they were sent or given up after their retries. What a console flushed, and what was under way as it ended, <a href="/pr-preview/pr-3/tyto/docs/guides/ipmi/#serial-over-lan">is not counted</a></td>
+</tr>
+<tr>
+<td><code dir="auto">scheduleFailed</code></td>
+<td>how many scheduled acts failed, the <a href="/pr-preview/pr-3/tyto/docs/guides/operator/#schedule-an-act">schedule</a> never trying one again</td>
+</tr>
+</tbody>
+</table>
+<p>The members after <code dir="auto">exposure</code> are listed only when they hold something. The full shape is in
+<a href="/pr-preview/pr-3/tyto/docs/reference/operator-api/">Operator API</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="where-a-value-came-from">Where a value came from</h3><a class="sl-anchor-link" href="#where-a-value-came-from"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Where a value came from”</span></a></div>
+<p>The <code dir="auto">source</code> list holds only values no capture supplied, so a value the capture holds is not in it. Each row says, in
+<code dir="auto">from</code>, where its value came from:</p>
+<ul>
+<li><code dir="auto">roost</code> or <code dir="auto">embedded</code>: the family the node is served on, and whether the roost or tyto defines it.</li>
+<li><code dir="auto">manual</code> or <code dir="auto">emulated</code>: the family’s author wrote it in, and chose the label. <code dir="auto">manual</code> is the usual one, from a manual
+or from watching a BMC; tyto gives <code dir="auto">emulated</code> no behaviour of its own.</li>
+<li><code dir="auto">provisional</code>: nothing the roost holds says what this machine does, so tyto chose a default. It may differ from the
+real machine.</li>
+<li><code dir="auto">client</code>: a client set it while the node ran, as the IPMI channel’s limit or a setting of serial over LAN.</li>
+</ul>
+<p>A node with an emulated BMC lists the platform’s IPMI rows too, as those of serial over LAN, since it still composes the
+BMC that the platform describes. They say nothing of what a client gets over IPMI, which is
+<a href="#what-an-emulated-bmc-serves">the firmware’s</a>.</p>
+<p>The row <code dir="auto">readings of a number several sensors give</code> lists places of the older bodies, as a fan of <code dir="auto">Thermal</code>. Such a reading
+follows the sensor of its chassis that gives its sensor number. Where several do, as two owners of sensors in one chassis
+may, it follows the one its unit, its name or its captured value tells; where nothing tells, it is in this row, and moves
+with none of them. A stated row of the controller’s set that names the sensor’s quantity at the place binds it, and takes
+it off the list.</p>
+<p>A <code dir="auto">provisional</code> row is the one to read. The <code dir="auto">boot</code> platform of the test roost lists, for the BMC, a controller boot of
+<code dir="auto">30s</code> and a host power delay of <code dir="auto">2s</code>, both <code dir="auto">provisional</code>: a test that depends on how long a real controller takes to
+boot has learned nothing from this run. Give the family the real value, from a capture or by hand, and the row stops
+being <code dir="auto">provisional</code>.</p>
+<p>A result from a run with rows in <code dir="auto">unvalidated</code>, or with <code dir="auto">provisional</code> rows that bear on what you tested, means less than
+it appears to. Check the status before you trust a result, and again after the run: <code dir="auto">unmodelledWrite</code>, <code dir="auto">divergences</code> and
+<code dir="auto">failures</code> fill as the node runs. <code dir="auto">GET /admin/v1/requests</code> lists each request the node answered, with its status, and
+marks one a pin or a fault changed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-operator-listener-and-stopping">The operator listener and stopping</h2><a class="sl-anchor-link" href="#the-operator-listener-and-stopping"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The operator listener and stopping”</span></a></div>
+<p><code dir="auto">--admin-addr</code> takes a <code dir="auto">host:port</code>, <code dir="auto">127.0.0.1:9443</code> by default, or <code dir="auto">unix:&lt;path&gt;</code> for a socket:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve --roost testing/roost --platform boot --accounts accounts --admin-addr unix:/tmp/tyto-admin.sock</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s --unix-socket /tmp/tyto-admin.sock -H "Authorization: Bearer $TYTO_ADMIN_TOKEN" \</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">http://localhost/admin/v1/status</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve --roost testing/roost --platform boot --accounts accounts --admin-addr unix:/tmp/tyto-admin.sockcurl -s --unix-socket /tmp/tyto-admin.sock -H &quot;Authorization: Bearer $TYTO_ADMIN_TOKEN&quot; \    http://localhost/admin/v1/status"><div></div></button></div></figure></div>
+<p>The node prints the address as the flag takes it, a line <code dir="auto">admin unix:/tmp/tyto-admin.sock</code> or <code dir="auto">admin 127.0.0.1:9443</code>. For <code dir="auto">curl</code>,
+leave out the <code dir="auto">unix:</code>.</p>
+<p>The socket is made at mode 0600 and removed when the node stops. One that a killed run left at the path is replaced; a socket
+that a program has open, or anything else there, is not, and the start is refused. The operator API changes what the node answers, so keep it
+off any network the tool under test can reach: the loopback default or a socket. <code dir="auto">status</code> reports <code dir="auto">exposure</code> when it is
+anywhere else, over TLS too. On a replay the machine and controller routes, <code dir="auto">snapshot</code> and <code dir="auto">restore</code> answer
+404; see <a href="/pr-preview/pr-3/tyto/docs/guides/operator/">Drive a node with the operator API</a>. The Redfish address defaults to <code dir="auto">:8443</code>, every interface; give <code dir="auto">--addr 127.0.0.1:8443</code>
+if the tool under test runs on the same host.</p>
+<p>A program that starts nodes and should not leave them behind gives each <code dir="auto">--end-with-stdin</code> and a pipe as its standard input, and
+holds the other end open: the system closes it however that program ends, and the node then stops as below. With <code dir="auto">/dev/null</code> as
+its input such a node ends at once.</p>
+<p>Stop the node with SIGINT (Ctrl-C), SIGTERM or SIGHUP, which a closed terminal sends and a run under <code dir="auto">nohup</code> ignores. It
+exits 0. One sent while the node starts waits for the start: the node
+then ends, with 0, or with the exit of a start that failed. From a script, stop the process you started, by its PID:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve ... &amp;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">pid=$!</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">...</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">kill -INT "$pid"; wait "$pid"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve ... &amp;pid=$!...kill -INT &quot;$pid&quot;; wait &quot;$pid&quot;"><div></div></button></div></figure></div>
+<p>Exit codes: 0 stopped by a signal, 2 a usage error (a bad flag or address, a missing token), 4 the input is refused, 5
+internal. <a href="/pr-preview/pr-3/tyto/docs/reference/exit-codes/">Exit codes</a> lists them all.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="serve-the-operator-api-over-tls">Serve the operator API over TLS</h3><a class="sl-anchor-link" href="#serve-the-operator-api-over-tls"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Serve the operator API over TLS”</span></a></div>
+<p>The operator listener speaks plain HTTP. Give it a certificate and its key, both in PEM, and it speaks TLS instead, 1.2 or
+later, on a <code dir="auto">unix:&lt;path&gt;</code> too:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve --roost testing/roost --platform boot --accounts accounts --admin-addr 0.0.0.0:9443 \</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">--admin-cert tls.crt --admin-key tls.key --admin-token-file token</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s --cacert ca.crt -H "Authorization: Bearer $(cat token)" https://sim.example:9443/admin/v1/status</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve --roost testing/roost --platform boot --accounts accounts --admin-addr 0.0.0.0:9443 \    --admin-cert tls.crt --admin-key tls.key --admin-token-file tokencurl -s --cacert ca.crt -H &quot;Authorization: Bearer $(cat token)&quot; https://sim.example:9443/admin/v1/status"><div></div></button></div></figure></div>
+<p>Every node of a <code dir="auto">--count</code> shows the same certificate. The listener asks for no client certificate: the token is what lets a
+client in. A key file or a token file that is open to its group or others is refused, but for
+<a href="/pr-preview/pr-3/tyto/docs/security/#boundaries">one that root owns</a>, as Kubernetes mounts it. A handshake that fails is told to the client alone.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="files-that-change-while-the-node-runs">Files that change while the node runs</h3><a class="sl-anchor-link" href="#files-that-change-while-the-node-runs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Files that change while the node runs”</span></a></div>
+<p>The certificate and its key are read again at each connection, and a token file at each request, so that they may be replaced
+in place, as Kubernetes replaces a mounted secret, without a restart, which would cut the power of the simulated machine. Once
+a new token is good the old one is refused. A connection that is open keeps the certificate it was made with.</p>
+<p>A file that is gone, cannot be read, is over 64 KiB or is open to others by then, a certificate and key that do not match
+and a token that is too short change nothing: the last good one stays in use, and standard error says so once each time it
+goes bad. At the start the same is a usage error.</p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/tyto/blob/main/docs/guides/serve.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/pr-preview/pr-3/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of tyto, licensed under <a rel="license" href="https://github.com/sineferro/tyto/blob/v0.11.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>
