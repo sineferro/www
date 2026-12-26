@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import linksValidator from 'starlight-links-validator';
 
-const site = new URL(process.env.SITE || 'https://sineferro.dev');
+const site = new URL(process.env.SITE || 'https://www.sineferro.dev');
 // The pages link to each other from the root, so a site under a path would build and then break.
 if (site.pathname !== '/') throw new Error(`SITE must have no path: ${site}`);
 
