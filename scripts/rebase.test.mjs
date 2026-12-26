@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { rebase } from './rebase.mjs';
@@ -17,4 +18,11 @@ test('a redirect goes under the path', () => {
 
 test('other links and text are left alone', () => {
   for (const html of ['<a href="https://a.b/c">', '<a href="//a.b/c">', '<a href="#x">', '<a href="b/">', '<code>href="/x"</code>']) assert.equal(at(html), html);
+});
+
+test('the site, its domain at GitHub Pages and its previews have one address', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const domain = read('public/CNAME').trim();
+  assert.match(read('astro.config.mjs'), new RegExp(`SITE \\|\\| 'https://${domain}'`));
+  assert.match(read('.github/workflows/site.yml'), new RegExp(`pages-base-url: ${domain}\n`));
 });

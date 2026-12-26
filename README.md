@@ -1,4 +1,4 @@
-# sineferro.dev
+# www.sineferro.dev
 
 The website of the [sineferro](https://github.com/sineferro) projects, built with [Astro](https://astro.build) and
 [Starlight](https://starlight.astro.build) and published to GitHub Pages from `main`. A pull request gets a preview.
@@ -36,7 +36,7 @@ It needs, once:
 
 - the repository to be public, as GitHub Free has no Pages for a private one
 - after the first run on `main`, Settings > Pages > Deploy from a branch: `gh-pages`, `/ (root)`
-- the DNS of the domain in `public/CNAME` to point to GitHub Pages, and then "Enforce HTTPS" there
+- a CNAME record of `www.sineferro.dev` to `sineferro.github.io`, and then "Enforce HTTPS" there. The bare domain is not served
 
 ## Where the pages come from
 
