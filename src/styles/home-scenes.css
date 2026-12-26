@@ -1,0 +1,188 @@
+/* The six displays. What runs is lit, what fails goes out: grey and dashed. White is what is to be looked at. The state is data-beat on the panel. */
+.scene { position: relative; aspect-ratio: 560 / 320; min-width: 0; }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lb { position: absolute; transform: translate(-50%, -50%); font-size: 0.875rem; line-height: 1; white-space: nowrap; color: var(--sl-color-gray-2); transition: opacity 0.4s; }
+.lb[data-on] { opacity: 0; color: var(--sl-color-white); font-weight: 600; }
+[data-beat='0'] .lb[data-on='0'], [data-beat='1'] .lb[data-on='1'], [data-beat='2'] .lb[data-on='2'], [data-beat='3'] .lb[data-on='3'] { opacity: 1; }
+
+.scene :is(path, rect, circle) { fill: none; stroke-width: 2.25px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ink, .box, .chip, .bmcchip, .bmc { stroke: var(--sl-color-gray-3); }
+.frame { stroke: var(--sl-color-gray-2); }
+.box { fill: var(--sl-color-bg) !important; stroke: var(--sl-color-gray-2); }
+.live, .feed { stroke: var(--signal-a); }
+.wire { stroke: var(--sl-color-gray-4); stroke-width: 1.75px !important; }
+.bmc { stroke: var(--signal-b); stroke-width: 3px !important; fill: var(--sl-color-bg) !important; }
+.track { stroke: var(--sl-color-gray-5); stroke-width: 6px !important; }
+.fill { stroke: var(--signal-b); stroke-width: 6px !important; }
+.chip { stroke: var(--signal-a); }
+.scene :is(path, rect, circle, g) { transition: opacity 0.45s, stroke 0.3s, transform 0.7s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.ring { stroke: var(--sl-color-white); stroke-dasharray: 4 6; opacity: 0; }
+.ticks { stroke: var(--signal-b); stroke-width: 3.5px !important; }
+.ports, .flow { stroke-dasharray: 2 9; }
+.flow { stroke: var(--signal-a); stroke-width: 4px !important; stroke-dasharray: 1 13 !important; }
+
+/* The rehearsal: rack 1 loses its feed, the procedure gets one step more, and the real racks come in. */
+.s-rehearse :is(.border, .place) { stroke: var(--sl-color-gray-4); stroke-dasharray: 4 5; }
+.s-rehearse .place { stroke-dasharray: none; }
+.s-rehearse .box { fill: none !important; }
+.s-rehearse .fill { transition: transform 2.6s linear, opacity 0.3s; }
+[data-beat='0'] .s-rehearse .fill { transform: scaleX(0.45); }
+[data-beat='1'] .s-rehearse .r1 .fill { transform: scaleX(0.45); opacity: 0; }
+[data-beat='1'] .s-rehearse .r2 .fill { transform: scaleX(0.8); }
+[data-beat='2'] .s-rehearse .r1 .fill { transform: scaleX(0); opacity: 0; transition: none; }
+[data-beat='1'] .s-rehearse .r1 :is(.feed, .live, .bmc, .chip) { stroke: var(--sl-color-gray-5); stroke-dasharray: 3 7; }
+[data-beat='1'] .s-rehearse .r1 :is(.box, .ink) { stroke: var(--sl-color-gray-5); }
+[data-beat='2'] .s-rehearse .r1 .chip { stroke: var(--sl-color-gray-5); }
+.s-rehearse .added { stroke: var(--sl-color-white); stroke-width: 3.5px; opacity: 0; }
+:is([data-beat='2'], [data-beat='3']) .s-rehearse .added { opacity: 1; }
+.s-rehearse :is(.real, .to-real) { opacity: 0; }
+.s-rehearse .real { transform: translateX(70px); }
+.s-rehearse .real .box { stroke: var(--sl-color-white); stroke-width: 3px; }
+:is([data-beat='0'], [data-beat='1'], [data-beat='2']) .s-rehearse .real .fill { transform: scaleX(0); }
+[data-beat='3'] .s-rehearse .real { opacity: 1; transform: none; }
+[data-beat='3'] .s-rehearse .real .fill { transform: scaleX(0.45); }
+[data-beat='3'] .s-rehearse .to-real { opacity: 1; }
+[data-beat='3'] .s-rehearse :is(.place, .to-sim) { opacity: 0; }
+
+/* One BMC: the request goes in by the upper wave, and the answer comes out by the lower. */
+.s-bmc .ask { stroke: var(--signal-a); }
+.s-bmc .back { stroke: var(--signal-b); }
+.s-bmc .bmcchip { stroke: var(--signal-b); }
+.s-bmc .pulse { opacity: 0; stroke-width: 3.5px !important; fill: var(--sl-color-bg) !important; }
+.s-bmc .out { stroke: var(--signal-a); offset-path: path('M6 160 C60 160 70 84 112 84 C150 84 158 160 196 160'); }
+.s-bmc .in { stroke: var(--signal-b); offset-path: path('M196 160 C158 160 150 236 112 236 C70 236 60 160 6 160'); }
+.s-bmc .image { offset-path: path('M6 160 C60 160 70 84 112 84 C150 84 158 160 196 160'); offset-rotate: 0deg; opacity: 0; }
+.s-bmc .image * { stroke: var(--signal-a); }
+.s-bmc .image rect { fill: var(--sl-color-bg); }
+[data-beat='1'] .s-bmc .in { stroke: var(--sl-color-gray-3); }
+[data-beat='1'] .s-bmc .back { stroke: var(--sl-color-gray-4); stroke-dasharray: 3 8; }
+[data-beat='2'] .s-bmc .back { stroke: var(--sl-color-gray-5); stroke-dasharray: 3 8; }
+[data-beat='2'] .s-bmc :is(.bmcchip, .bmc) { stroke: var(--sl-color-gray-4); stroke-dasharray: 3 6; }
+[data-beat='2'] .s-bmc .out { opacity: 1; offset-distance: 100%; }
+[data-beat='3'] .s-bmc .image { opacity: 1; offset-distance: 50%; }
+
+/* The update: tray 3 stalls, tray 5 waits for a reset, and the tool has to find both. */
+.s-firmware :is(.waits, .ticks, .found, .flow) { opacity: 0; }
+.s-firmware .bmcchip { stroke: var(--signal-b); }
+.s-firmware .bmc { stroke-width: 2.25px !important; }
+.s-firmware .fill { transition: transform 2.2s linear; }
+[data-beat='0'] .s-firmware .fill { transform: scaleX(0.35); }
+[data-beat='0'] .s-firmware :is(.waits, .flow), [data-beat='1'] .s-firmware .t3 .waits, [data-beat='2'] .s-firmware .t3 .waits { opacity: 1; }
+:is([data-beat='1'], [data-beat='2'], [data-beat='3']) .s-firmware .ticks { opacity: 1; }
+:is([data-beat='1'], [data-beat='2'], [data-beat='3']) .s-firmware .t3 .ticks, [data-beat='3'] .s-firmware .t5 .ticks { opacity: 0; }
+:is([data-beat='1'], [data-beat='2'], [data-beat='3']) .s-firmware .t3 .fill { transform: scaleX(0.5); stroke: var(--sl-color-white); stroke-dasharray: 5 10; }
+:is([data-beat='1'], [data-beat='2'], [data-beat='3']) .s-firmware .t3 .tray, :is([data-beat='2'], [data-beat='3']) .s-firmware .t5 .tray { stroke: var(--sl-color-white); stroke-dasharray: 7 6; }
+:is([data-beat='2'], [data-beat='3']) .s-firmware .t5 :is(.bmcchip, .bmc) { stroke: var(--sl-color-white); }
+.s-firmware .found { stroke: var(--sl-color-white); stroke-width: 3.5px; }
+[data-beat='3'] .s-firmware :is(.t3, .t5) :is(.found, .ring) { opacity: 1; }
+[data-beat='3'] .s-firmware .ring { stroke-dasharray: none; stroke: var(--signal-a); }
+/* The tool ticks a tray once its bar is full. */
+[data-beat='1'] .s-firmware g:not(.t3) > g :is(.waits, .ticks) { transition: opacity 0.3s 2.2s; }
+
+/* The runbook: tray 2 is hot, the third step turns tray 5 off, and the snapshot brings all back for another try. */
+.s-runbook .trail { stroke: var(--signal-a); opacity: 0.4; stroke-width: 1.75px !important; }
+.s-runbook .wing { stroke: var(--signal-b); stroke-width: 3.5px !important; }
+.s-runbook :is(.rings, .aim, .ticks) { opacity: 0; }
+.s-runbook .rings { stroke: var(--signal-a); stroke-width: 3px !important; }
+.s-runbook .shot { stroke: var(--sl-color-white); stroke-width: 3px !important; opacity: 0; }
+.s-runbook .t2 .bird { transform: translate(28px, 0); }
+.s-runbook .t2 :is(.wing, .trail) { stroke: var(--sl-color-white); }
+.s-runbook .t2 .ring { opacity: 1; stroke-dasharray: none; stroke: var(--signal-a); }
+.s-runbook .rings { opacity: 1; }
+.s-runbook .aim { stroke: var(--sl-color-white); stroke-width: 3px; }
+:is([data-beat='0'], [data-beat='2']) .s-runbook .shot { opacity: 1; }
+.s-runbook .cause { opacity: 0; }
+.s-runbook .cause path { stroke: var(--sl-color-white); }
+.s-runbook .hand { fill: var(--sl-color-white); }
+[data-beat='0'] .s-runbook .cause { opacity: 1; }
+[data-beat='1'] .s-runbook :is(.n0, .n1) .ticks, [data-beat='3'] .s-runbook .ticks { opacity: 1; }
+[data-beat='1'] .s-runbook .aim.wrong, [data-beat='3'] .s-runbook .aim.right { opacity: 1; }
+[data-beat='1'] .s-runbook .aim.wrong { stroke-dasharray: 9 6; }
+:is([data-beat='1'], [data-beat='3']) .s-runbook .n2 .line { stroke: var(--sl-color-white); stroke-width: 3.5px; }
+[data-beat='1'] .s-runbook .n2 .line { stroke-dasharray: 5 6; }
+[data-beat='1'] .s-runbook .t5 :is(.tray, .bmc), [data-beat='3'] .s-runbook .t2 .tray { stroke: var(--sl-color-gray-4); stroke-dasharray: 3 7; }
+[data-beat='1'] .s-runbook .t5 .bmc { stroke: var(--signal-b); stroke-dasharray: none; }
+[data-beat='1'] .s-runbook .t5 .bird, [data-beat='3'] .s-runbook .t2 .bird { opacity: 0; }
+
+/* The cabling: two plugs of host 3 are in each other's ports, and the way from its first card goes over the spine. */
+.s-cabling :is(.c0 .flow, .chip.c0, .up .flow) { stroke: var(--signal-a); }
+.s-cabling :is(.c1 .flow, .chip.c1) { stroke: var(--signal-b); }
+.s-cabling :is(.design, .mended, .round) { opacity: 0; }
+.s-cabling .design .wire { stroke: var(--sl-color-gray-3); stroke-dasharray: 2 7; }
+[data-beat='1'] .s-cabling .design, [data-beat='1'] .s-cabling .ring { opacity: 1; }
+[data-beat='1'] .s-cabling .bad .wire { stroke: var(--sl-color-white); stroke-width: 3px !important; stroke-dasharray: 9 6; }
+[data-beat='1'] .s-cabling .bad .box { stroke: var(--sl-color-white); }
+[data-beat='1'] .s-cabling .bad .flow, [data-beat='2'] .s-cabling :is(.c0, .c1, .up) .flow { opacity: 0; }
+[data-beat='2'] .s-cabling .round { opacity: 1; }
+.s-cabling .round .flow { stroke: var(--signal-b); stroke-dasharray: 1 6 !important; }
+/* All hosts wait for host 3 until its plugs are swapped. */
+:is([data-beat='0'], [data-beat='1'], [data-beat='2']) .s-cabling .bad .job { stroke: var(--sl-color-white); transform: scaleX(0.4); }
+.s-cabling .glow { stroke: var(--signal-b); stroke-width: 9px; opacity: 0.35; }
+[data-beat='3'] .s-cabling .mended { opacity: 1; }
+[data-beat='3'] .s-cabling .bad :is(.wire, .flow) { opacity: 0; }
+
+/* The lost devices: an alert for each, the way up from them to their switch, and one part to replace. */
+.s-find :is(.alert, .climb, .twin, .bad .flow) { opacity: 0; }
+:is([data-beat='0'], [data-beat='1'], [data-beat='2']) .s-find .bad .device > * { stroke: var(--sl-color-gray-4); stroke-dasharray: 3 6; }
+.s-find .bad .chip { stroke: var(--sl-color-gray-3); }
+.s-find .alert * { stroke: var(--sl-color-white); fill: var(--sl-color-bg); }
+.s-find .alert path { stroke-width: 3px; }
+:is([data-beat='0'], [data-beat='1']) .s-find .alert, [data-beat='1'] .s-find .swap { opacity: 1; }
+.s-find .climb { clip-path: inset(-10px); }
+.s-find .climb path { stroke: var(--sl-color-white); stroke-width: 3.5px; }
+[data-beat='2'] .s-find .climb { opacity: 1; }
+:is([data-beat='2'], [data-beat='3']) .s-find .bad .hub { stroke: var(--sl-color-white); stroke-width: 3.5px; stroke-dasharray: 9 6; }
+[data-beat='3'] .s-find .part { opacity: 1; stroke: var(--signal-a); stroke-width: 3.5px; stroke-dasharray: none; }
+[data-beat='3'] .s-find .twin { opacity: 1; }
+.s-find .twin rect { stroke-dasharray: 4 5; }
+.s-find .twin .box { stroke: var(--sl-color-white); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-moving] [data-now] .fan { animation: turn 3s linear infinite; }
+  [data-moving] [data-now] .flow { animation: flow 0.9s linear infinite; }
+  [data-moving] [data-now] .bob { animation: bob 3.4s ease-in-out infinite; }
+  /* The hand, the heat, the tray, the alert, and then the snapshot. */
+  [data-moving] [data-now][data-beat='0'] .s-runbook {
+    .hand { animation: reach 0.6s 0.2s ease-out both; }
+    .heat { animation: show 0.4s 0.8s both; }
+    .t2 .bird { animation: warm 0.9s 1s ease-in-out backwards; }
+    .t2 .wing { animation: whiten 0.9s 1s backwards; }
+    .t2 .ring { animation: show 0.3s 1.7s both; }
+    .fires { animation: show 0.4s 2s both; }
+    .rings { animation: show 0.3s 2.4s both; }
+    .shot { animation: show 0.3s 3s both; }
+  }
+  [data-moving] [data-now][data-beat='0'] .runbook .lb[data-on='0'] ~ .lb[data-on='0'] { animation: show 0.3s 3s both; }
+  /* The bars of a slow job, and of one in step. */
+  [data-moving] [data-now]:is([data-beat='0'], [data-beat='2']) .s-cabling .job { animation: step 4s ease-out both; }
+  [data-moving] [data-now]:is([data-beat='0'], [data-beat='2']) .s-cabling .bad .job { animation: lag 4s linear both; }
+  [data-moving] [data-now][data-beat='3'] .s-cabling .job { animation: step 2s ease-out 2 both; }
+  /* One device after the other goes, and its alert comes. */
+  [data-moving] [data-now][data-beat='0'] .s-find .bad .device > * { animation: alive 0.3s calc(0.5s + var(--i) * 0.35s) backwards; }
+  [data-moving] [data-now][data-beat='0'] .s-find .alert { animation: show 0.3s calc(0.7s + var(--i) * 0.35s) both; }
+  [data-moving] [data-now][data-beat='2'] .s-find .climb { animation: climb 1.4s 0.3s ease-in-out both; }
+  [data-moving] [data-now][data-beat='2'] .s-find .bad .hub { animation: alive 0.3s 1.6s backwards; }
+  [data-moving] [data-now][data-beat='0'] .s-bmc .out { animation: go 1.1s 0.2s ease-in-out both; }
+  [data-moving] [data-now][data-beat='0'] .s-bmc .in { animation: go 1.1s 1.4s ease-in-out both; }
+  [data-moving] [data-now][data-beat='1'] .s-bmc .out { animation: go 0.8s ease-in-out 2 alternate both; }
+  [data-moving] [data-now][data-beat='1'] .s-bmc .in { animation: go 0.9s 1.7s ease-in-out both; }
+  [data-moving] [data-now][data-beat='2'] .s-bmc .out { animation: enter 1.2s ease-in-out both; }
+  [data-moving] [data-now][data-beat='3'] .s-bmc .image { animation: refuse 2.6s ease-in-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck:defined * { transition: none !important; animation: none !important; }
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+@keyframes bob { 50% { transform: translateY(5px); } }
+@keyframes go { 0% { offset-distance: 0; opacity: 1; } 95% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes enter { 0% { offset-distance: 0; opacity: 1; } 100% { offset-distance: 100%; opacity: 1; } }
+@keyframes refuse { 0% { offset-distance: 0; opacity: 1; } 40%, 55% { offset-distance: 92%; } 90% { opacity: 1; } 100% { offset-distance: 0; opacity: 0; } }
+@keyframes show { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes reach { 0% { opacity: 0; transform: translateX(-26px); } 100% { opacity: 1; transform: none; } }
+@keyframes warm { 0% { transform: none; } }
+@keyframes whiten { 0% { stroke: var(--signal-b); } }
+@keyframes alive { 0%, 99% { stroke: var(--sl-color-gray-2); stroke-dasharray: none; } }
+@keyframes climb { 0% { clip-path: inset(100% -10px -10px); } 100% { clip-path: inset(-10px); } }
+@keyframes step { 0% { transform: scaleX(0); } 45%, 100% { transform: none; } }
+@keyframes lag { 0% { transform: scaleX(0); } 100% { transform: scaleX(0.4); } }

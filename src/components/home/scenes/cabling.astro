@@ -1,0 +1,43 @@
+---
+// Four hosts with two cards each. By the design card 1 goes to leaf 1 and card 2 to leaf 2. Host 3 has them the wrong way round, so the
+// way from its card 1 to that of host 1 is over the spine. The bar in a host is its share of one job, in which each waits for all.
+const leaf = [58, 322];
+const swapped = 2;
+const host = (h: number) => 14 + h * 136;
+const cable = (h: number, card: number, to: number) => {
+  const [x, y] = [host(h) + 34 + card * 56, leaf[to] + 28 + h * 42];
+  return `M${x} 238 C${x} 180 ${y} 190 ${y} 122`;
+};
+const all = [0, 1, 2, 3].flatMap((h) => [0, 1].map((card) => ({ h, card, d: cable(h, card, h === swapped ? 1 - card : card) })));
+const up = [`M${leaf[0] + 134} 96 L250 34`, `M${leaf[1] + 46} 96 L310 34`];
+const back = `M${leaf[1] + 28 + swapped * 42} 122 V109 H${leaf[1] + 46} V96 L310 34 V20 H250 V34 L${leaf[0] + 134} 96 V109 H${leaf[0] + 28} V122`;
+---
+<g class="s-cabling">
+  {up.map((d) => <g class="up"><path class="wire" d={d} /><path class="flow" d={d} /></g>)}
+  {all.map(({ h, card, d }) => (
+    <g class:list={[`c${card}`, { bad: h === swapped }]}>
+      <path class="wire" d={d} />
+      <path class="flow" d={d} />
+    </g>
+  ))}
+  <g class="design">{[0, 1].map((card) => <path class={`wire c${card}`} d={cable(swapped, card, card)} />)}</g>
+  <g class="mended">{[0, 1].map((card) => <g class={`c${card}`}><path class="wire" d={cable(swapped, card, card)} /><path class="flow" d={cable(swapped, card, card)} /></g>)}</g>
+  <rect class="box" x="220" y="8" width="120" height="26" rx="4" />
+  {leaf.map((x) => (
+    <g>
+      <rect class="box" x={x} y="96" width="180" height="26" rx="4" />
+      <circle class="ring" cx={x + 28 + swapped * 42} cy="122" r="17" />
+    </g>
+  ))}
+  {[0, 1, 2, 3].map((h) => (
+    <g class:list={{ bad: h === swapped }}>
+      <rect class="box" x={host(h)} y="232" width="124" height="60" rx="4" />
+      {[0, 1].map((card) => <rect class={`chip c${card}`} x={host(h) + 14 + card * 56} y="240" width="40" height="22" rx="3" />)}
+      <path class="track" d={`M${host(h) + 14} 277 H${host(h) + 110}`} />
+      <path class="fill job" style={`transform-origin:${host(h) + 14}px`} d={`M${host(h) + 14} 277 H${host(h) + 110}`} />
+    </g>
+  ))}
+  <g class="round">
+    {[cable(swapped, 0, 1), back, cable(0, 0, 0)].map((d) => <Fragment><path class="glow" d={d} /><path class="flow" d={d} /></Fragment>)}
+  </g>
+</g>

@@ -1,0 +1,73 @@
+---
+// The PCIe tree of one machine: three switches under the CPU, and their devices. The six devices of the middle one are gone, and that
+// switch sits on a riser. At the top right is a simulated machine without the same switch, to compare with.
+type Kind = 'gpu' | 'nic' | 'disk';
+const branches: { at: number; bad?: boolean; devices: [Kind, number][] }[] = [
+  { at: 58, devices: [['gpu', 32], ['disk', 84]] },
+  { at: 502, devices: [['gpu', 476], ['nic', 528]] },
+  { at: 280, bad: true, devices: [['gpu', 150], ['gpu', 202], ['nic', 254], ['nic', 306], ['disk', 358], ['disk', 410]] },
+];
+const down = (from: number, x: number) => {
+  const start = from + (x - from) * 0.25;
+  return `M${start} 160 C${start} 186 ${x} 180 ${x} 208`;
+};
+const trunk = (at: number) => {
+  const start = 280 + (at - 280) * 0.15;
+  return `M${start} 90 C${start} 114 ${at} 104 ${at} 130`;
+};
+---
+<g class="s-find">
+  <rect class="ink" x="2" y="54" width="556" height="248" rx="7" />
+  {branches.map(({ at, bad, devices }) => (
+    <g class:list={{ bad }}>
+      <path class="wire" d={trunk(at)} />
+      <path class="flow" d={trunk(at)} />
+      {bad && <rect class="box" x="128" y="122" width="304" height="46" rx="4" />}
+      {devices.map(([kind, x], i) => (
+        <g style={`--i:${i}`}>
+          <path class="wire" d={down(at, x)} />
+          <path class="flow" d={down(at, x)} />
+          <g class="device" transform={`translate(${x} 208)`}>
+            {kind === 'gpu' && (
+              <Fragment>
+                <rect class="box" x="-20" y="0" width="40" height="56" rx="4" /><rect class="chip" x="-10" y="8" width="20" height="20" rx="2" />
+                <path class="ink" d="M-11 37 V48 M-4 37 V48 M4 37 V48 M11 37 V48" />
+              </Fragment>
+            )}
+            {kind === 'nic' && (
+              <Fragment>
+                <rect class="box" x="-20" y="0" width="40" height="42" rx="4" /><path class="ink" d="M-10 13 H10 M-10 22 H10" />
+                <rect class="chip" x="-14" y="42" width="11" height="13" rx="1" /><rect class="chip" x="3" y="42" width="11" height="13" rx="1" />
+              </Fragment>
+            )}
+            {kind === 'disk' && (
+              <Fragment>
+                <path class="box" d="M-18 8 V47 C-18 58 18 58 18 47 V8" /><path class="box" d="M-18 8 C-18 -3 18 -3 18 8 C18 19 -18 19 -18 8" />
+                <path class="chip" d="M-18 28 C-18 39 18 39 18 28" />
+              </Fragment>
+            )}
+          </g>
+        </g>
+      ))}
+      {bad && (
+        <Fragment>
+          <g class="climb">{devices.map(([, x]) => <path d={down(at, x)} />)}</g>
+          {devices.map(([, x], i) => (
+            <g style={`--i:${i}`}>
+              <rect class="ring swap" x={x - 24} y="203" width="48" height="66" rx="7" />
+              <g class="alert"><circle cx={x} cy="204" r="11" /><path d={`M${x} 198 V205 M${x} 209.5 V210`} /></g>
+            </g>
+          ))}
+          <rect class="ring part" x="120" y="114" width="320" height="62" rx="9" />
+        </Fragment>
+      )}
+      <rect class="box hub" x={at - 44} y="130" width="88" height="30" rx="4" />
+    </g>
+  ))}
+  <rect class="box" x="236" y="62" width="88" height="28" rx="4" />
+  <g class="twin">
+    <rect class="ink" x="366" y="2" width="184" height="44" rx="5" />
+    <rect class="box" x="386" y="8" width="32" height="11" rx="2" />
+    {[0, 1, 2, 3, 4, 5].map((i) => <path class="ink" d={`M${397 + i * 2} 19 L${380 + i * 8.8} 38`} />)}
+  </g>
+</g>

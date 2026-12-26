@@ -1,0 +1,85 @@
+/* The engine: a low card with the engine, the weights and the speed, the counter below it, and the strokes in words. What moves
+   is up to the script. */
+.engine { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; margin-top: clamp(3.5rem, 6vw, 5rem); }
+.engine * { margin: 0; }
+.engine .head { max-width: 46rem; font-size: 1.0625rem; line-height: 1.5; }
+.engine h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 450; line-height: 1.1; text-wrap: balance; }
+.engine .head p { margin-top: 0.75rem; }
+.engine .pause { align-self: end; }
+.engine:not(:defined) .pause { visibility: hidden; }
+
+.works { grid-column: 1 / -1; }
+.card { display: flex; border: 1.5px solid var(--sl-color-gray-5); border-radius: 6px; overflow: hidden; }
+.motor { flex: 515; min-width: 0; aspect-ratio: 515 / 208; mask-image: linear-gradient(90deg, transparent, #000 12%); }
+.drives { flex: 545; min-width: 0; aspect-ratio: 545 / 208; }
+/* The bugs come out from under the card. */
+.counter { display: grid; grid-template-columns: repeat(5, 1fr); padding: 0.3rem 0 0.2rem; border-bottom: 5px solid; border-image: linear-gradient(90deg in oklab, var(--signal-a), var(--signal-b) 60%, var(--redline) 60%, var(--hot)) 1; overflow: hidden; }
+.counter div { display: flex; flex-wrap: wrap-reverse; align-content: flex-start; gap: 0 0.15rem; padding-inline: 0.25rem; min-height: 1.4rem; }
+.counter svg { width: 1.6rem; }
+.engine .counter .bug:not(.loose) { fill: currentColor; stroke: currentColor; }
+.ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4rem !important; font-size: 0.9375rem; line-height: 1.35; }
+.ends .cool { white-space: nowrap; font-weight: 600; color: var(--signal-text-a); }
+.ends p + p { text-align: end; }
+.ends b { font-weight: 600; color: var(--hot); }
+
+.engine svg { display: block; fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.engine :is(.ink, .valve) { stroke: var(--sl-color-gray-3); }
+.engine .valve { stroke-width: 4.5; }
+.engine .plug { stroke: var(--sl-color-gray-3); stroke-width: 2.5; }
+.engine .pipe { stroke: var(--sl-color-gray-5); stroke-width: 3; }
+.engine .solid { fill: var(--sl-color-bg); stroke: none; }
+.engine .case { fill: var(--sl-color-bg); stroke: var(--sl-color-gray-3); }
+.engine .wall { stroke: url(#engine-wall); stroke-width: 7; stroke-linecap: butt; }
+.engine .bug { stroke-width: 2.75; }
+.engine .loose, .counter .loose { fill: var(--sl-color-bg); stroke: var(--hot); }
+.engine .spark { stroke: var(--signal-white); }
+.engine :is(.piston, .rod) :is(path, circle) { fill: var(--sl-color-bg); stroke: var(--sl-color-white); }
+.engine .crank :is(path, circle) { fill: var(--sl-color-bg); stroke: var(--signal-a); }
+.engine .belt { stroke: var(--sl-color-gray-5); stroke-width: 6; }
+.engine .belt.teeth { stroke: var(--sl-color-gray-3); stroke-linecap: butt; }
+.engine .rope { stroke: var(--sl-color-gray-3); stroke-width: 2.5; }
+.engine .wheel { stroke: var(--signal-b); }
+.engine .drum { fill: var(--sl-color-bg); }
+.engine .weight rect { fill: var(--sl-color-bg); }
+.engine .level { stroke: var(--sl-color-gray-5); stroke-width: 6; }
+.engine :is(.level.quality, .weight.quality) { stroke: var(--signal-b); }
+.engine :is(.level.wait, .weight.wait) { stroke: var(--hot); }
+.engine .track { stroke: var(--sl-color-gray-5); stroke-width: 7; }
+.engine .speed { stroke: var(--signal-b); stroke-width: 7; }
+.engine .needle { stroke: var(--sl-color-white); stroke-width: 5; }
+.engine .hub { fill: var(--sl-color-bg); stroke: var(--sl-color-white); }
+.engine text { fill: var(--sl-color-white); stroke: none; font: 600 17px var(--__sl-font); text-anchor: middle; dominant-baseline: central; }
+
+.engine ol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 0; list-style: none; }
+.engine li { padding-top: 0.6rem; border-top: 3px solid var(--sl-color-gray-5); }
+.engine h3 { font-size: 1.25rem; font-weight: 550; line-height: 1.2; color: var(--sl-color-gray-3); }
+.engine li p { margin-top: 0.25rem; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+[data-stroke='0'] li:nth-child(1), [data-stroke='1'] li:nth-child(2), [data-stroke='2'] li:nth-child(3), [data-stroke='3'] li:nth-child(4) {
+  border-color: var(--signal-a);
+  h3 { color: var(--sl-color-white); }
+}
+
+.engine .still { display: none; }
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .engine li { border-color: var(--sl-color-gray-5) !important; }
+  .engine h3 { color: var(--sl-color-white); }
+  .engine .still { display: block; width: 100%; max-width: 11rem; margin-bottom: 0.5rem; }
+}
+@media (scripting: none) { .engine .pause { display: none; } }
+
+/* Seven bugs are the most of a stop. They have to fit in the height that is there from the start. */
+@media (max-width: 75rem) { .counter svg { width: 1.4rem; } }
+@media (max-width: 61.99rem) { .engine text { font-size: 20px; } .ends { font-size: 0.875rem; } .counter svg { width: 1.15rem; } }
+/* On a phone what the engine drives is under it, and the strokes are a list. */
+@media (max-width: 49.99rem) {
+  .works { max-width: 30rem; }
+  .card { flex-direction: column; }
+  .card svg { flex: none; width: 100%; }
+  .counter svg { width: 0.9rem; }
+  .counter div { gap: 0; padding-inline: 0.15rem; }
+  .counter div { min-height: 1.75rem; }
+  .ends p + p { max-width: 62%; }
+  .engine ol { grid-template-columns: 1fr; gap: 0.6rem; }
+  .engine li { padding: 0.15rem 0 0.15rem 0.9rem; border-top: 0; border-inline-start: 3px solid var(--sl-color-gray-5); }
+}
+@media (max-width: 22.4rem) { .engine text { font-size: 23px; } .counter svg { width: 0.75rem; } }

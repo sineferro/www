@@ -1,0 +1,124 @@
+---
+// The dial: radio buttons round a knob, on an arc that fills as it is turned, and a switch for the BMC's side. What shows is up
+// to the buttons alone, so all but the turning by hand works without a script.
+import Readout from './Readout.astro';
+import Words from './Words.astro';
+import { fill, stops, tint } from '../../home/dial';
+import { stateOf } from '../../home/facts';
+import { dial, firmware, settings, states } from '../../home/words';
+import '../../styles/home-dial.css';
+
+const R = 132;
+const [from, to] = [stops[0], stops[stops.length - 1]];
+const at = (angle: number) => {
+  const a = (angle * Math.PI) / 180;
+  return `${(R * Math.sin(a)).toFixed(2)} ${(-R * Math.cos(a)).toFixed(2)}`;
+};
+const arc = (a: number, b: number) => `M${at(a)} A${R} ${R} 0 ${b - a > 180 ? 1 : 0} 1 ${at(b)}`;
+// An svg has no gradient along a line, so the arc is short pieces, each a little further from one colour to the other. They
+// reach under the next one, or the gaps show, and past the ends, which the mask rounds.
+const step = 5;
+const pieces = Array.from({ length: (to - from) / step }, (_, i) => {
+  const a = from + i * step;
+  return { d: arc(a === from ? a - 5 : a - 1, a + step + (a + step === to ? 5 : 0)), colour: tint(a + step / 2) };
+});
+---
+
+<bench-dial class="dial not-content" aria-labelledby="dial" role="group">
+  <div class="head">
+    <h2 id="dial">{dial.title}</h2>
+    <p>{dial.intro}</p>
+    <p class="warn">{dial.warn}</p>
+  </div>
+  <div class="control">
+    <div class="face" role="radiogroup" aria-label={dial.label}>
+      <svg viewBox="-190 -176 380 330" aria-hidden="true">
+        <mask id="dial-fill" maskUnits="userSpaceOnUse" x="-190" y="-176" width="380" height="330">
+          <path d={arc(from, to)} pathLength={fill(to)} style={`--sweep: ${fill(to)}`} />
+        </mask>
+        <path class="rail" d={arc(from, to)} />
+        <g class="lit" mask="url(#dial-fill)">{pieces.map(({ d, colour }) => <path d={d} style={`stroke: ${colour}`} />)}</g>
+        {stops.map((stop) => <circle class="at" r="3.5" transform={`rotate(${stop}) translate(0 ${-R})`} />)}
+        <circle class="grip" r="82" />
+        <g class="hand"><path d="M0 -77 V-53" /><circle class="end" r="10" cy={-R} /></g>
+        <g class="chip"><rect x="-26" y="-26" width="52" height="52" rx="7" /><path d="M-13 -26 V-35 M0 -26 V-35 M13 -26 V-35 M-13 26 V35 M0 26 V35 M13 26 V35" /></g>
+        <text class="name" y="6">BMC</text>
+      </svg>
+      {
+        settings.map(({ mark }, i) => (
+          <label class={`stop-${i}`}>
+            <input type="radio" name="setting" value={i} checked={i === 1} aria-describedby={`runs-${i}`} />
+            <span>{mark}</span>
+          </label>
+        ))
+      }
+    </div>
+    <label class="switch">
+      <input type="checkbox" role="switch" name="firmware" />
+      <span>{dial.switch}</span>
+    </label>
+  </div>
+  <div class="readouts">
+    <div class="pile">{settings.map((setting, i) => <Readout {...setting} class={`set set-${i}`} runsId={`runs-${i}`} />)}</div>
+    <div class="pile side">{Object.entries(firmware).map(([id, side]) => <Readout {...side} class={`fw fw-${id}`} />)}</div>
+  </div>
+  <p class="mix">
+    <Words text={dial.mix} /> {stateOf('parliament') === 'unreleased' && `${states.unreleased}: parliament.`} {dial.rough}
+  </p>
+</bench-dial>
+
+<script>
+  import { fill, nearest, press, turn } from '../../home/dial';
+
+  class BenchDial extends HTMLElement {
+    connectedCallback() {
+      const face = this.querySelector<HTMLElement>('.face')!;
+      const svg = face.querySelector('svg')!;
+      const radios = [...face.querySelectorAll('input')];
+      const chip = this.querySelector<HTMLInputElement>('.switch input')!;
+      const at = () => radios.findIndex((radio) => radio.checked);
+      const settle = () => (chip.disabled = at() === 0 || at() === radios.length - 1);
+      const set = (to: number) => {
+        radios[to].checked = true;
+        settle();
+      };
+      const follow = ({ clientX, clientY }: PointerEvent) => {
+        const { left, top, width, height } = svg.getBoundingClientRect();
+        // The middle of the dial, from the svg's viewBox.
+        const angle = turn(clientX - left - width / 2, clientY - top - (height * 176) / 330, width / 2);
+        if (angle === undefined) return;
+        this.style.setProperty('--turn', `${angle}deg`);
+        this.style.setProperty('--fill', `${fill(angle)}`);
+        set(nearest(angle));
+      };
+      const release = () => {
+        this.removeAttribute('data-held');
+        this.style.removeProperty('--turn');
+        this.style.removeProperty('--fill');
+      };
+      svg.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        svg.setPointerCapture(event.pointerId);
+        follow(event);
+        radios[at()].focus({ preventScroll: true });
+      });
+      svg.addEventListener('pointermove', (event) => {
+        if (!svg.hasPointerCapture(event.pointerId)) return;
+        this.toggleAttribute('data-held', true);
+        follow(event);
+      });
+      svg.addEventListener('lostpointercapture', release);
+      face.addEventListener('keydown', (event) => {
+        const to = press(event.key, at());
+        if (to === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        set(to);
+        radios[to].focus({ preventScroll: true });
+      });
+      face.addEventListener('change', settle);
+      settle();
+    }
+  }
+  customElements.define('bench-dial', BenchDial);
+</script>

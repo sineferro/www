@@ -1,0 +1,160 @@
+---
+// Why to test without the hardware, as an engine: bugs are its fuel, and it moves the test for each one to the left, to the cool
+// side of the dial. It takes quality up and the wait down, and with the quality the speed goes up. The bugs go out behind the
+// card and fall into a counter below it. The page has it at rest. Where nothing moves by itself, each stroke has a small still.
+import Bug from './Bug.astro';
+import Cylinder from './Cylinder.astro';
+import { heat, redline, stops } from '../../home/dial';
+import { Engine, falls, hot, level, pose, rope, stroke, tooth, walls, weight, wheel } from '../../home/engine';
+import { engine } from '../../home/words';
+import '../../styles/home-engine.css';
+
+const { angle } = new Engine(true);
+const at = pose(angle);
+const stills = [110, 320, 390, 577];
+// The redline begins at once. A wall of the cylinder has these colours, and so has the counter by its style.
+const [near, far] = [level(stops[0]), level(stops[4])];
+const share = (level(redline) - near) / (far - near);
+const colours = [[0, stops[0]], [share, redline - 0.001], [share, redline], [1, stops[4]]] as const;
+
+// The belt leaves both wheels where it touches them.
+const { x, pulley, rim, drum } = wheel;
+const sin = (rim - pulley) / x;
+const cos = Math.sqrt(1 - sin ** 2);
+const belt = `M${-pulley * sin} ${-pulley * cos} L${x - rim * sin} ${-rim * cos} A${rim} ${rim} 0 1 1 ${x - rim * sin} ${rim * cos} L${-pulley * sin} ${pulley * cos}`;
+const { off, y, block } = rope;
+const top = y - block;
+const over = [-1, 1].map((side) => `M${side * drum} 0 V${y} Q${side * drum} ${top} ${side * (drum + block)} ${top} H${side * (off - block)} Q${side * off} ${top} ${side * off} ${y}`).join(' ');
+const spokes = [0, 72, 144, 216, 288].map((angle) => `M${polar(angle, drum + 5)} L${polar(angle, rim - 7)}`).join(' ');
+const rail = `V${weight.high}`;
+const face = `M${polar(-110, 58)} A58 58 0 1 1 ${polar(110, 58)}`;
+
+function polar(angle: number, r: number) {
+  const a = (angle * Math.PI) / 180;
+  return `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`;
+}
+---
+
+<bug-engine class="engine not-content" aria-labelledby="engine" role="group" data-stroke={stroke(angle)}>
+  <div class="head">
+    <h2 id="engine">{engine.title}</h2>
+    <p>{engine.text}</p>
+  </div>
+  <button class="pause" type="button" data-does="pause" data-pause={engine.pause} data-play={engine.run} aria-label={engine.pause}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path class="ii" d="M7 4 V16 M13 4 V16" /><path class="go" d="M6 4 L16 10 L6 16 Z" /></svg>
+  </button>
+  <div class="works">
+    <div class="card" aria-hidden="true">
+      <svg class="motor" viewBox="-420 -112 515 208">
+        <defs>
+          <linearGradient id="engine-wall" gradientUnits="userSpaceOnUse" x1={near} x2={far} y1="0" y2="0">
+            {colours.map(([offset, stop]) => <stop offset={offset} style={`stop-color: ${heat(stop)}`} />)}
+          </linearGradient>
+        </defs>
+        <Cylinder angle={angle}>
+          <path class="belt" d={belt} />
+          <path class="belt teeth" data-part="belt" d={belt} stroke-dasharray={`3 ${tooth - 3}`} {...at.belt} />
+        </Cylinder>
+      </svg>
+      <svg class="drives" viewBox="95 -112 545 208">
+        <path class="pipe" d={walls()} />
+        {[0, 1, 2].map((j) => <g class="bug" data-part={`behind${j}`} {...at[`behind${j}`]}><Bug /></g>)}
+        <path class="belt" d={belt} />
+        <path class="belt teeth" data-part="belt" d={belt} stroke-dasharray={`3 ${tooth - 3}`} {...at.belt} />
+        <g transform={`translate(${x} 0)`}>
+          <path class="rope" d={over} />
+          <path class="rope" data-part="ropes" {...at.ropes} />
+          <g class="wheel" data-part="wheel" {...at.wheel}><path d={spokes} /><circle r={rim - 7} /></g>
+          <g class="wheel" data-part="drum" {...at.drum}><circle class="drum" r={drum} /><path d="M0 0 V-8" /></g>
+          {(['wait', 'quality'] as const).map((name) => {
+            const side = name === 'wait' ? -1 : 1;
+            return (
+              <>
+                <path class="level" d={`M${side * (off + 58)} ${weight.low} ${rail}`} />
+                <path class={`level ${name}`} d={`M${side * (off + 58)} ${weight.low} ${rail}`} pathLength="1" stroke-dasharray="1 2" data-part={`${name}Level`} {...at[`${name}Level`]} />
+                <g class={`weight ${name}`} data-part={name} {...at[name]}><rect x="-46" y={-weight.half} width="92" height={weight.half * 2} rx="6" /><text>{engine[name]}</text></g>
+              </>
+            );
+          })}
+        </g>
+        <g class="gauge" transform="translate(558 0)">
+          <path class="track" d={face} />
+          <path class="speed" d={face} pathLength="1" stroke-dasharray="1 2" data-part="speed" {...at.speed} />
+          <g data-part="needle" {...at.needle}><path class="needle" d="M0 0 V-42" /></g>
+          <circle class="hub" r="6" />
+          <text y="44">{engine.velocity}</text>
+        </g>
+      </svg>
+    </div>
+    <div class="counter" aria-hidden="true">
+      {stops.map((stop, column) => (
+        <div style={`color: ${heat(stop)}`}>
+          {falls.map((bug, i) => bug.column === column && <svg class="bug" viewBox="-15 -13 30 26" data-part={`fallen${i}`} {...at[`fallen${i}`]}><Bug /></svg>)}
+          {stop === stops[4] && Array.from({ length: hot }, () => <svg class="bug loose" viewBox="-15 -13 30 26"><Bug /></svg>)}
+        </div>
+      ))}
+    </div>
+    <div class="ends">
+      <p class="cool">{engine.cool}</p>
+      <p><b>{engine.hot}</b> {engine.rest}</p>
+    </div>
+  </div>
+  <ol>
+    {engine.strokes.map(({ name, text }, i) => (
+      <li>
+        <svg class="still" viewBox="-420 -112 340 208" aria-hidden="true"><Cylinder angle={stills[i]} /></svg>
+        <h3>{name}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+</bug-engine>
+
+<script>
+  import { Engine, pose, stroke } from '../../home/engine';
+  import { stage } from '../../home/stage';
+
+  class BugEngine extends HTMLElement {
+    connectedCallback() {
+      const engine = new Engine(matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const works = this.querySelector('.works')!;
+      const button = this.querySelector('button')!;
+      const parts = [...works.querySelectorAll('[data-part]')].map((part) => ({ part, name: part.getAttribute('data-part')! }));
+      let asked = 0;
+
+      const draw = () => {
+        const all = pose(engine.angle);
+        for (const { part, name } of parts) {
+          for (const [key, value] of Object.entries(all[name])) if (part.getAttribute(key) !== value) part.setAttribute(key, value);
+        }
+        const now = `${stroke(engine.angle)}`;
+        if (this.dataset.stroke !== now) this.dataset.stroke = now;
+      };
+      const frame = (time: number) => {
+        engine.frame(time);
+        draw();
+        asked = requestAnimationFrame(frame);
+      };
+      // Whatever changed, there is one loop or none.
+      const settle = () => {
+        cancelAnimationFrame(asked);
+        engine.rest();
+        if (engine.runs) asked = requestAnimationFrame(frame);
+        button.dataset.does = engine.wanted ? 'pause' : 'play';
+        button.setAttribute('aria-label', (engine.wanted ? button.dataset.pause : button.dataset.play)!);
+      };
+
+      button.addEventListener('click', () => {
+        engine.toggle();
+        settle();
+      });
+      stage(works, (on) => {
+        engine.seen = on;
+        settle();
+      });
+      draw();
+      settle();
+    }
+  }
+  customElements.define('bug-engine', BugEngine);
+</script>

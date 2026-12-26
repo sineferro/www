@@ -1,0 +1,23 @@
+---
+import { isPart } from '../home/facts';
+
+// The mark of a project of the family, from its drawing in src/assets/marks.
+const { name, class: className } = Astro.props;
+const files = import.meta.glob<string>('../assets/marks/*.svg', { query: '?raw', import: 'default', eager: true });
+const drawing = files[`../assets/marks/${name}.svg`];
+if (!drawing) throw new Error(`no mark of ${name}`);
+
+// What `drawn` in site.css moves: a line is drawn, a node lights, and what is filled or dotted cannot be drawn, so it comes last.
+const part = (tag: string, attributes: string) => {
+  if (/stroke="none"|stroke-dasharray/.test(attributes)) return 'late';
+  if (tag === 'circle') return 'ends';
+  return Number(/stroke-width="([\d.]+)"/.exec(attributes)?.[1]) > 6 ? 'line' : 'line thin';
+};
+const [defs, shapes] = drawing.split('</defs>');
+const parts = shapes.replace(/<(path|circle) ([^>]*?)\/>/g, (_, tag, attributes) => {
+  const kind = part(tag, attributes);
+  return `<${tag} class="${kind}"${kind.startsWith('line') ? ' pathLength="1"' : ''} ${attributes}/>`;
+});
+---
+
+<span class:list={['project-mark', { part: isPart(name) }, className]} style="--ratio: 1.2" set:html={`${defs}</defs>${parts}`} />

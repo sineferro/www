@@ -1,0 +1,75 @@
+/* The loops, their steps, and what the model has on the way. */
+.capture { margin-top: clamp(3.5rem, 6vw, 5rem); }
+.capture * { margin: 0; }
+.capture h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 450; line-height: 1.1; text-wrap: balance; }
+.capture .intro { max-width: min(46rem, 100% - 4rem) !important; margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.5; text-wrap: balance; }
+.capture a { color: var(--sl-color-text-accent); }
+.capture :is(ol, ul) { padding: 0; list-style: none; }
+.capture :is(h3, h4) { font-weight: 550; line-height: 1.25; color: var(--sl-color-white); }
+.capture h3 { font-size: 1.25rem; }
+.capture h4 { font-size: 1.0625rem; }
+
+/* Two loops that meet as the waves of the mark do. As there, one goes from blue to green, and the other one to white. */
+two-loops { display: block; position: relative; }
+two-loops .pause { position: absolute; z-index: 1; top: -2.75rem; right: 0; }
+two-loops:not(:defined) .pause { visibility: hidden; }
+.eight { display: block; width: 100%; margin-top: 1.5rem !important; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.eight .way { stroke-width: 4; }
+.eight circle { stroke: var(--signal-a); stroke-width: 3; fill: var(--sl-color-bg); }
+/* What lights up is over a ground of its own, so that the way never shows through. */
+.eight .ground { stroke: none; }
+.eight .node { fill: var(--signal-a); fill-opacity: 0; }
+.eight .keep .node { fill: var(--signal-b); }
+.eight .light { fill: var(--sl-color-white); stroke: var(--sl-color-bg); }
+.eight .arrow { stroke: var(--signal-b); stroke-width: 3.5; }
+.eight .keep .node { stroke: var(--signal-b); }
+.eight .joint { stroke: var(--signal-b); stroke-width: 4; }
+.eight text { fill: var(--sl-color-white); font-size: 1.0625rem; font-weight: 550; text-anchor: middle; }
+.eight .n { font-size: 0.875rem; font-weight: 600; dominant-baseline: central; }
+.eight .small { fill: var(--sl-color-gray-2); font-size: 0.875rem; font-weight: 400; }
+
+.loops { display: grid; gap: 2.25rem; margin-top: 2rem !important; }
+.loops p { margin-top: 0.2rem; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.loops ol { display: grid; gap: 1.1rem 1.5rem; margin-top: 1rem; }
+.loops li { position: relative; padding-left: 2.4rem; }
+.loops li p { margin-top: 0.15rem; font-size: 0.9375rem; line-height: 1.45; }
+.loops b { position: absolute; top: -0.15rem; left: 0; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 3px solid var(--signal-a); border-radius: 50%; font-size: 0.875rem; font-weight: 600; line-height: 1; color: var(--sl-color-white); }
+.keep b { border-color: var(--signal-b); }
+
+/* The same model at three points on the way. What has changed is lit. */
+.rounds { display: grid; gap: 2rem 1.5rem; margin-top: 2.75rem !important; }
+.rounds > li { display: flex; flex-direction: column; }
+.rounds > li > p { margin: 0.2rem 0 0.9rem; font-size: 0.9375rem; line-height: 1.45; text-wrap: pretty; }
+.rounds ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: auto; padding: 0.75rem; border: 2.5px solid var(--sl-color-gray-4); border-radius: 6px; }
+.rounds ul li { padding: 0.4rem 0.6rem; border: 2px solid var(--at); border-radius: 4px; font-size: 0.875rem; font-weight: 500; line-height: 1.35; color: var(--sl-color-white); }
+.rounds small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--sl-color-gray-2); }
+.rounds .redfish { --at: var(--signal-b); }
+.rounds .inband { --at: var(--signal-a); }
+.rounds .told { --at: var(--sl-color-gray-3); }
+.rounds .production { --at: var(--sl-color-white); }
+.rounds .guess { --at: var(--sl-color-gray-4); border-style: dashed; }
+.rounds .none { --at: transparent; color: var(--sl-color-gray-3); }
+.rounds .none small { color: var(--sl-color-gray-3); }
+.rounds .fresh { background: color-mix(in oklab, var(--at) 18%, transparent); }
+.capture .note { max-width: none !important; text-wrap: balance; margin-top: 1.5rem; font-size: 0.9375rem; line-height: 1.5; color: var(--sl-color-gray-2); }
+.capture .more { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+
+@media (min-width: 40rem) { .loops ol { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 50rem) { .rounds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 61.99rem) { .eight text:not(.n) { font-size: 1.375rem; } .eight .small { font-size: 1.125rem !important; } }
+/* On a phone the names would be too small to read, so the numbers stand for them. And three panels one under another say much the
+   same, so only the last one is there. */
+@media (max-width: 49.99rem) {
+  .eight text:not(.n) { display: none; }
+  .eight .n { font-size: 2.25rem; }
+  .eight .way, .eight circle { stroke-width: 8; }
+  .eight :is(.ground, .node) { r: 32px; }
+  .eight .joint { r: 18px; }
+  .eight .light { r: 20px; }
+  .eight .arrow { scale: 2; stroke-width: 4; }
+  .rounds > li:not(:last-child) { display: none; }
+}
+@media (min-width: 62rem) {
+  .loops { grid-template-columns: minmax(0, 584fr) minmax(0, 464fr); gap: 2.5rem; }
+  .loops > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+}

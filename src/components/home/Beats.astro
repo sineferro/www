@@ -1,0 +1,26 @@
+---
+import { deck } from '../../home/words';
+const { beats, rest } = Astro.props;
+---
+
+<ol class="beats">
+  {
+    beats.map(({ act, say, note, outcome, lost }: any, i: number) => {
+      const Words = say ? 'code' : 'span';
+      return (
+        <li class:list={[outcome, { now: i === rest }]} data-lost={lost}>
+          <button type="button">{act}</button>
+          <Words class="got">
+            {outcome === 'fails' && (
+              <Fragment>
+                <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6 H7.5 M14.5 6 H21 M9 11 L13 1" /></svg>
+                <span class="sr-only">{deck.fails} </span>
+              </Fragment>
+            )}
+            {say?.split(/(?<=":)/).map((part: string) => <Fragment>{part}<wbr /></Fragment>) ?? note}
+          </Words>
+        </li>
+      );
+    })
+  }
+</ol>

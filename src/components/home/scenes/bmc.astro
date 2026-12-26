@@ -1,0 +1,26 @@
+<g class="s-bmc">
+  <path class="ask" d="M6 160 C60 160 70 84 112 84 C150 84 158 160 196 160" />
+  <path class="back" d="M196 160 C158 160 150 236 112 236 C70 236 60 160 6 160" />
+  <rect class="ink frame" x="170" y="26" width="372" height="268" rx="8" />
+  <path class="ink" d="M210 134 V122 M224 134 V122 M238 134 V122 M210 186 V198 M224 186 V198 M238 186 V198 M250 146 H262 M250 160 H290 M250 174 H262" />
+  <rect class="bmcchip" x="198" y="134" width="52" height="52" rx="5" />
+  <circle class="bmc" cx="224" cy="160" r="9" />
+  <g class="host">
+    {[0, 1].map((n) => (
+      <g>
+        <rect class="chip" x="302" y={70 + n * 104} width="62" height="62" rx="4" />
+        <rect class="ink" x="318" y={86 + n * 104} width="30" height="30" rx="2" />
+        <path class="ink" d={[0, 1, 2, 3].map((i) => `M${382 + i * 10} ${68 + n * 104} v66`).join(' ')} />
+      </g>
+    ))}
+    {[82, 160, 238].map((y) => (
+      <g transform={`translate(488 ${y})`}>
+        <circle class="ink" r="29" />
+        <g class="fan"><path class="live" d="M0 0 C6 -10 4 -18 -4 -22 M0 0 C10 6 18 4 22 -4 M0 0 C-6 10 -4 18 4 22 M0 0 C-10 -6 -18 -4 -22 4" /></g>
+      </g>
+    ))}
+  </g>
+  <circle class="pulse out" r="7" />
+  <circle class="pulse in" r="7" />
+  <g class="image"><rect x="-13" y="-13" width="26" height="26" rx="4" /><path d="M-6 0 H6 M0 -6 V6" /></g>
+</g>

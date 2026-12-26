@@ -1,0 +1,153 @@
+---
+// How a machine of your own comes to be simulated: a loop that makes the model, and one that it goes on to, which keeps it true to
+// production. They meet as the two waves of the Sine Ferro mark do. Then what the model has at three points on the way.
+import Words from './Words.astro';
+import { capture } from '../../home/words';
+import '../../styles/home-capture.css';
+
+const { title, text, note, more, loops, joint, rounds, parts, origins, pause, run } = capture;
+
+const mid = 130;
+const swing = 78;
+const ends = [[16, 600], [600, 1064]];
+const at = ([from, to]: number[], share: number, side: number) => [from + (to - from) * share, mid - side * swing * Math.sin(Math.PI * share)];
+const half = (span: number[], side: number) => Array.from({ length: 41 }, (_, i) => at(span, i / 40, side));
+const line = (points: number[][]) => points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L');
+const lobe = (span: number[]) => `M${line([...half(span, 1), ...half(span, -1).reverse()])}Z`;
+// The way of the light, which is one line: from where the loops meet along the lower side of the first and back along its upper
+// one, then across to the lower side of the second, and so back to where it began.
+const way = [...half(ends[0], -1).reverse(), ...half(ends[0], 1), ...half(ends[1], -1), ...half(ends[1], 1).reverse()];
+const passed = way.map(() => 0);
+way.forEach(([x, y], i) => i > 0 && (passed[i] = passed[i - 1] + Math.hypot(x - way[i - 1][0], y - way[i - 1][1])));
+const share = (i: number) => passed[i] / passed[passed.length - 1];
+// The parts of the way at which the light is on a node.
+const visits = (x: number, y: number) => {
+  const far = way.map(([a, b]) => Math.hypot(a - x, b - y));
+  return far.flatMap((d, i) => (d < 14 && d <= (far[i - 1] ?? Infinity) && d < (far[i + 1] ?? Infinity) ? [share(i).toFixed(4)] : [])).join(' ');
+};
+// Each loop goes out from where they meet along its lower side, and back along the upper one.
+const drawn = loops.map(({ id, steps }, l) => {
+  const row = steps.length / 2;
+  const on = (out: number, side: number) => at(ends[l], l === 0 ? 1 - out : out, side);
+  const nodes = steps.map(({ name }, i) => {
+    const side = i < row ? -1 : 1;
+    const gone = ((i % row) + 1) / (row + 1);
+    const [x, y] = on(side < 0 ? gone : 1 - gone, side);
+    return { name, x, y, n: i + 1, label: side > 0 ? y - 26 : y + 38 };
+  });
+  const arrows = [-1, 1].map((side) => {
+    const out = side < 0 ? 1.5 / (row + 1) : 1 - 1.5 / (row + 1);
+    const [[x, y], [x2, y2]] = [on(out, side), on(out - side * 0.01, side)];
+    return `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((Math.atan2(y2 - y, x2 - x) * 180) / Math.PI).toFixed(1)})`;
+  });
+  return { id, d: lobe(ends[l]), nodes, arrows };
+});
+---
+
+<section class="capture not-content" aria-labelledby="capture">
+  <h2 id="capture">{title}</h2>
+  <p class="intro">{text}</p>
+  <two-loops>
+  <button class="pause" type="button" data-does="play" data-pause={pause} data-play={run} aria-label={run}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path class="ii" d="M7 4 V16 M13 4 V16" /><path class="go" d="M6 4 L16 10 L6 16 Z" /></svg>
+  </button>
+  <svg class="eight" viewBox="0 0 1080 260" aria-hidden="true">
+    <defs>
+      {[['make', 'var(--signal-a)', 'var(--signal-b)'], ['keep', 'var(--signal-b)', 'var(--signal-white)']].map(([id, from, to], l) => (
+        <linearGradient id={`loop-${id}`} gradientUnits="userSpaceOnUse" x1={ends[l][0]} x2={ends[l][1]} y1="0" y2="0">
+          <stop stop-color={from} /><stop offset="1" stop-color={to} />
+        </linearGradient>
+      ))}
+    </defs>
+    {drawn.map(({ id, d, nodes, arrows }) => (
+      <g class={id}>
+        <path class="way" d={d} stroke={`url(#loop-${id})`} />
+        {arrows.map((transform) => <g transform={transform}><path class="arrow" d="M-5 -8 L4 0 L-5 8" /></g>)}
+        {nodes.map(({ name, x, y, n, label }) => (
+          <g>
+            <circle class="ground" cx={x} cy={y} r="14" />
+            <circle class="node" cx={x} cy={y} r="14" data-at={visits(x, y)} />
+            <text class="n" x={x} y={y}>{n}</text>
+            <text x={x} y={label}>{name}</text>
+          </g>
+        ))}
+      </g>
+    ))}
+    <circle class="joint" cx="600" cy={mid} r="9" />
+    <text class="small" x="600" y="196">{joint.map((line, i) => <tspan x="600" dy={i ? '1.25em' : 0}>{line}</tspan>)}</text>
+    <circle class="light" r="8" style={`offset-path: path('M${line(way)}')`} />
+  </svg>
+  </two-loops>
+  <div class="loops">
+    {
+      loops.map(({ id, name, text, steps }) => (
+        <section class={id}>
+          <h3>{name}</h3>
+          <p>{text}</p>
+          <ol>
+            {steps.map(({ name, text }, i) => <li><b aria-hidden="true">{i + 1}</b><h4>{name}</h4><p>{text}</p></li>)}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+  <ol class="rounds">
+    {
+      rounds.map(({ name, text }, round) => (
+        <li>
+          <h3>{name}</h3>
+          <p>{text}</p>
+          <ul>
+            {parts.map(({ name, from }) => (
+              <li class:list={[from[round], { fresh: round > 0 && from[round] !== from[round - 1] }]}>{name} <small>{origins[from[round]]}</small></li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="note">{note}</p>
+  <p class="more"><Words text={more} /></p>
+</section>
+
+<script>
+  import { stage } from '../../home/stage';
+
+  // The light goes round the first loop, across to the second, and back to the first. Each step is lit as it passes.
+  const roundTime = 12000;
+
+  class TwoLoops extends HTMLElement {
+    moves: Animation[] = [];
+    seen = false;
+    wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    connectedCallback() {
+      const timing = { duration: roundTime, iterations: Infinity };
+      this.moves = [
+        this.querySelector('.light')!.animate([{ offsetDistance: '0%' }, { offsetDistance: '100%' }], timing),
+        ...[...this.querySelectorAll<SVGElement>('.node')].map((node) => {
+          const times = node.dataset.at!.split(' ').map(Number);
+          const lit = times.flatMap((time) => [[time - 0.02, 0], [time, 0.45], [time + 0.06, 0]]).map(([offset, fillOpacity]) => ({ offset, fillOpacity }));
+          return node.animate([{ fillOpacity: 0 }, ...lit, { fillOpacity: 0 }], timing);
+        }),
+      ];
+      this.querySelector('button')!.addEventListener('click', () => {
+        this.wanted = !this.wanted;
+        this.draw();
+      });
+      stage(this, (on) => {
+        this.seen = on;
+        this.draw();
+      });
+      this.draw();
+    }
+
+    draw() {
+      const button = this.querySelector('button')!;
+      button.dataset.does = this.wanted ? 'pause' : 'play';
+      button.setAttribute('aria-label', button.dataset[button.dataset.does]!);
+      this.moves.forEach((move) => (this.wanted && this.seen ? move.play() : move.pause()));
+    }
+  }
+  customElements.define('two-loops', TwoLoops);
+</script>

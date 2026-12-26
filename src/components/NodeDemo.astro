@@ -1,0 +1,197 @@
+---
+// The answers are those of tyto v0.11.0, serving the platform "boot" of its test roost.
+// Run them anew before you change the version, which stands below too.
+import { wave } from '../wave';
+import '../styles/demo.css';
+---
+
+<node-demo class="not-content" data-state="on">
+  <svg viewBox="0 0 1080 220" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="demo-signal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1080" y2="0">
+        <stop offset="0.1" stop-color="var(--signal-a)"></stop><stop offset="0.9" stop-color="var(--signal-b)"></stop>
+      </linearGradient>
+      <linearGradient id="demo-return" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1080" y2="0">
+        <stop offset="0" stop-color="var(--signal-ice)"></stop><stop offset="0.7" stop-color="var(--signal-white)"></stop>
+      </linearGradient>
+    </defs>
+    <path data-side="1" stroke="url(#demo-signal)" d={wave(1, 1)}></path>
+    <path data-side="-1" stroke="url(#demo-return)" d={wave(-1, 1)}></path>
+  </svg>
+
+  <div class="acts">
+    <button type="button" data-act="hold" data-in="on">Hold the power button</button>
+    <button type="button" data-act="press" data-in="off">Press the power button</button>
+    <button type="button" data-act="refuse" data-in="on off">Refuse one request</button>
+    <button type="button" data-act="cut" data-in="on off">Cut the AC feed</button>
+    <button type="button" data-act="restore" data-in="dark">Restore the AC feed</button>
+  </div>
+
+  <div class="log">
+    <div class="heads">
+      <p>Your test</p>
+      <p>What your tool gets from <code>GET /redfish/v1/Systems/1</code></p>
+    </div>
+    <ol aria-live="polite">
+      <li><span>Starts the node</span> <code>200 "PowerState":"On"</code></li>
+      <li><span>Refuses one request</span> <code>503</code></li>
+      <li><span>Lets the tool ask again</span> <code>200 "PowerState":"On"</code></li>
+    </ol>
+  </div>
+  <p class="source">
+    Answers recorded from tyto v0.11.0 serving its artificial test machine. The test moves the clock, so
+    nothing waits.
+  </p>
+</node-demo>
+
+<script>
+  import { tell, type Step } from '../demos/log';
+  import { wave } from '../wave';
+
+  type State = 'on' | 'off' | 'dark';
+
+  const reset = 'Connection reset by peer';
+  const power = (state: string) => `200 "PowerState":"${state}"`;
+
+  function act(name: string, state: State): { state: State; steps: Step[] } {
+    switch (name) {
+      case 'hold':
+        return {
+          state: 'off',
+          steps: [
+            { test: 'Holds the power button', tool: power('PoweringOff') },
+            { test: 'Moves the clock 10 s', tool: power('Off') },
+          ],
+        };
+      case 'press':
+        return {
+          state: 'on',
+          steps: [
+            { test: 'Presses the power button', tool: power('PoweringOn') },
+            { test: 'Moves the clock 90 s', tool: power('On') },
+          ],
+        };
+      case 'cut':
+        return { state: 'dark', steps: [{ test: 'Cuts the AC feed', tool: reset }] };
+      case 'restore':
+        return {
+          state: 'off',
+          steps: [
+            { test: 'Restores the AC feed', tool: reset },
+            { test: 'Moves the clock 30 s', tool: power('Off') },
+          ],
+        };
+      default:
+        return {
+          state,
+          steps: [
+            { test: 'Refuses one request', tool: '503' },
+            { test: 'Lets the tool ask again', tool: power(state === 'on' ? 'On' : 'Off') },
+          ],
+        };
+    }
+  }
+
+  class NodeDemo extends HTMLElement {
+    amplitude = 1;
+    phase = 0;
+    refused = 1;
+    frame = 0;
+    last = 0;
+    visible = false;
+    still = matchMedia('(prefers-reduced-motion: reduce)');
+    observer = new IntersectionObserver(([entry]) => {
+      this.visible = entry.isIntersecting;
+      this.wake();
+    });
+
+    connectedCallback() {
+      this.querySelector('.acts')!.addEventListener('click', (event) => {
+        const button = (event.target as Element).closest('button');
+        if (button) this.run(button);
+      });
+      this.show('on');
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.observer.disconnect();
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    }
+
+    show(state: State) {
+      this.dataset.state = state;
+      for (const button of this.querySelectorAll<HTMLButtonElement>('[data-act]')) {
+        button.hidden = !button.dataset.in!.split(' ').includes(state);
+      }
+    }
+
+    wake() {
+      if (this.frame) return;
+      this.last = performance.now();
+      this.frame = requestAnimationFrame((now) => this.tick(now));
+    }
+
+    // The wave runs while the machine is on and in view, and dies away when its power goes.
+    tick(now: number) {
+      const seconds = Math.min(Math.max(now - this.last, 0), 50) / 1000;
+      const target = this.dataset.state === 'on' ? 1 : 0;
+      this.last = now;
+      this.frame = 0;
+      if (this.still.matches) {
+        this.amplitude = target;
+        this.refused = 1;
+      } else {
+        this.amplitude += (target - this.amplitude) * (1 - Math.exp(-5 * seconds));
+        if (Math.abs(target - this.amplitude) < 0.002) this.amplitude = target;
+        this.phase = (this.phase + 2 * seconds) % (2 * Math.PI);
+        this.refused = Math.min(this.refused + seconds / 0.9, 1);
+      }
+      for (const line of this.querySelectorAll<SVGPathElement>('[data-side]')) {
+        const dip = Math.sin(Math.PI * this.refused);
+        line.setAttribute('d', wave(Number(line.dataset.side), this.amplitude, dip, this.phase));
+      }
+      if (this.visible && !this.still.matches && (this.amplitude > 0 || target > 0)) {
+        this.frame = requestAnimationFrame((next) => this.tick(next));
+      }
+    }
+
+    run(button: HTMLButtonElement) {
+      const { state, steps } = act(button.dataset.act!, this.dataset.state as State);
+      tell(this.querySelector('ol')!, steps);
+      this.show(state);
+      if (button.dataset.act === 'refuse') this.refused = 0;
+      this.wake();
+      if (button.hidden) this.querySelector<HTMLButtonElement>('[data-act]:not([hidden])')!.focus();
+    }
+  }
+  customElements.define('node-demo', NodeDemo);
+</script>
+
+<style>
+  node-demo {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  svg {
+    width: 100%;
+    height: clamp(8rem, 20vw, 13.75rem);
+    fill: none;
+    overflow: visible;
+  }
+  path {
+    stroke-width: 4;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    transition: opacity 0.3s;
+  }
+  [data-state='off'] path {
+    opacity: 0.55;
+  }
+  [data-state='dark'] path {
+    stroke-dasharray: 1 12;
+    opacity: 0.4;
+  }
+</style>

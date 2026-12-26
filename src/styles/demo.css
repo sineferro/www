@@ -1,0 +1,159 @@
+/* What the demos on the projects' pages share: the buttons, and the log of what a test does and what the tool then gets. */
+.demo .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+.demo .acts button {
+  padding: 0.55rem 1.2rem;
+  border: 1.5px solid var(--sl-color-gray-3);
+  border-radius: 999px;
+  background: none;
+  color: var(--sl-color-white);
+  font: inherit;
+  font-weight: 560;
+  cursor: pointer;
+}
+.demo .acts button:hover {
+  border-color: var(--sl-color-white);
+  background: var(--sl-color-gray-6);
+}
+.demo .acts button:focus-visible {
+  outline: 3px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
+}
+.demo .acts button[hidden] {
+  display: none;
+}
+
+.demo .heads,
+.demo .log li {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  align-items: baseline;
+}
+.demo .heads > :last-child,
+.demo .log li code {
+  grid-column: 2 / -1;
+}
+.demo .heads {
+  padding-bottom: 0.6rem;
+  border-bottom: 1.5px solid var(--sl-color-gray-5);
+  font-size: var(--sl-text-sm);
+}
+.demo .log code {
+  font-family: var(--__sl-font-mono);
+  overflow-wrap: anywhere;
+}
+.demo .log ol {
+  min-height: 7.8rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.demo .log li {
+  margin: 0;
+  padding-block: 0.6rem;
+  line-height: 1.4rem;
+  color: var(--sl-color-white);
+}
+.demo .log li code {
+  font-size: clamp(0.875rem, 1.7vw, 1.1875rem);
+}
+.demo .log li.past {
+  color: var(--sl-color-gray-3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo .log li.new {
+    animation: arrive 0.01s calc(var(--step) * 0.5s) backwards;
+  }
+}
+@keyframes arrive {
+  from {
+    visibility: hidden;
+  }
+}
+@media (max-width: 40rem) {
+  .demo .heads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo .heads > :last-child,
+  .demo .log li code {
+    grid-column: 1;
+  }
+  .demo .heads p:first-child {
+    display: none;
+  }
+  .demo .log ol {
+    min-height: 11.5rem;
+  }
+  .demo .log li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0.4rem;
+    line-height: 1.5;
+  }
+  .demo .log li span {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+}
+.demo .source {
+  max-width: 62ch;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+.demo .source a {
+  color: var(--sl-color-text-accent);
+}
+
+/* A demo with a drawing: two columns for it, and the buttons in the third. */
+.bench-demo {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.bench-demo .bench {
+  display: grid;
+  gap: 1.5rem var(--column-gap);
+  align-items: center;
+}
+.bench-demo svg {
+  width: 100%;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bench-demo svg :is(path, rect, circle) {
+  transition: stroke 0.3s, fill 0.3s, opacity 0.3s;
+}
+.bench-demo text {
+  fill: var(--sl-color-white);
+  font: 550 17px var(--__sl-font);
+}
+.bench-demo .in {
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.bench-demo :where(svg rect) {
+  stroke: var(--sl-color-gray-3);
+  fill: var(--sl-color-bg);
+}
+@media (max-width: 40rem) {
+  .bench-demo text {
+    font-size: 23px;
+  }
+}
+@media (min-width: 50rem) {
+  .bench-demo .bench {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bench-demo svg {
+    grid-column: span 2;
+  }
+  .bench-demo .acts {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

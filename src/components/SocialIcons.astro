@@ -1,0 +1,34 @@
+---
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import { links } from '../links';
+
+const { pathname } = Astro.url;
+const current = (href: string) => (pathname === href ? 'page' : pathname.startsWith(href) ? 'true' : undefined);
+---
+
+<nav aria-label="Site">
+  {links.map(({ text, href }) => <a href={href} aria-current={current(href)}>{text}</a>)}
+</nav>
+<Default />
+
+<style>
+  nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-inline-end: 0.5rem;
+  }
+  a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  a:hover,
+  a[aria-current] {
+    color: var(--sl-color-white);
+  }
+  a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--signal-a);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+</style>

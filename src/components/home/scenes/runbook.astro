@@ -1,0 +1,48 @@
+---
+// The runbook, the rack that it is for, and the temperature of each tray as a bird with the line of its last values behind it.
+// In the first beat a hand heats a card of tray 2, and that goes on to the bell. Trays count from the bottom, so the second from the top is tray 5.
+const trays = [6, 5, 4, 3, 2, 1].map((n, i) => ({ n, y: 22 + i * 46, x: 446 - Math.abs(i - 2.5) * 24 }));
+const trail = (from: number) => `M${from} 0 ` + Array.from({ length: Math.floor((-14 - from) / 28) }, () => 'q7 -7 14 0 t14 0').join(' ');
+const steps = [92, 124, 156, 188];
+---
+<g class="s-runbook">
+  <g class="sheet">
+    <path class="box" d="M8 62 H66 L82 78 V218 H8 Z" /><path class="ink" d="M66 62 V78 H82" />
+    {steps.map((y, i) => (
+      <g class={`step n${i}`}>
+        <path class="ink line" d={`M40 ${y} H70`} />
+        <rect class="ink" x="18" y={y - 7} width="13" height="13" rx="2" />
+        <path class="ticks" d={`M20 ${y - 1} l4 4 l8 -10`} />
+      </g>
+    ))}
+  </g>
+  <path class="aim wrong" d="M82 156 C112 156 104 88 140 88" />
+  <path class="aim right" d="M82 156 C112 156 104 226 140 226" />
+  <rect class="ink frame" x="142" y="12" width="150" height="290" rx="7" />
+  {trays.map(({ n, y, x }) => (
+    <g class={`t${n}`}>
+      <rect class="box tray" x="152" y={y} width="130" height="40" rx="4" />
+      <circle class="bmc" cx="170" cy={y + 20} r="6" />
+      {n !== 2 && n !== 5 && <path class="ink" d={`M192 ${y + 15} H266 M192 ${y + 25} H266`} />}
+      <g transform={`translate(${x} ${y + 24})`}>
+        <g class="bird">
+          <g class="bob" style={`animation-delay:${-n * 0.53}s`}>
+            <path class="trail" d={trail(300 - x)} />
+            <path class="wing" d="M-13 -9 C-9 -13 -3 -10 0 -1 C3 -10 9 -13 13 -9" />
+            {n === 2 && <circle class="ring" r="22" cy="-6" />}
+          </g>
+        </g>
+      </g>
+    </g>
+  ))}
+  <g class="cause">
+    <path class="hand" d="M150 226 L122 218 L130 228 L118 240 L125 247 L137 235 L146 243 Z" />
+    <path class="heat" d="M269 235 q-5 -5 0 -9.5 t0 -9.5 M277 235 q-5 -5 0 -9.5 t0 -9.5" />
+    <path class="fires" d="M466 216 C500 210 520 196 522 172 M514 180 L522 170 L530 180" />
+  </g>
+  <path class="shot" d="M130 26 V4 H154 M476 4 H500 V26 M130 290 V314 H154 M476 314 H500 V290" />
+  <g class="bell">
+    <path class="ink" d="M502 128 C510 122 509 114 510 107 C511 97 516 92 522 92 C528 92 533 97 534 107 C535 114 534 122 542 128 Z M522 92 V88 M517 134 C519 137 525 137 527 134" />
+    <path class="rings" d="M494 100 C490 107 490 115 494 122 M550 100 C554 107 554 115 550 122" />
+  </g>
+</g>

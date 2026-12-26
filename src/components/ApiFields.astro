@@ -1,0 +1,112 @@
+---
+import { deref, hasMembers, inner, limitsOf, optionsOf, rulesOf, typeOf, variantsOf, type Schema, type Spec } from '../openapi';
+
+interface Props {
+  spec: Spec;
+  schema: Schema;
+  request?: boolean;
+}
+const { spec, schema, request } = Astro.props;
+const variants = variantsOf(spec, schema);
+// Values that the description lists are not listed twice.
+const valuesOf = (field: Schema) => {
+  const options = optionsOf(inner(spec, field));
+  const words = deref(spec, field).description ?? '';
+  const told = options?.every((option) => words.includes(`<code>${option}</code>`));
+  return told ? { type: typeOf(spec, withoutOptions(field)) } : { type: typeOf(spec, field), options };
+};
+const withoutOptions = (field: Schema): Schema => {
+  const { enum: _, const: __, items, ...own } = deref(spec, field);
+  return items ? { ...own, items: withoutOptions(items) } : own;
+};
+const fields = (variant: Schema) =>
+  Object.entries(variant.properties ?? {}).map(([name, field]) => ({
+    name,
+    ...valuesOf(field),
+    description: deref(spec, field).description,
+    limits: limitsOf(deref(spec, field)),
+    pattern: deref(spec, field).pattern,
+    optional: !variant.required?.includes(name),
+    nested: hasMembers(spec, field) ? field : undefined,
+  }))
+    // What tells the variants apart comes first, then what must be there.
+    .sort((a, b) => Number(a.optional) - Number(b.optional) || Number(!a.options) - Number(!b.options));
+---
+
+{
+  variants.map((variant, i) => (
+    <>
+      {i > 0 && <p class="or">Or</p>}
+      {fields(variant).length === 0 && <p>An empty object.</p>}
+      <ul>
+        {fields(variant).map(({ name, type, options, limits, pattern, optional, description, nested }) => (
+          <li>
+            <code>{name}</code>{' '}
+            <span>
+              {type}
+              {options?.map((option, i) => (
+                <>
+                  {i > 0 && ','} <code>{String(option)}</code>
+                </>
+              ))}
+              {limits.map((limit) => `, ${limit}`)}
+              {pattern && (
+                <>
+                  , matching <code>{pattern}</code>
+                </>
+              )}
+              {optional && (request ? ', optional' : ', not always there')}
+            </span>
+            {description && <div class="words" set:html={description} />}
+            {nested && <Astro.self spec={spec} schema={nested} request={request} />}
+          </li>
+        ))}
+      </ul>
+    </>
+  ))
+}
+{
+  rulesOf(spec, schema).map(({ words, names }) => (
+    <p>
+      {words}{' '}
+      {names.map((name, i) => (
+        <>
+          {i > 0 && (i === names.length - 1 ? ' and ' : ', ')}
+          <code>{name}</code>
+        </>
+      ))}
+      .
+    </p>
+  ))
+}
+
+<style>
+  ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li > :global(ul) {
+    margin-top: 0.4rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 1px solid var(--sl-color-gray-5);
+  }
+  span {
+    color: var(--sl-color-gray-3);
+  }
+  code {
+    display: inline-block;
+    max-width: 100%;
+    font-size: var(--sl-text-code-sm);
+    overflow-wrap: anywhere;
+  }
+  li > code {
+    color: var(--sl-color-white);
+  }
+  .or {
+    margin: 0.5rem 0;
+    color: var(--sl-color-gray-3);
+  }
+</style>

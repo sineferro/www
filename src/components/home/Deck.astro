@@ -1,0 +1,58 @@
+---
+// The deck: tabs, a pause button, the depth line, and a panel for each scenario.
+import Beats from './Beats.astro';
+import DepthLine from './DepthLine.astro';
+import Mark from './Mark.astro';
+import Scene from './Scene.astro';
+import { depthOf, skips, stateOf, waiting } from '../../home/facts';
+import { deck, scenarios, states } from '../../home/words';
+import '../../styles/home-scenes.css';
+import '../../styles/home.css';
+---
+
+<scenario-deck class="deck not-content" data-at="0" data-depth={depthOf(scenarios[0].uses)}>
+  <div class="bar">
+    <nav class="tabs" aria-label={deck.tabs}>
+      {
+        scenarios.map(({ id, tab, short }) => (
+          <a href={`#${id}`} id={`tab-${id}`}>
+            <span class="long">{tab}</span>
+            <span class="short">{short}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <button class="pause" type="button" data-does="pause" data-pause={deck.pause} data-play={deck.play} aria-label={deck.pause}>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="ii" d="M7 4 V16 M13 4 V16" /><path class="go" d="M6 4 L16 10 L6 16 Z" /></svg>
+    </button>
+  </div>
+  <DepthLine />
+  <div class="stack">
+    {
+      scenarios.map(({ id, ask, beats, rest, uses, today, link, real }, i) => (
+        <section class="panel" id={id} data-now={i === 0 || undefined} data-beat={rest} data-depth={depthOf(uses)} data-skips={skips(uses) || undefined} data-real={real?.from}>
+          <h2>{ask}</h2>
+          <Scene id={id} />
+          <Beats beats={beats} rest={rest} />
+          <div class="foot">
+            <ul class="uses" aria-label={deck.uses}>
+              {uses.map((name) => (
+                <li>
+                  <Mark name={name} at={id} />
+                  <span>{stateOf(name) !== 'developing' ? <a href={`/${name}/`}>{name}</a> : `${name} ${deck.developing}`}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="today">
+              {today} {waiting(uses).length > 0 && `${states.unreleased}: ${waiting(uses).join(', ')}.`} <a href={link.href}>{link.text}</a>
+            </p>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</scenario-deck>
+
+<script>
+  import '../../home/deck';
+</script>

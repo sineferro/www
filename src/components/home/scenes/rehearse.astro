@@ -1,0 +1,36 @@
+---
+// Two simulated racks at the left, the empty places in the room at the right, and between them the procedure that is tried on the
+// first and used on the second.
+const rack = (x: number) => ({ x, machines: [92, 160, 228] });
+const steps = [122, 142, 162, 182];
+---
+<g class="s-rehearse">
+  <rect class="ink border" x="4" y="24" width="212" height="288" rx="7" />
+  {[{ ...rack(16), of: 'r1' }, { ...rack(116), of: 'r2' }, { ...rack(344), of: 'real' }, { ...rack(456), of: 'real' }].map(({ x, machines, of }) => (
+    <Fragment>
+      {of === 'real' && <path class="place" d={`M${x} 76 V56 H${x + 20} M${x + 68} 56 H${x + 88} V76 M${x} 280 V300 H${x + 20} M${x + 68} 300 H${x + 88} V280`} />}
+      <g class={of}>
+        <path class="feed" d={`M${x + 78} ${of === 'real' ? 24 : 26} V56`} />
+        <rect class="box" x={x} y="56" width="88" height="244" rx="6" />
+        <path class="live ports" d={`M${x + 14} 74 H${x + 78}`} />
+        {machines.map((y) => (
+          <g>
+            <rect class="ink" x={x + 8} y={y} width="72" height="60" rx="3" />
+            <circle class="bmc" cx={x + 22} cy={y + 20} r="6" />
+            {[38, 53, 68].map((n) => <rect class="chip" x={x + n - 5} y={y + 11} width="10" height="18" rx="2" />)}
+            <path class="track" d={`M${x + 18} ${y + 46} H${x + 70}`} />
+            <path class="fill" style={`transform-origin:${x + 18}px 0`} d={`M${x + 18} ${y + 46} H${x + 70}`} />
+          </g>
+        ))}
+      </g>
+    </Fragment>
+  ))}
+  <path class="ink" d="M330 306 H558" />
+  <path class="flow to-sim" d="M242 170 H222" />
+  <path class="flow to-real" d="M306 170 H338" />
+  <g class="sheet">
+    <path class="box" d="M246 100 H288 L302 114 V224 H246 Z" /><path class="ink" d="M288 100 V114 H302" />
+    {steps.map((y) => <path class="ink" d={`M256 ${y} l3 3 l5 -7 M272 ${y} H292`} />)}
+    <path class="added" d="M256 204 l3 3 l5 -7 M272 204 H292" />
+  </g>
+</g>

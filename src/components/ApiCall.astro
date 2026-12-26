@@ -1,0 +1,182 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import { getEntry } from 'astro:content';
+import { commandOf, deref, find, hasMembers, jsonOf, typeOf, type Schema } from '../openapi';
+import ApiFields from './ApiFields.astro';
+
+interface Props {
+  api: string;
+  id: string;
+}
+const { api, id } = Astro.props;
+const spec = (await getEntry('apis', api))!.data;
+const { path, method, operation } = find(spec, id);
+const body = jsonOf(operation.requestBody)?.schema;
+const limit = operation['x-max-body-bytes'];
+
+const params = (place: string): Schema | undefined => {
+  const own = (operation.parameters ?? []).filter((param) => param.in === place);
+  if (own.length === 0) return undefined;
+  const properties = own.map(({ name, schema, description }) => [name, { ...schema, ...(description && { description }) }]);
+  return { properties: Object.fromEntries(properties), required: own.filter((p) => p.required).map((p) => p.name) };
+};
+const given = [
+  { title: 'In the path', schema: params('path') },
+  { title: 'In the query', schema: params('query') },
+];
+
+const responses = Object.entries(operation.responses).map(([status, response]) => {
+  const answer = status.startsWith('2') ? jsonOf(response)?.schema : undefined;
+  const many = answer && (deref(spec, answer).items || !deref(spec, answer).properties);
+  return { status, description: response.description, answer, many };
+});
+const answers = responses.filter(({ status }) => status.startsWith('2'));
+const refusals = responses.filter(({ status }) => !status.startsWith('2'));
+---
+
+{/* The search takes a path for one word, so it is given the parts too. */}
+<details id={id} class="not-content" data-parts={path.split('/').join(' ')} data-pagefind-index-attrs="data-parts">
+  <summary>
+    <span class="method" data-method={method}>{method}</span>
+    <code>{path}</code>
+    {operation.summary && <span class="what">{operation.summary}</span>}
+  </summary>
+  <div class="call">
+    {operation.description && <div class="words" set:html={operation.description} />}
+    <Code code={commandOf(spec, id)} lang="sh" frame="none" wrap />
+    {
+      given.map(
+        ({ title, schema }) =>
+          schema && (
+            <>
+              <h3>{title}</h3>
+              <ApiFields spec={spec} schema={schema} request />
+            </>
+          ),
+      )
+    }
+    {
+      body && (
+        <>
+          <h3>Body</h3>
+          {operation.requestBody?.description && <div class="words" set:html={operation.requestBody.description} />}
+          {hasMembers(spec, body) ? <ApiFields spec={spec} schema={body} request /> : <p>Any JSON.</p>}
+          {limit && <p class="quiet">At most {limit.toLocaleString('en')} bytes.</p>}
+        </>
+      )
+    }
+    <h3>Answer</h3>
+    {
+      answers.map(({ status, description, answer, many }) => (
+        <>
+          <div class="status">
+            <code>{status}</code>
+            <div class="words" set:html={description} />
+          </div>
+          {answer && !hasMembers(spec, answer) && <p>Any JSON.</p>}
+          {answer && hasMembers(spec, answer) && (
+            <>
+              {many && <p class="quiet">{typeOf(spec, answer).replace(' or null', '').replace(/^./, (c) => `A${/[aeiou]/.test(c) ? 'n' : ''} ${c}`)}, each with:</p>}
+              <ApiFields spec={spec} schema={answer} />
+            </>
+          )}
+        </>
+      ))
+    }
+    {
+      refusals.length > 0 && (
+        <>
+          <h3>Refusals</h3>
+          {refusals.map(({ status, description }) => (
+            <div class="status">
+              <code>{status}</code>
+              <div class="words" set:html={description} />
+            </div>
+          ))}
+        </>
+      )
+    }
+    <p class="quiet">Operation id: <code>{id}</code></p>
+  </div>
+</details>
+
+<style>
+  details {
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--sl-color-gray-5);
+    border-top-width: 1px;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 0.6rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary code {
+    color: var(--sl-color-white);
+    overflow-wrap: anywhere;
+  }
+  summary:hover code,
+  details[open] > summary code {
+    color: var(--sl-color-text-accent);
+  }
+  .method {
+    flex: none;
+    width: 3.75rem;
+    font-size: var(--sl-text-sm);
+    color: var(--signal-text-b);
+  }
+  .method[data-method='GET'] {
+    color: var(--signal-text-a);
+  }
+  .what {
+    margin-inline-start: auto;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .call {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.25rem 0 2rem 4.75rem;
+  }
+  .call > :global(*) {
+    min-width: 0;
+  }
+  h3 {
+    margin-top: 0.75rem;
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-white);
+  }
+  .call :global(:not(pre) > code) {
+    font-size: var(--sl-text-code-sm);
+  }
+  .quiet {
+    color: var(--sl-color-gray-3);
+  }
+  .status {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    align-items: first baseline;
+  }
+  .status > code {
+    color: var(--sl-color-white);
+  }
+  @media (max-width: 50rem) {
+    .call {
+      padding-inline-start: 0;
+    }
+    .what {
+      flex-basis: 100%;
+      margin-inline-start: 0;
+    }
+  }
+</style>

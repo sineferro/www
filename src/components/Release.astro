@@ -1,0 +1,23 @@
+---
+// How far a project is: its release, with a link to it, or that it has none yet.
+import { releaseOf, stateOf } from '../home/facts';
+import { states } from '../home/words';
+
+const { name } = Astro.props;
+const release = releaseOf(name);
+---
+
+{release ? <><b>{states.released}</b> <a href={release.href}>{release.tag}</a></> : states[stateOf(name)]}
+
+<style>
+  b {
+    font-weight: 600;
+    color: var(--signal-text-b);
+  }
+  a {
+    color: var(--sl-color-gray-3);
+  }
+  a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

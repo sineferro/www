@@ -1,0 +1,16 @@
+---
+// What the document says of the API as a whole, of its token, or of one of its tags.
+import { getEntry } from 'astro:content';
+import { tokenOf } from '../openapi';
+
+interface Props {
+  api: string;
+  tag?: string;
+  token?: boolean;
+}
+const { api, tag, token } = Astro.props;
+const spec = (await getEntry('apis', api))!.data;
+const { description } = (token ? tokenOf(spec) : tag ? spec.tags?.find(({ name }) => name === tag) : spec.info) ?? {};
+---
+
+<Fragment set:html={description} />

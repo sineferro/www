@@ -1,0 +1,369 @@
+:root {
+  --column-gap: clamp(2rem, 4vw, 3rem);
+  --sl-font: 'Red Hat Text Variable';
+  --sl-font-mono: 'Red Hat Mono Variable';
+  --signal-a: #22d3ee;
+  --signal-b: #1fe5a8;
+  --signal-c: #b4e61d;
+  --signal-ice: #a5f0fb;
+  --signal-text-a: var(--signal-a);
+  --signal-text-b: var(--signal-b);
+  --signal-white: #ffffff;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e6eef4;
+  --sl-color-gray-2: #c0cdd8;
+  --sl-color-gray-3: #8fa1b1;
+  --sl-color-gray-4: #5a6d7e;
+  --sl-color-gray-5: #2c3a48;
+  --sl-color-gray-6: #16202b;
+  --sl-color-black: #0d131a;
+  --sl-color-accent-low: #0b3440;
+  --sl-color-accent: #0e8ba3;
+  --sl-color-accent-high: #5fe0f2;
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+}
+
+:root[data-theme='light'] {
+  --signal-a: #0891b2;
+  --signal-b: #059669;
+  --signal-c: #6a8f00;
+  --signal-ice: #0e7490;
+  --signal-text-a: #0b7186;
+  --signal-text-b: #047857;
+  --signal-white: #0d131a;
+  --sl-color-white: #0d131a;
+  --sl-color-gray-1: #1a2632;
+  --sl-color-gray-2: #2f3f4e;
+  --sl-color-gray-3: #526475;
+  --sl-color-gray-4: #8496a5;
+  --sl-color-gray-5: #c3d0da;
+  --sl-color-gray-6: #e4edf2;
+  --sl-color-gray-7: #eff5f8;
+  --sl-color-black: #f8fbfc;
+  --sl-color-accent-low: #c8eef5;
+  --sl-color-accent: #0b7186;
+  --sl-color-accent-high: #094f5e;
+}
+
+/* The marks of the parts go on from where the others end: those go from cyan to green, and these from green to lime. */
+:root {
+  --part-a: var(--signal-b);
+  --part-b: var(--signal-c);
+}
+.part {
+  --signal-a: var(--part-a);
+  --signal-b: var(--part-b);
+}
+
+h1,
+h2,
+h3,
+.site-title {
+  font-family: 'Red Hat Display Variable', var(--__sl-font);
+  letter-spacing: -0.015em;
+}
+
+.sl-markdown-content :is(h2, h3),
+.content-panel h1 {
+  font-weight: 550;
+}
+
+.site-title {
+  gap: 0.7rem;
+  font-weight: 500;
+  color: var(--sl-color-white);
+}
+
+/* The size the small mark is drawn at, so that its edges fall on whole pixels. */
+.site-title img {
+  width: 50px;
+  height: 39px;
+}
+
+.sl-markdown-content code:not(:where(pre *)) {
+  border-radius: 4px;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4) code:not(:where(pre *)) {
+  padding: 0;
+  background: none;
+}
+
+/* The current page is a ring node on the line that joins its section. */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:is(:hover, :focus) {
+  position: relative;
+  background: none;
+  color: var(--sl-color-white);
+}
+
+.sidebar-content a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - 5px);
+  inset-inline-start: -14px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--signal-a);
+  border-radius: 50%;
+  background: var(--sl-color-bg-sidebar);
+}
+
+/* A project's lone pages stand in a list with its groups, so they are set as tightly. */
+.sidebar-content .top-level > li > a {
+  padding-block: 0.2em;
+}
+
+.right-sidebar-panel h2 {
+  padding-inline-start: 0.5rem;
+}
+
+/* The theme's space between blocks would part the calls of an API. */
+.sl-markdown-content api-browser details + details {
+  margin-top: 0;
+}
+.sl-markdown-content api-browser :is(h2, .sl-heading-wrapper, p, ul) + details {
+  margin-top: 1rem;
+}
+
+/* The words of an API's document, within its calls. */
+.words {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.words a {
+  color: var(--sl-color-text-accent);
+}
+
+.words ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+.words li > code:first-child {
+  color: var(--sl-color-white);
+}
+
+.words li::marker {
+  color: var(--sl-color-gray-4);
+}
+
+/* A table of names, values and words is too wide for a phone: its words go below the rest of their row. */
+@media (max-width: 49.99rem) {
+  .sl-markdown-content table:has(td:first-child > code:only-child) tr:has(> :nth-child(3):last-child) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+
+    & > * {
+      margin: 0 !important;
+      padding: 0;
+      border: 0;
+    }
+
+    & > :last-child {
+      flex-basis: 100%;
+    }
+  }
+}
+
+/* A page without a sidebar has no menu on a phone, so the header keeps the links and the footer has the theme. */
+@media (max-width: 49.99rem) {
+  :root:not([data-has-sidebar]) header.header .right-group {
+    display: flex;
+
+    & > :not(.social-icons),
+    & .social-icons > :not(nav),
+    & .social-icons::after {
+      display: none;
+    }
+  }
+  :root:not([data-has-sidebar]) header.header .title-wrapper {
+    margin-inline-end: auto;
+  }
+}
+
+/* The mark stands for the name where there is no room for both. */
+@media (max-width: 22rem) {
+  :root:not([data-has-sidebar]) .site-title span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* Without a sidebar the header keeps to the column of the page below it. */
+@media (min-width: 50rem) {
+  :root:not([data-has-sidebar]) header.header {
+    padding-inline: max(1rem, (100% - var(--sl-content-width)) / 2);
+  }
+}
+
+.mark {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  .bold {
+    stroke-width: 7;
+  }
+
+  .fine,
+  .ends {
+    stroke-width: 4.5;
+  }
+
+  .dot {
+    stroke: none;
+  }
+
+  .eye {
+    stroke-width: 10;
+    stroke-linecap: butt;
+  }
+}
+
+/* A mark draws itself once: its nodes light, then the lines grow out of them. That of the home page stands still. */
+@media (prefers-reduced-motion: no-preference) {
+  .drawn .ends {
+    animation: light 0.2s ease-out backwards;
+  }
+
+  .drawn .late {
+    animation: light 0.35s 0.6s ease-out backwards;
+  }
+
+  .drawn :is(.fine path, .line.thin) {
+    animation: draw 0.7s 0.05s cubic-bezier(0.25, 0.5, 0.35, 1) backwards;
+  }
+
+  .drawn path:is(.bold, .bold *, .line:not(.thin)) {
+    animation: draw 0.9s 0.05s cubic-bezier(0.25, 0.5, 0.35, 1) backwards;
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The dash overshoots both ends of the line, so that no round cap shows early and no gap is left when it is done. */
+@keyframes draw {
+  from {
+    stroke-dasharray: 1.1 1.5;
+    stroke-dashoffset: 1.2;
+  }
+  to {
+    stroke-dasharray: 1.1 1.5;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* No line of one last word. */
+.sl-markdown-content :is(p, li, dd) {
+  text-wrap: pretty;
+}
+
+/* A page without a sidebar is as wide as the home page, which is too wide to read across. */
+:root:not([data-has-sidebar], [data-has-hero]) .sl-markdown-content > :not(.posts) {
+  max-width: 45rem;
+}
+
+:root[data-has-hero] .sl-markdown-content {
+  & > :is(.asks, .project, .demo) {
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 450;
+  }
+
+  p {
+    max-width: 66ch;
+  }
+
+  :is(h2, .asks li) a {
+    color: var(--sl-color-white);
+    text-decoration-color: var(--signal-a);
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
+  }
+
+  :is(h2, .asks li) a:hover {
+    color: var(--sl-color-text-accent);
+  }
+}
+
+.demo :is(node-demo, rack-demo, fabric-demo, gpu-demo, card-demo, capture-demo) {
+  margin-top: 2rem;
+}
+
+.guides ul {
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+  columns: 2 14rem;
+  column-gap: var(--column-gap);
+}
+
+.guides li {
+  margin: 0 0 0.6rem;
+  break-inside: avoid;
+}
+
+.asks ul {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.25rem) var(--column-gap);
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.asks li {
+  margin: 0;
+}
+
+.asks li p + p {
+  margin-top: 0.4rem;
+}
+
+.asks li a {
+  font-family: 'Red Hat Display Variable', var(--__sl-font);
+  font-size: var(--sl-text-xl);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.project ol {
+  padding-inline-start: 1.35rem;
+}
+
+/* Three columns under every section, the demo's log among them. */
+@media (min-width: 50rem) {
+  .asks ul,
+  .project {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project {
+    display: grid;
+    column-gap: var(--column-gap);
+    align-items: first baseline;
+  }
+
+  .project > :last-child {
+    grid-column: 2 / -1;
+  }
+
+  .project > * {
+    margin-top: 0 !important;
+  }
+}

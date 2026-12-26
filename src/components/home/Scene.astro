@@ -1,0 +1,25 @@
+---
+// One display: the drawing, and its labels as text of the page, so that they do not shrink with it.
+import rehearse from './scenes/rehearse.astro';
+import bmc from './scenes/bmc.astro';
+import firmware from './scenes/firmware.astro';
+import runbook from './scenes/runbook.astro';
+import cabling from './scenes/cabling.astro';
+import find from './scenes/find.astro';
+import { scenarios, type Scenario } from '../../home/words';
+
+const { id } = Astro.props as Pick<Scenario, 'id'>;
+const Drawing = { rehearse, bmc, firmware, runbook, cabling, find }[id];
+const { labels } = scenarios.find((s) => s.id === id)!;
+---
+
+<div class:list={['scene', id]} aria-hidden="true">
+  <svg viewBox="0 0 560 320"><Drawing /></svg>
+  {
+    labels.map(([text, x, y, beat]) => (
+      <span class="lb" data-on={beat} style={`left:${(x / 5.6).toFixed(1)}%;top:${(y / 3.2).toFixed(1)}%`}>
+        {text}
+      </span>
+    ))
+  }
+</div>

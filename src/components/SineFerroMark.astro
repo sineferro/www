@@ -1,0 +1,39 @@
+---
+// The Sine Ferro mark. `class` sizes it.
+const { class: className } = Astro.props;
+---
+
+<svg class:list={['mark', className]} viewBox="274 290 475 326" style="--ratio: 1.457" aria-hidden="true">
+  <defs>
+    <linearGradient id="sf-signal" gradientUnits="userSpaceOnUse" x1="288" y1="0" x2="735" y2="0">
+      <stop offset="0.1" stop-color="var(--signal-a)"></stop><stop offset="0.8" stop-color="var(--signal-b)"></stop>
+    </linearGradient>
+    <linearGradient id="sf-return" gradientUnits="userSpaceOnUse" x1="288" y1="0" x2="735" y2="0">
+      <stop offset="0" stop-color="var(--signal-a)"></stop><stop offset="0.3" stop-color="var(--signal-ice)"></stop>
+      <stop offset="0.75" stop-color="var(--signal-white)"></stop>
+    </linearGradient>
+  </defs>
+  <g class="fine" stroke="url(#sf-signal)">
+    <path pathLength="1" d="M321 490 H380 C404 490 408 419 424 419 C440 419 443 502 459 502 C484 502 480 349 552 349 Q568 349 578 357"></path>
+    <path pathLength="1" d="M385 490 Q408 490 408 508 V532 Q408 548 423 550"></path>
+    <path pathLength="1" d="M445 557 C540 583 545 419 565 419 C581 419 585 502 600 502 C618 502 618 431 645 431 H702"></path>
+    <path pathLength="1" d="M600 367 Q615 369 615 384 V413 Q615 431 638 431"></path>
+    <path pathLength="1" d="M300 461 C338 456 358 432 358 396"></path>
+    <path pathLength="1" d="M300 461 C366 461 372 386 423 380"></path>
+    <path pathLength="1" d="M723 461 C685 466 665 492 665 527"></path>
+    <path pathLength="1" d="M723 461 C657 461 651 538 600 544"></path>
+  </g>
+  <g class="bold">
+    <path pathLength="1" stroke="url(#sf-signal)" d="M299 461 C372 461 388 316 440 316 C503 316 524 611 583 611 C635 611 651 461 724 461"></path>
+    <path pathLength="1" stroke="url(#sf-return)" d="M724 461 C651 461 644 294 592 294 C530 294 495 611 432 611 C380 611 372 461 299 461"></path>
+  </g>
+  <g class="ends" stroke="url(#sf-signal)">
+    <circle cx="288" cy="461" r="11"></circle>
+    <circle cx="735" cy="461" r="11" stroke="var(--signal-white)"></circle>
+    <circle cx="358" cy="385" r="10"></circle><circle cx="434" cy="380" r="10"></circle>
+    <circle cx="588" cy="364" r="10"></circle><circle cx="434" cy="552" r="10"></circle>
+    <circle cx="588" cy="544" r="10"></circle><circle cx="665" cy="538" r="10"></circle>
+    <circle class="dot" cx="321" cy="490" r="7" fill="var(--signal-a)"></circle>
+    <circle class="dot" cx="702" cy="431" r="7" fill="var(--signal-b)"></circle>
+  </g>
+</svg>

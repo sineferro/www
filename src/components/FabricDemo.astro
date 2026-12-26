@@ -1,0 +1,181 @@
+---
+// flightpath's demo: the cables of a network of eight hosts, each rail in a colour of its own, and what the report says of them.
+import { ran, report, switches } from '../demos/fabric';
+import '../styles/demo.css';
+
+const at = (i: number) => 44 + i * 79;
+const spine = (i: number) => 124 + i * 131;
+const port = (x: number, k: number) => x + (k - 1.5) * 12;
+const down = (host: number, k: number, leaf: number, name = '') => {
+  const from = port(at(host), k);
+  const to = port(at(leaf), host % 4);
+  return { d: `M${from} 280 C${from} 235 ${to} 235 ${to} 190`, rail: k + 1, name };
+};
+const cables = Array.from({ length: 8 }, (_, host) => [0, 1, 2, 3].flatMap((k) => {
+  const group = host < 4 ? 0 : 4;
+  if (host !== 2 || k > 1) return [down(host, k, group + k)];
+  return [down(host, k, k, 'right'), down(host, k, 1 - k, 'wrong')];
+})).flat();
+const ups = Array.from({ length: 8 }, (_, leaf) => [0, 1, 2, 3].map((k) => {
+  const from = port(at(leaf), k);
+  const to = spine(k) + (leaf - 3.5) * 9;
+  return { d: `M${from} 150 C${from} 105 ${to} 105 ${to} 60`, name: leaf + k === 0 ? 'pulled' : '' };
+})).flat();
+const lines = Object.entries(report(false, false));
+---
+
+<fabric-demo class="not-content bench-demo" data-on="">
+  <div class="bench">
+    <svg viewBox="0 0 640 340" aria-hidden="true">
+      {ups.map(({ d, name }) => <path class={`up ${name}`} d={d} />)}
+      {cables.map(({ d, rail, name }) => <path class={`rail r${rail} ${name}`} d={d} />)}
+      {[0, 1, 2, 3].map((i) => (
+        <g><rect x={spine(i) - 42} y="20" width="84" height="40" rx="6" /><text class="in" x={spine(i)} y="41">spine {i + 1}</text></g>
+      ))}
+      {Array.from({ length: 8 }, (_, i) => (
+        <g>
+          <rect x={at(i) - 32} y="150" width="64" height="40" rx="6" />
+          <text class="in" x={at(i)} y="171">leaf {i + 1}</text>
+          <rect x={at(i) - 32} y="280" width="64" height="40" rx="6" />
+          <text class="in" x={at(i)} y="301">host {i + 1}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="acts">
+      {Object.entries(switches).map(([name, { on }]) => <button type="button" data-switch={name}>{on}</button>)}
+    </div>
+  </div>
+
+  <div class="report">
+    <p>Four lines of <code>flightpath report</code></p>
+    <dl aria-live="polite">
+      {lines.map(([line, says]) => <div><dt>{line}</dt><dd data-line={line}>{says}</dd></div>)}
+    </dl>
+  </div>
+  <p class="source">
+    Recorded from flightpath {ran.flightpath}, for the example of a network with four rails that comes with it, and the same with its
+    cables changed. The network is invented.
+  </p>
+</fabric-demo>
+
+<script>
+  import { report, switches } from '../demos/fabric';
+
+  type Name = keyof typeof switches;
+
+  customElements.define('fabric-demo', class extends HTMLElement {
+    connectedCallback() {
+      const on = new Set<Name>();
+      for (const button of this.querySelectorAll('button')) {
+        const name = button.dataset.switch as Name;
+        button.addEventListener('click', () => {
+          if (!on.delete(name)) on.add(name);
+          button.textContent = switches[name][on.has(name) ? 'off' : 'on'];
+          this.dataset.on = [...on].join(' ');
+          for (const [line, says] of Object.entries(report(on.has('swap'), on.has('pull')))) {
+            const cell = this.querySelector<HTMLElement>(`[data-line="${line}"]`)!;
+            cell.classList.toggle('new', cell.textContent !== says);
+            if (cell.textContent !== says) cell.textContent = says;
+          }
+        });
+      }
+    }
+  });
+</script>
+
+<style>
+  svg text {
+    font-size: 15px;
+  }
+  .up {
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 1.5;
+  }
+  .rail {
+    stroke-width: 2.5;
+  }
+  .r1 {
+    stroke: var(--signal-a);
+  }
+  .r2 {
+    stroke: color-mix(in oklab, var(--signal-a) 45%, var(--signal-b));
+  }
+  .r3 {
+    stroke: var(--signal-b);
+  }
+  .r4 {
+    stroke: color-mix(in oklab, var(--signal-b) 50%, var(--sl-color-gray-3));
+  }
+  .wrong {
+    stroke: var(--signal-white);
+    stroke-width: 5;
+    opacity: 0;
+  }
+  [data-on~='swap'] {
+    & .wrong {
+      opacity: 1;
+    }
+    & .right {
+      opacity: 0;
+    }
+  }
+  [data-on~='pull'] .pulled {
+    stroke: var(--signal-white);
+    stroke-width: 4;
+    stroke-dasharray: 1 9;
+  }
+
+  .report > p {
+    max-width: none;
+    padding-bottom: 0.6rem;
+    border-bottom: 1.5px solid var(--sl-color-gray-5);
+    font-size: var(--sl-text-sm);
+  }
+  .report code,
+  dd {
+    font-family: var(--__sl-font-mono);
+  }
+  dl {
+    min-height: 14.75rem;
+    margin: 0.35rem 0 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+    padding-block: 0.6rem;
+    line-height: 1.4rem;
+  }
+  dt {
+    color: var(--sl-color-white);
+  }
+  dd {
+    grid-column: 2 / -1;
+    margin: 0;
+    font-size: clamp(0.875rem, 1.3vw, 1rem);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    color: var(--sl-color-gray-3);
+  }
+  dd.new {
+    color: var(--sl-color-white);
+  }
+  @media (max-width: 40rem) {
+    svg text {
+      font-size: 17px;
+    }
+    dl {
+      min-height: 22rem;
+    }
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 0.4rem;
+    }
+    dt {
+      font-size: var(--sl-text-sm);
+    }
+    dd {
+      grid-column: 1;
+    }
+  }
+</style>

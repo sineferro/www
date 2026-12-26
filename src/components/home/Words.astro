@@ -1,0 +1,6 @@
+---
+// Text with links in it, written as [text](/address/).
+const parts = Astro.props.text.split(/(\[[^\]]+\]\([^)]+\))/).map((part: string) => /^\[(.+)\]\((.+)\)$/.exec(part) ?? part);
+---
+
+{parts.map((part: string | RegExpExecArray) => (typeof part === 'string' ? part : <a href={part[2]}>{part[1]}</a>))}

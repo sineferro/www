@@ -1,0 +1,25 @@
+---
+// Your tool, drawn in the hand of the marks: a window with a prompt in it, and a node by which it reaches the rest. Or what is
+// real: racks of machines that run, or one machine.
+const { real } = Astro.props;
+---
+
+{
+  real === 'machine' ? (
+    <svg class="toolmark real machine" viewBox="0 0 120 100" aria-hidden="true">
+      <rect x="8" y="22" width="100" height="56" rx="7" /><path class="thin" d="M24 40 H40 M24 60 H40 M56 40 V60 M72 40 V60 M88 40 V60" />
+    </svg>
+  ) : real ? (
+    <svg class="toolmark real cluster" viewBox="0 0 120 100" aria-hidden="true">
+      {[8, 44, 80].map((x) => (
+        <Fragment><rect x={x} y="10" width="28" height="78" rx="5" /><path class="thin" d={`M${x + 9} 26 H${x + 19} M${x + 9} 42 H${x + 19} M${x + 9} 58 H${x + 19}`} /></Fragment>
+      ))}
+    </svg>
+  ) : (
+    <svg class="toolmark" viewBox="0 0 120 100" aria-hidden="true">
+      <rect x="8" y="10" width="92" height="74" rx="9" /><path d="M8 30 H100" /><path class="thin" d="M20 20 H21 M31 20 H32" />
+      <path class="prompt" d="M24 46 L36 56 L24 66" /><path class="cursor" d="M46 67 H64" />
+      <circle cx="108" cy="57" r="7.5" />
+    </svg>
+  )
+}

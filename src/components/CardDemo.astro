@@ -1,0 +1,120 @@
+---
+// cuckoo's demo: a card between a machine and its network, with the sixteen lanes of the bus on one side and the cable on the other.
+import { card, first, ran } from '../demos/card';
+import '../styles/demo.css';
+
+const period = 28;
+const wave = `M${Array.from({ length: 99 }, (_, i) => `${i * 2} ${(-11 * Math.sin((2 * Math.PI * i * 2) / period)).toFixed(1)}`).join(' L')}`;
+---
+
+<card-demo class="not-content bench-demo" data-on="">
+  <div class="bench">
+    <svg viewBox="0 0 640 340" aria-hidden="true">
+      <defs>
+        <clipPath id="card-cable"><rect x="0" y="-20" width="150" height="40" /></clipPath>
+      </defs>
+      <rect x="4" y="20" width="136" height="300" rx="8" />
+      <text class="in" x="72" y="170">machine</text>
+      <g class="card">
+        {Array.from({ length: 16 }, (_, i) => (
+          <path class:list={['lane', { spare: i > 7 }]} d={`M148 ${65 + i * 14} H222`} />
+        ))}
+        <rect class="board" x="230" y="44" width="150" height="252" rx="6" />
+        <rect class="chip" x="266" y="90" width="78" height="78" rx="4" />
+        <text class="in" x="305" y="222">card</text>
+      </g>
+      <g class="cable" transform="translate(380 170)">
+        <path class="dead" d="M8 0 H142" />
+        <g class="plug"><g clip-path="url(#card-cable)"><path class="wave" d={wave} /></g></g>
+      </g>
+      <rect x="530" y="90" width="106" height="160" rx="6" />
+      <text class="in" x="583" y="170">switch</text>
+    </svg>
+    <div class="acts">
+      {Object.entries(card).map(([name, { on }]) => <button type="button" data-switch={name}>{on.button}</button>)}
+    </div>
+  </div>
+
+  <div class="log">
+    <div class="heads">
+      <p>Your test</p>
+      <p>What the card says on its control socket</p>
+    </div>
+    <ol aria-live="polite">
+      <li><span>Starts the card</span> <code>{first}</code></li>
+    </ol>
+  </div>
+  <p class="source">
+    Answers recorded from cuckoo {ran.cuckoo} with its example of an Ethernet card, and shortened. No virtual machine had the card.
+  </p>
+</card-demo>
+
+<script>
+  import { card } from '../demos/card';
+  import { switches } from '../demos/switches';
+
+  customElements.define('card-demo', class extends HTMLElement {
+    connectedCallback() {
+      switches(this, card, (on) => {
+        for (const button of this.querySelectorAll('button')) button.hidden = on.has('gone') && button.dataset.switch !== 'gone';
+      });
+    }
+  });
+</script>
+
+<style>
+  .lane {
+    stroke: var(--signal-b);
+    stroke-width: 4;
+  }
+  .board {
+    stroke: var(--signal-b);
+  }
+  .chip {
+    stroke: var(--signal-b);
+    fill: color-mix(in oklab, var(--signal-b) 30%, var(--sl-color-bg));
+  }
+  .dead {
+    stroke: var(--sl-color-gray-5);
+    stroke-dasharray: 1 9;
+  }
+  .wave {
+    stroke: var(--signal-c);
+    stroke-width: 4;
+  }
+
+  [data-on~='slow'] .lane {
+    stroke-dasharray: 10 11;
+  }
+  :is([data-on~='slow'] .spare, [data-on~='gone'] .lane) {
+    stroke: var(--sl-color-gray-5);
+  }
+  [data-on~='gone'] .card {
+    & rect {
+      stroke: var(--sl-color-gray-4);
+      stroke-dasharray: 3 7;
+      fill: var(--sl-color-bg);
+    }
+    & text {
+      fill: var(--sl-color-gray-3);
+    }
+  }
+  [data-on~='cut'] .plug {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .plug {
+      transition: transform 0.5s, opacity 0.5s;
+    }
+    .wave {
+      animation: flow 1.6s linear infinite;
+    }
+  }
+  @keyframes flow {
+    from {
+      transform: translateX(-28px);
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+// The docs of a project that has no release yet, in a build that has them.
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+
+const pages = (entries: StarlightRouteData['sidebar']): { label: string; href: string; isCurrent: boolean }[] =>
+  entries.flatMap((entry) => (entry.type === 'group' ? pages(entry.entries) : [entry]));
+const docs = pages(Astro.locals.starlightRoute.sidebar).filter(({ isCurrent }) => !isCurrent);
+---
+
+{
+  docs.length > 0 && (
+    <div class="project guides">
+      <h2>Docs</h2>
+      <div>
+        <p>They are of the code as it is now.</p>
+        <ul>
+          {docs.map(({ label, href }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}

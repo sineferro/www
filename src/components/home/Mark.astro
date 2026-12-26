@@ -1,0 +1,21 @@
+---
+import { isPart } from '../../home/facts';
+// A project's small mark, or its tiny one for under 3 rem. `at` is where it stands: a page has many copies, and a hidden one
+// must not own the gradient that the others are drawn with. A grey one is of a project that is not released.
+const { name, at, tiny = false, grey = false } = Astro.props;
+const files = import.meta.glob<string>('../../assets/marks/*-{small,tiny}.svg', { query: '?raw', import: 'default', eager: true });
+
+const drawing = files[`../../assets/marks/${name}-${tiny ? 'tiny' : 'small'}.svg`];
+if (!drawing) throw new Error(`no ${tiny ? 'tiny' : 'small'} mark of ${name}`);
+
+const uid = `${at}-${tiny ? 'tiny-' : ''}`;
+const own = drawing.replaceAll('id="', `id="${uid}`).replaceAll('url(#', `url(#${uid}`);
+---
+
+<span class:list={['mk', name, { tiny, grey, part: isPart(name) }]} aria-hidden="true" set:html={own} />
+
+<style is:global>
+  .mk.grey stop {
+    stop-color: var(--sl-color-gray-4);
+  }
+</style>

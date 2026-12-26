@@ -1,0 +1,105 @@
+---
+// roost's demo: what sanitizing replaces in a capture, what it drops, and what it leaves.
+import { members, ran } from '../demos/capture';
+import '../styles/demo.css';
+---
+
+<capture-demo class="not-content">
+  <div class="acts"><button type="button">Sanitize the capture</button></div>
+  <dl aria-live="polite">
+    {members.map(({ member, of, raw, clean }, i) => (
+      <div class:list={{ kept: raw === clean }} style={`--row: ${i}`}>
+        <dt>{member} <small>{of}</small></dt>
+        <dd data-raw={raw} data-clean={clean}>{raw}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="source">
+    Six values of a capture, recorded from roost {ran.roost} and an invented machine that tyto {ran.tyto} served. The model stays,
+    because many machines share it. The log loses its entries.
+  </p>
+</capture-demo>
+
+<script>
+  customElements.define('capture-demo', class extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')!;
+      button.addEventListener('click', () => {
+        const clean = this.classList.toggle('clean');
+        button.textContent = clean ? 'Show it as captured' : 'Sanitize the capture';
+        for (const cell of this.querySelectorAll('dd')) {
+          const { raw, clean: pseudonym } = cell.dataset;
+          if (raw !== pseudonym) cell.textContent = (clean ? pseudonym : raw)!;
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+  capture-demo {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  dl {
+    margin: 0;
+    border-top: 1.5px solid var(--sl-color-gray-5);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+    align-items: baseline;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  dt {
+    color: var(--sl-color-white);
+    overflow-wrap: anywhere;
+  }
+  small {
+    display: block;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  dd {
+    grid-column: 2 / -1;
+    margin: 0;
+    font: 500 clamp(1rem, 2.1vw, 1.5rem) / 1.4 var(--__sl-font-mono);
+    overflow-wrap: anywhere;
+    color: var(--sl-color-white);
+  }
+  div:not(.kept) > dd {
+    text-decoration: underline dotted 0.08em var(--sl-color-text-accent);
+    text-underline-offset: 0.25em;
+  }
+  .clean .kept dd {
+    color: var(--sl-color-gray-3);
+  }
+  .clean div:not(.kept) > dd {
+    text-decoration: none;
+    color: var(--sl-color-text-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .clean div:not(.kept) > dd {
+      animation: wipe 0.45s calc(var(--row) * 90ms) backwards;
+    }
+  }
+  @keyframes wipe {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @media (max-width: 40rem) {
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    dd {
+      grid-column: 1;
+    }
+  }
+</style>

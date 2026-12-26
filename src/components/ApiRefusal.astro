@@ -1,0 +1,28 @@
+---
+import { getEntry } from 'astro:content';
+import { refusalOf } from '../openapi';
+import ApiFields from './ApiFields.astro';
+
+interface Props {
+  api: string;
+}
+const spec = (await getEntry('apis', Astro.props.api))!.data;
+const schema = refusalOf(spec);
+---
+
+{
+  schema && (
+    <>
+      <p class="first">A refusal that has a body has this one:</p>
+      <div class="not-content">
+        <ApiFields spec={spec} schema={schema} />
+      </div>
+    </>
+  )
+}
+
+<style>
+  .first {
+    margin-top: 3rem;
+  }
+</style>

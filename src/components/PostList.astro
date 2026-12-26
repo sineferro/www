@@ -1,0 +1,95 @@
+---
+import { day, posts } from '../posts';
+
+const list = await posts();
+---
+
+{list.length === 0 && <p>Nothing yet.</p>}
+<ol class="posts not-content">
+  {
+    list.map(({ id, data }) => (
+      <li>
+        <p class="when">
+          <time datetime={data.date!.toISOString().slice(0, 10)}>{day(data.date!)}</time>
+          {data.draft && ' (draft)'}
+        </p>
+        <div>
+          <a href={`/${id}/`}>{data.title}</a>
+          {data.description && <p>{data.description}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .posts {
+    --ring: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding: 0 0 2.75rem 2rem;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  /* Each post is a node on one trace, which ends at the oldest. */
+  li::before,
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: var(--line);
+  }
+  li::before {
+    inset-block-start: var(--node);
+    width: var(--ring);
+    height: var(--ring);
+    border: 2.5px solid var(--signal-a);
+    border-radius: 50%;
+  }
+  li:not(:last-child)::after {
+    inset-block: calc(var(--node) + var(--ring)) calc(-1 * var(--node));
+    width: 2.5px;
+    margin-inline-start: calc(var(--ring) / 2 - 1.25px);
+    background: linear-gradient(var(--signal-a), var(--signal-b));
+  }
+  li {
+    --line: 0px;
+    --node: 0.45rem;
+  }
+  .when {
+    color: var(--sl-color-gray-3);
+  }
+  a {
+    font-family: 'Red Hat Display Variable', var(--__sl-font);
+    font-size: var(--sl-text-2xl);
+    line-height: 1.25;
+    color: var(--sl-color-white);
+    text-decoration-color: var(--signal-a);
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    color: var(--sl-color-text-accent);
+  }
+  div p {
+    max-width: 66ch;
+    margin-top: 0.5rem;
+  }
+  @media (min-width: 50rem) {
+    li {
+      --line: calc((100% + var(--column-gap)) / 3 - var(--column-gap) / 2 - var(--ring) / 2);
+      --node: 0.7rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--column-gap);
+      align-items: first baseline;
+      padding-inline-start: 0;
+    }
+    div {
+      grid-column: 2 / -1;
+    }
+  }
+</style>

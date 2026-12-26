@@ -1,0 +1,144 @@
+---
+title: roost
+description: Capture a machine's management controller, sanitize what it answered, and keep the result as data a simulator can serve.
+template: splash
+prev: false
+next: false
+head:
+  - tag: title
+    content: 'roost: turn a real BMC into data for a simulator | Sine Ferro'
+hero:
+  tagline: Turns a real machine's management controller into data that a simulator can serve. The directory that holds the result is called a roost.
+  actions:
+    - text: Read the docs
+      link: /roost/docs/
+    - text: Source on GitHub
+      link: https://github.com/sineferro/roost
+---
+
+import CaptureDemo from '../../../components/CaptureDemo.astro';
+
+<div class="demo">
+
+## Try it
+
+The underlined values could give a machine or its site away. Sanitize the capture, and see what is left.
+
+<CaptureDemo />
+
+</div>
+
+<div class="project">
+
+## Get started
+
+<div>
+
+With Go installed, on Linux, macOS or a BSD:
+
+```sh frame="none"
+go install github.com/sineferro/roost/cmd/roost@latest
+```
+
+Then make a roost and check it. No hardware is needed:
+
+```console frame="none" wrap
+$ roost init site
+$ find site | LC_ALL=C sort
+site
+site/.gitignore
+site/families
+site/platforms
+site/roost.yaml
+$ roost check site
+roost data sha256:<hex>
+not checked: whether a node can be modelled from each start (0), and each operator step against the operator's API (0): tyto roost check does
+```
+
+The first line of the check is the digest of the roost's own files. The second says what the command cannot check, because it has
+no simulator. [Your first roost](/roost/docs/guides/first-roost/) goes on from here to a whole machine.
+
+</div>
+
+</div>
+
+<div class="asks">
+
+## What it does
+
+One command, `roost`, and the Go packages behind it.
+
+- [Capture a controller](/roost/docs/guides/capture/)
+
+  `roost capture` reads its Redfish service and saves every answer. It logs in, changes nothing, and logs out.
+- [Record a client](/roost/docs/guides/record/)
+
+  `roost record` sits between a client and a controller, and saves what passes between them.
+- [Sanitize both](/roost/docs/data-path/)
+
+  Whatever identifies the machine or its site gets a pseudonym, and the same original always gets the same one.
+- [Verify the result](/roost/docs/security/#before-you-share-a-capture)
+
+  `roost capture verify` scans a sanitized capture for anything that was missed. A report says what was replaced. Read it before you share.
+- [Describe the machine](/roost/docs/reference/roost/)
+
+  Plain YAML says how its controllers answer, what hardware it has, and which client flows run against it. Its PCI bus comes from what `lspci` lists
+  on the server itself.
+- [Check the data](/roost/docs/reference/roost/#roost-check)
+
+  `roost check` checks the form of every file, and that the files it refers to are there.
+
+</div>
+
+<div class="project">
+
+## Before you capture
+
+<div>
+
+A raw capture holds real names, addresses, serials and secrets, so it stays on the machine where it was taken. A sanitized one
+is safe to share only once you have read its report and `roost capture verify` exits 0. Read the
+[security page](/roost/docs/security/) first.
+
+A roost holds what a machine answered when it was captured, and what its author added. roost makes no claim that a node served
+from it behaves as the hardware does.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Serve it with tyto
+
+<div>
+
+[tyto](/tyto/) is the simulator that serves nodes from a roost. It is a separate project, built on roost's packages, and its
+binary can capture and record too. Before you share a capture, sanitize it with the newest `roost`.
+
+`tyto roost check` checks more than `roost check` does: it also starts each node that the roost describes.
+
+</div>
+
+</div>
+
+<div class="project guides">
+
+## [Docs](/roost/docs/)
+
+<div>
+
+New to roost? Read the [concepts](/roost/docs/concepts/), then make [your first roost](/roost/docs/guides/first-roost/).
+
+- [Capture a BMC](/roost/docs/guides/capture/)
+- [Record a client](/roost/docs/guides/record/)
+- [Characterize a machine](/roost/docs/guides/characterize/)
+- [Roost reference](/roost/docs/reference/roost/)
+- [Capabilities](/roost/docs/reference/capabilities/)
+- [CLI reference](/roost/docs/reference/cli/)
+- [Settings](/roost/docs/reference/config/)
+- [Glossary](/roost/docs/reference/glossary/)
+
+</div>
+
+</div>

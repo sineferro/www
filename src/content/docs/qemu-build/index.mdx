@@ -1,0 +1,96 @@
+---
+title: qemu-build
+description: A pinned, verified build of QEMU, with patches for emulating servers and their management controllers.
+template: splash
+prev: false
+next: false
+head:
+  - tag: title
+    content: 'qemu-build: QEMU patched for servers and their BMCs | Sine Ferro'
+hero:
+  tagline: The QEMU that tyto runs virtual machines and BMC firmware on. It is a pinned, verified build, with patches for emulating servers and their management controllers.
+  actions:
+    - text: Read the docs
+      link: /qemu-build/docs/
+    - text: Source on GitHub
+      link: https://github.com/sineferro/qemu-build
+---
+
+import { Code } from '@astrojs/starlight/components';
+import { tagOf } from '../../../home/facts';
+
+<div class="project">
+
+## Who it's for
+
+<div>
+
+You use [tyto](/tyto/) to boot a host as a virtual machine, or to run a BMC from its firmware image. The build does not depend on
+tyto, so you can use it for your own work too.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Get started
+
+<div>
+
+With Docker on Linux, this shows the version of the QEMU in the image:
+
+<Code code={`docker run --rm ghcr.io/sineferro/qemu-build:${tagOf('qemu-build')} \\\n  qemu-system-x86_64 --version`} lang="sh" frame="none" />
+
+Or download an archive for Linux from the [releases](https://github.com/sineferro/qemu-build/releases). There is none for macOS.
+To use it with tyto, see [Run a BMC from its firmware image](/tyto/docs/guides/emulate/).
+
+</div>
+
+</div>
+
+<div class="project">
+
+## What the patches add
+
+<div>
+
+- **PCI Express.** A stand-in for a card, with the IDs, link and serial number that you give it.
+- **BMC boards.** USB devices that a BMC presents to its host, and fixes to the ASPEED chips that BMCs are built on.
+- **Devices from outside.** A program beside QEMU can play an I2C device, and a machine with a vfio-user device can be saved.
+
+[Every patch](/qemu-build/docs/#what-the-patches-add) is in the docs. This is not a QEMU project, and QEMU's maintainers do not
+support it.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## What is in a build
+
+<div>
+
+Every input is pinned by hash or commit, and the signature on QEMU's source is checked. The build itself uses no network, and
+records what went into it. The binaries come with their libraries, so all they need from the system is its C library.
+
+</div>
+
+</div>
+
+<div class="project guides">
+
+## [Docs](/qemu-build/docs/)
+
+<div>
+
+- [What the patches add](/qemu-build/docs/#what-the-patches-add)
+- [Build it yourself](/qemu-build/docs/#build)
+- [Add a patch](/qemu-build/docs/#add-a-patch)
+- [Container image](/qemu-build/docs/#container-image)
+- [License of the binaries](/qemu-build/docs/#licensing-of-the-built-binaries-and-source-offer)
+
+</div>
+
+</div>

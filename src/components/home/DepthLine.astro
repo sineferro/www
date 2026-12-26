@@ -1,0 +1,97 @@
+---
+// The two waves of the Sine Ferro mark, stood on end. They are lit down to where the scenario goes: the request goes down one,
+// and the answer comes up the other. codex and augury hang beside the scale
+// that each is for. Where real machines are the way in, a line of its own goes from the cluster to
+// codex, or past it from one machine to augury. That one is tied to the waves only in the last beat.
+import Mark from './Mark.astro';
+import Tool from './Tool.astro';
+import { stateOf, steps } from '../../home/facts';
+import { deck, scenarios, type Name } from '../../home/words';
+
+const wave = (n: number, len: number, swing: number, sign: number, flat: boolean) => {
+  const points = Array.from({ length: n * 24 + 1 }, (_, i) => {
+    const along = (i / 24) * len;
+    const across = sign * swing * Math.sin((Math.PI * i) / 24);
+    return flat ? [along, across] : [across, along];
+  });
+  return points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`);
+};
+// From real machines to codex and to augury.
+const real = {
+  upright: { cluster: 'M0 0 C70 0 172 -28 172 22', machine: 'M0 0 C52 0 124 -18 124 34 V189 Q124 217 140 217' },
+  lying: { cluster: 'M-30 50 V60 Q-30 76 -14 76 H8', machine: 'M-30 50 V80 Q-30 93 -16 93 H84 Q98 93 98 84 Q98 76 106 76' },
+};
+const lines = [
+  { flat: false, len: 158, swing: 108, box: '-114 -12 228 500' },
+  { flat: true, len: 98, swing: 37, box: '-12 -44 318 88' },
+].map(({ flat, len, swing, box }) => ({
+  flat,
+  box,
+  real: real[flat ? 'lying' : 'upright'],
+  ask: `M${wave(3, len, swing, 1, flat).join(' L')}`,
+  back: `M${wave(3, len, swing, -1, flat).join(' L')}`,
+  // Past the first step and straight to the second, for a scenario without a data center.
+  direct: flat ? `M0 0 Q12 26 28 26 H70 Q86 26 98 0` : `M0 0 V${len}`,
+  past: `--p0:path('${flat ? 'M0 0 Q12 26 28 26 H70 Q86 26 98 0' : `M0 0 V${len}`} L${[...wave(2, len, swing, 1, flat).slice(24), ...wave(2, len, swing, -1, flat).slice(24).reverse()].join(' L')} ${flat ? 'Q86 26 70 26 H28 Q12 26 0 0' : 'V0'}')`,
+  trips: [1, 2, 3]
+    .map((n) => `--p${n}:path('M${[...wave(n, len, swing, 1, flat), ...wave(n, len, swing, -1, flat).reverse()].join(' L')}')`)
+    .join(';'),
+}));
+// Where each stands at its step: at the left of the middle, at the right of it, or beside the line.
+const marks: [Name, 'left' | 'right' | 'beside'][] = [
+  ['parliament', 'left'],
+  ['flightpath', 'right'],
+  ['codex', 'beside'],
+  ['tyto', 'left'],
+  ['roost', 'right'],
+  ['augury', 'beside'],
+  ['owlet', 'left'],
+  ['cuckoo', 'right'],
+];
+---
+
+<div class="line" aria-hidden="true">
+  <div class="top">
+    <Tool />
+    <Tool real="cluster" />
+    <Tool real="machine" />
+    <p><b>{deck.tool}</b>{Object.entries(deck.real).map(([from, text]) => <b class={`real ${from}`}>{text}</b>)}{scenarios.map((s, i) => <span data-tool={i}>{s.real?.by ?? s.tool}</span>)}</p>
+  </div>
+  {
+    lines.map(({ flat, box, ask, back, trips, direct, past, real }) => (
+      <svg class={flat ? 'lying' : 'upright'} viewBox={box} style={`${trips};${past};--cluster:path('${real.cluster}');--machine:path('${real.machine}')`}>
+        <g class="dim">
+          <path d={ask} />
+          <path d={back} />
+        </g>
+        <g class="lit">
+          <path class="ask" d={ask} />
+          <path class="back" d={back} />
+        </g>
+        <path class="direct" d={direct} />
+        {!flat && [1, 2].map((n) => <path class="tie" d={`M112 ${158 * n - 79} H134`} />)}
+        <path class="real-way cluster" d={real.cluster} />
+        <path class="real-way machine" d={real.machine} />
+        <circle class="end" r="9" />
+        <g class="carrier"><circle class="pulse" r="7" /></g>
+      </svg>
+    ))
+  }
+  {
+    marks.map(([name, place]) => (
+      <span
+        class:list={['stop', place]}
+        data-name={name}
+        data-in={scenarios.map(({ uses, last, half }, i) => [half?.includes(name) && `half${i}`, last?.includes(name) ? 'last' : uses.includes(name) && i].filter((part) => part !== false && part !== undefined).join(' ')).join(' ')}
+        style={`--s:${steps[name]}`}
+      >
+        <Mark name={name} at="line" />
+        <Mark name={name} at="line" tiny />
+        <b>
+          {name}
+          {stateOf(name) === 'developing' && <small>{deck.developing}</small>}
+        </b>
+      </span>
+    ))
+  }
+</div>

@@ -1,0 +1,91 @@
+<api-browser>
+  <div class="find not-content" hidden>
+    <label for="find-call">Find a call</label>
+    <input id="find-call" type="search" placeholder="a path, a word or a status" autocomplete="off" spellcheck="false" />
+    <p role="status"></p>
+  </div>
+  <slot />
+</api-browser>
+
+<script>
+  class ApiBrowser extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input')!;
+      const status = this.querySelector('[role=status]')!;
+      const sections = [...this.querySelectorAll('section')].map((section) => ({
+        section,
+        calls: [...section.querySelectorAll('details')].map((call) => ({ call, text: call.textContent!.toLowerCase() })),
+      }));
+      const total = sections.reduce((sum, { calls }) => sum + calls.length, 0);
+
+      const show = () => {
+        const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let found = 0;
+        for (const { section, calls } of sections) {
+          let own = 0;
+          for (const { call, text } of calls) {
+            call.hidden = !words.every((word) => text.includes(word));
+            if (!call.hidden) own++;
+          }
+          section.hidden = own === 0;
+          found += own;
+        }
+        status.textContent = found === total ? `${total} calls` : `${found} of ${total} calls`;
+      };
+      // A link to a call opens it.
+      const open = () => {
+        const call = document.getElementById(location.hash.slice(1));
+        if (call && this.contains(call) && call.closest('[hidden]')) {
+          input.value = '';
+          show();
+          call.scrollIntoView();
+        }
+        if (!(call instanceof HTMLDetailsElement)) return;
+        call.open = true;
+        call.scrollIntoView();
+      };
+
+      for (const { calls } of sections) {
+        for (const { call } of calls) {
+          call.querySelector('summary')!.addEventListener('click', () => {
+            if (!call.open) history.replaceState(null, '', `#${call.id}`);
+          });
+        }
+      }
+      input.addEventListener('input', show);
+      addEventListener('hashchange', open);
+      this.querySelector<HTMLElement>('.find')!.hidden = false;
+      show();
+      open();
+    }
+  }
+  customElements.define('api-browser', ApiBrowser);
+</script>
+
+<style>
+  .find:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+    margin-top: 2rem;
+  }
+  label {
+    color: var(--sl-color-white);
+  }
+  input {
+    flex: 1 1 14rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--sl-color-white);
+    font: inherit;
+  }
+  input::placeholder {
+    color: var(--sl-color-gray-3);
+  }
+  p {
+    color: var(--sl-color-gray-3);
+  }
+</style>

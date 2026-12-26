@@ -1,0 +1,14 @@
+# The release of each project whose docs the site has. Nothing runs this file: it has the form of an action so that Dependabot
+# finds the versions here and opens a pull request when a project has a new release. scripts/sources.mjs reads it.
+name: releases
+description: The releases whose docs the site has
+runs:
+  using: composite
+  steps:
+    - uses: sineferro/tyto@5e046d1ead569c08c56195b280ab552a16fecf2a # v0.11.0
+    - uses: sineferro/roost@a1ba2a55e999664f25d7f755be781d20ccb93c17 # v0.5.0
+    - uses: sineferro/qemu-build@d2c390bbcc1a0f422d68af44fa838a9bc020b327 # 11.1.4-sineferro-2
+    - uses: sineferro/parliament@530ad06a9e613b0b803f204fdcc459e3fe1153ea # v0.1.0
+    - uses: sineferro/flightpath@7de4a355d77681218da0955b67d059b4bec4338b # v0.1.0
+    - uses: sineferro/owlet@926d8234665209bc56c8f9bc21c80297a6c8b6d9 # v0.1.0
+    - uses: sineferro/cuckoo@9ffcd108f1aef26c69a59426b9ea3a9ee8ea7029 # v0.1.0

@@ -1,0 +1,217 @@
+.mk { display: grid; place-items: center; aspect-ratio: 1.2; }
+.mk > svg { display: block; width: 100%; height: 100%; }
+.toolmark { width: 4.4rem; fill: none; stroke: var(--sl-color-white); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.toolmark .prompt, .toolmark .cursor { stroke: var(--signal-a); }
+.toolmark circle { stroke: var(--signal-a); fill: var(--sl-color-bg); }
+
+.deck { display: grid; grid-template-columns: 21.5rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 2.5rem; position: relative; margin-top: clamp(1.25rem, 2vw, 1.5rem); }
+.deck * { margin: 0; }
+.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; }
+.tabs { flex: 1; display: flex; gap: 0 clamp(1rem, 1.9vw, 1.6rem); white-space: nowrap; }
+.tabs a { position: relative; padding: 0.7rem 0; font-size: 1.0625rem; font-weight: 500; color: var(--sl-color-gray-2); text-decoration: none; }
+.tabs a:hover, .tabs a[aria-selected='true'] { color: var(--sl-color-white); }
+.tabs .short { display: none; }
+.tabs a::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; border-radius: 2px; }
+.tabs [aria-selected='true']::after { background: linear-gradient(90deg, var(--signal-a), var(--signal-b)); }
+:is(.deck, .dial, .engine, .capture, .catalog) :is(a, button):focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: 3px; border-radius: 4px; }
+.pause { flex: none; width: 2.75rem; height: 2.75rem; padding: 0.75rem; border: 1.5px solid var(--sl-color-gray-4); border-radius: 50%; background: none; color: var(--sl-color-white); cursor: pointer; }
+.pause.pause:focus-visible { border-radius: 50%; }
+.pause:hover { border-color: var(--sl-color-white); }
+.pause svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+[data-does='pause'] .go, [data-does='play'] .ii { display: none; }
+
+/* All panels share one cell, so the deck is as high as the highest and nothing below it moves. */
+.stack { display: grid; touch-action: pan-y; }
+.panel { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 1rem; min-width: 0; padding-top: 1.25rem; visibility: hidden; }
+.panel[data-now] { visibility: visible; }
+:root[data-has-hero] .deck .panel h2 { max-width: 40ch; font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 450; line-height: 1.15; text-wrap: balance; color: var(--sl-color-white); }
+.deck .scene { width: min(100%, 33rem); align-self: center; }
+.beats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 0; list-style: none; }
+.beats li { padding-top: 0.6rem; border-top: 3px solid var(--sl-color-gray-5); }
+.beats li.now { border-color: var(--signal-a); }
+.beats button { display: block; padding: 0; border: 0; background: none; color: var(--sl-color-gray-2); font: inherit; font-size: 0.9375rem; line-height: 1.4; text-align: start; text-wrap: pretty; cursor: pointer; }
+.beats .now button, .beats button:hover { color: var(--sl-color-white); }
+.got { display: block; margin-top: 0.2rem !important; font-size: 0.875rem; line-height: 1.45; color: var(--sl-color-gray-3); overflow-wrap: anywhere; }
+.beats code { padding: 0; background: none; font-family: var(--__sl-font-mono); }
+.now .got { color: var(--sl-color-gray-1); }
+.now.good .got { color: var(--signal-text-b); }
+
+/* What fails has a cut line before its words, and a broken one over it. */
+.beats .fails { border-top-style: dashed; }
+.beats .fails.now { border-color: var(--sl-color-white); }
+.got svg { display: inline-block; width: 1.375rem; height: 0.75rem; margin-inline-end: 0.3rem; vertical-align: -0.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.foot { display: flex; flex-direction: column; gap: 1rem; margin-top: auto; }
+.uses { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; padding: 0; list-style: none; }
+.uses li { display: flex; align-items: center; gap: 0.45rem; }
+.uses .mk { width: 2.6rem; }
+.uses a, .today a { color: var(--sl-color-text-accent); }
+.today { max-width: 66ch; font-size: 0.9375rem; line-height: 1.5; color: var(--sl-color-gray-2); }
+/* The line shows them already, where it stands beside the panel. */
+@media (min-width: 62rem) { .deck:defined .uses { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } }
+
+/* The depth line, upright beside the panel. */
+.line { --step: 158px; --cx: 122px; --top: 88px; position: relative; height: 38rem; margin-top: 1.75rem !important; }
+.line > * { position: absolute; }
+.line .top { left: calc(var(--cx) - 2.2rem); top: 0; display: flex; align-items: center; gap: 0.75rem; }
+.line b { font-weight: 600; font-size: 0.9375rem; color: var(--sl-color-white); }
+.line .top p { display: grid; font-size: 1rem; line-height: 1.35; }
+.line .top b { font-size: 1.0625rem; }
+.line .top span { grid-area: 2 / 1; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+.line :is(.upright, .lying) { fill: none; overflow: visible; }
+.line .upright { left: calc(var(--cx) - 114px); top: calc(var(--top) - 12px); width: 228px; height: 500px; }
+.line .lying { display: none; }
+.line svg > g > path { stroke-width: 4; stroke-linecap: round; }
+.line .dim path { stroke: var(--sl-color-gray-5); stroke-width: 2.5; }
+.line .ask { stroke: var(--signal-a); }
+.line .back { stroke: var(--signal-b); }
+.lit { transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s; }
+.upright .lit { clip-path: polygon(-110% var(--from, -5%), 210% var(--from, -5%), 210% var(--cut), -110% var(--cut)); }
+.direct { stroke: var(--signal-a); stroke-width: 4; stroke-linecap: round; opacity: 0; transition: opacity 0.5s; }
+[data-skips] .direct { opacity: 1; }
+[data-depth='1'] { --cut: 33.33%; --d: 1; }
+[data-depth='2'] { --cut: 66.67%; --d: 2; }
+[data-depth='3'] { --cut: 101%; --d: 3; }
+[data-skips][data-depth='2'] { --from: 33.33%; }
+/* The way of the pulse is known only inside the drawing, which has one for each depth. */
+.pulse { --p: var(--p1); }
+[data-depth='2'] .pulse { --p: var(--p2); }
+[data-depth='3'] .pulse { --p: var(--p3); }
+[data-skips][data-depth='2'] .pulse { --p: var(--p0); }
+.deck[data-real='cluster'] .pulse { --p: var(--cluster); }
+.deck[data-real='machine'] .pulse { --p: var(--machine); }
+.end { stroke: var(--signal-b); stroke-width: 4; fill: var(--sl-color-bg); transform: translateY(calc(var(--d) * 158px)); transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.tie { stroke: var(--sl-color-gray-4); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+/* From real machines: the way goes beside the waves. Those of one machine are at rest until the last beat. */
+.real-way { stroke: var(--signal-b); stroke-width: 4; stroke-linecap: round; opacity: 0; transition: opacity 0.5s; }
+[data-real='cluster'] .real-way.cluster, [data-real='machine'] .real-way.machine { opacity: 1; }
+[data-real] .line .direct, [data-real='machine'] .line .tie, [data-real='machine']:not([data-beat='3']) .line :is(.lit, .end) { opacity: 0; }
+[data-real='machine'][data-beat='3'] .line .tie ~ .tie { stroke: var(--signal-b); stroke-width: 4; stroke-dasharray: none; opacity: 1; }
+.line .top .real, .deck[data-real] .top :is(.toolmark, b) { display: none; }
+.deck[data-real='cluster'] .line .top svg.cluster, .deck[data-real='machine'] .line .top svg.machine { display: block; }
+.deck[data-real='cluster'] .line .top b.cluster, .deck[data-real='machine'] .line .top b.machine { display: inline; }
+.toolmark.real .thin { stroke: var(--signal-b); }
+/* deck.ts moves it. */
+.line .pulse { fill: var(--sl-color-white); opacity: 0; offset-path: var(--p); }
+@media (prefers-reduced-motion: reduce) { .line .pulse { visibility: hidden; } }
+.stop { left: var(--cx); top: var(--top); display: grid; justify-items: center; width: 5.4rem; margin-left: -2.7rem !important; transform: translate(var(--x), calc((var(--s) - 0.5) * var(--step) - 50%)); }
+.stop.left { --x: -44px; }
+.stop.right { --x: 44px; }
+.stop.beside { --x: 172px; }
+.stop .mk { width: 4.1rem; transition: opacity 0.5s, filter 0.5s; opacity: 0.32; filter: grayscale(1); }
+.stop:is([data-name='owlet'], [data-name='cuckoo']) .mk { width: 3.1rem; }
+.stop .mk.tiny { display: none; }
+.stop b { text-align: center; font-size: 0.875rem; font-weight: 500; color: var(--sl-color-gray-3); transition: color 0.5s; }
+.stop small { display: block; font-size: 0.8125rem; font-weight: 400; white-space: nowrap; margin-inline: -1rem; }
+[data-at='0'] [data-tool='0'], [data-at='1'] [data-tool='1'], [data-at='2'] [data-tool='2'], [data-at='3'] [data-tool='3'], [data-at='4'] [data-tool='4'], [data-at='5'] [data-tool='5'] { opacity: 1 !important; }
+[data-at='0'] .stop[data-in~='0'], [data-at='1'] .stop[data-in~='1'], [data-at='2'] .stop[data-in~='2'], [data-at='3'] .stop[data-in~='3'], [data-at='4'] .stop[data-in~='4'], [data-at='5'] .stop[data-in~='5'], [data-at='5'][data-beat='3'] .stop[data-in~='last'] {
+  .mk { opacity: 1; filter: none; }
+  b { color: var(--sl-color-white); }
+}
+/* What codex and augury read but do not run: roost says how each machine should be. */
+[data-at='4'] .stop[data-in~='half4'], [data-at='5']:not([data-beat='3']) .stop[data-in~='half5'] {
+  .mk { opacity: 0.7; filter: none; }
+  b { color: var(--sl-color-gray-2); }
+}
+
+/* Until the script runs the first scenario holds the place of all, so that nothing moves when it does. Where it cannot, or has
+   not after some seconds, all of them stand one after another, and the tabs are links to them. */
+.deck:not(:defined) .pause { visibility: hidden; }
+.deck:not(:defined) .panel { animation: unfold 0s 4s forwards; }
+@media (scripting: none) { .deck:not(:defined) .panel { animation-delay: 0s; } }
+@keyframes unfold { to { grid-area: auto; visibility: visible; margin-bottom: 3rem; } }
+
+/* The catalog: the programs, then in a dashed frame those in development, and last, under a rule and smaller, the parts that go with them. */
+.catalog { margin: clamp(3.5rem, 6vw, 5rem) 0 -1.5rem; }
+.catalog * { margin: 0; }
+.catalog h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 450; }
+:root[data-has-hero] :is(.dial, .engine, .capture, .catalog) h2 { color: var(--sl-color-white); }
+.catalog a { color: var(--sl-color-text-accent); }
+.catalog .order { max-width: none; margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.5; }
+.tiles { display: grid; gap: 2.25rem 3rem; margin-top: 2rem !important; padding: 0; list-style: none; }
+.tiles li { display: grid; grid-template-columns: 7rem 1fr; column-gap: 1.5rem; align-items: start; }
+.tiles h3 { font-size: 1.75rem; line-height: 1.1; }
+.tiles h3, .tiles h3 a { font-weight: 550; color: var(--sl-color-white); }
+.tiles h3 a { text-decoration-color: var(--signal-a); text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; }
+.tiles p { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.tiles .state { margin-top: 0.4rem; font-size: 0.875rem; color: var(--sl-color-gray-3); }
+/* The rule parts the parts from the projects, however many there come to be. */
+.tiles.beside { gap: 1.75rem 3rem; margin-top: 2.75rem !important; padding-top: 2.75rem; border-top: 2px solid var(--sl-color-gray-5); }
+.tiles.beside li { grid-template-columns: 3.5rem 1fr; column-gap: 1rem; }
+.tiles.beside h3 { font-size: 1.1875rem; }
+.tiles.beside p:not(.state) { margin-top: 0.3rem; font-size: 0.9375rem; }
+.catalog .begin { margin-top: 2.75rem; font-size: 1.0625rem; line-height: 1.5; }
+/* The two in development are one job at two scales, so they share a frame. */
+.tiles.developing { gap: 0; margin-top: 2.75rem !important; border: 2px dashed var(--sl-color-gray-4); border-radius: 6px; }
+.developing li { padding: 1.5rem; }
+/* Where there is room the frame stands out by its padding, so that its projects are in line with the others. */
+@media (min-width: 76rem) { .tiles.developing { margin-inline: calc(-1.5rem - 2px) !important; } }
+.developing li + li { border-top: 2px dashed var(--sl-color-gray-4); }
+@media (min-width: 50rem) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .developing li + li { border-top: 0; border-inline-start: 2px dashed var(--sl-color-gray-4); }
+}
+
+@media (max-width: 71.99rem) and (min-width: 62rem) {
+  .tabs { gap: 0; justify-content: space-between; }
+  .tabs a { font-size: 0.9375rem; }
+}
+/* The line lies down between the tabs and the panel: at each step one mark stands over the other, with its name outside of the waves. */
+@media (max-width: 61.99rem) {
+  .deck { display: flex; flex-direction: column; }
+  .tabs .long { display: none; }
+  .tabs .short { display: inline; }
+  .line { --start: 60px; --step: 98px; --k: 1; align-self: center; width: 22.4rem; max-width: 100%; height: 9.75rem; margin: 1.25rem 0 0 !important; }
+  .line .upright { display: none; }
+  .line .lying { display: block; left: calc(var(--start) - 12px * var(--k)); top: calc(64px - 44px * var(--k)); width: calc(318px * var(--k)); height: calc(88px * var(--k)); }
+  .line .top { left: 0; top: 44px; }
+  .line .toolmark { width: 3rem; }
+  .line .top p { position: absolute; top: 2.75rem; left: 0; white-space: nowrap; }
+  .line .top b { font-size: 0.875rem; }
+  .line .top span { display: none; }
+  .lying .lit { clip-path: polygon(var(--from, -5%) -110%, var(--cut) -110%, var(--cut) 210%, var(--from, -5%) 210%); }
+  .end { transform: translateX(calc(var(--d) * 98px)); }
+  .stop { left: calc(var(--start) + (var(--s) - 0.5) * var(--step)); top: 64px; width: 0; height: 0; margin: 0 !important; transform: none; }
+  .stop > * { position: absolute; }
+  .stop.stop .mk { width: 2rem; }
+  .stop.stop .mk.tiny { display: grid; }
+  .stop .mk:not(.tiny) { display: none; }
+  .stop.left .mk { bottom: 1px; }
+  .stop.left b { bottom: 40px; }
+  .stop.right .mk { top: 1px; }
+  .stop.right b { top: 40px; }
+  .stop b { line-height: 1.3; }
+  .stop.beside { display: flex; justify-content: center; align-items: center; gap: 0.3rem; top: 140px; }
+  .stop.beside > * { position: static; flex: none; }
+  .stop.stop.beside .mk { width: 1.75rem; }
+  .stop small { display: none; }
+  .beats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 49.99rem) {
+  .bar { gap: 0.4rem; }
+  .tabs { justify-content: space-between; gap: 0; }
+  .tabs a { padding-inline: 0.2rem; font-size: 0.9375rem; }
+  .beats { grid-template-columns: 1fr; gap: 0.6rem; }
+  .beats li { padding: 0.15rem 0 0.15rem 0.9rem; border-top: 0; border-inline-start: 3px solid var(--sl-color-gray-5); }
+  .beats .fails { border-inline-start-style: dashed; }
+  .tiles li { grid-template-columns: 4.5rem 1fr; column-gap: 1rem; }
+}
+/* Phones narrower than the line. Its names keep their size. */
+@media (max-width: 24.3rem) {
+  .line { --start: 54px; --step: 86px; --k: 0.878; }
+  .line .toolmark { width: 2.6rem; }
+  .lying .real-way, [data-real='cluster'] .lying .carrier { transform: translateX(-6px) scale(1.139); }
+  .lying .real-way.machine, [data-real='machine'] .lying .carrier { transform: scaleY(1.139); }
+  /* Six tabs take the whole width, so the button goes up beside the line. */
+  .deck .pause { position: absolute; top: calc(124px + 4rem); right: 0; width: 2.5rem; height: 2.5rem; padding: 0.65rem; }
+}
+@media (max-width: 22.4rem) {
+  .line { --start: 48px; --step: 75px; --k: 0.765; }
+  .line .toolmark { width: 2.2rem; }
+  .stop.stop .mk { width: 1.6rem; }
+  .stop.beside { gap: 0.15rem; }
+  .stop.stop.beside .mk { width: 1.4rem; }
+  .lying .real-way.cluster, [data-real='cluster'] .lying .carrier { transform: translateX(-12px) scale(1.307); }
+  .lying .real-way.machine, [data-real='machine'] .lying .carrier { transform: scaleY(1.307); }
+  .tabs a { padding-inline: 0.1rem; font-size: 0.875rem; }
+}

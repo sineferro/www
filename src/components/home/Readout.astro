@@ -1,0 +1,23 @@
+---
+// What a setting of the dial is worth: what runs, what that is good for, and what it costs.
+import { has, tagOf, waiting } from '../../home/facts';
+import { dial, states, type Setting } from '../../home/words';
+
+type Props = Pick<Setting, 'name' | 'runs'> & Partial<Setting> & { class: string; runsId?: string };
+const { name, runs, since, sinceEach, needs = [], link, class: at, runsId } = Astro.props;
+const rows = (['good', 'not', 'time', 'size'] as const).filter((row) => Astro.props[row]);
+const here = !since || has(since);
+const late = waiting(needs);
+const state = [
+  late.length > 0 && `${states.unreleased}: ${late.join(', ')}.`,
+  late.length === 0 && since && (sinceEach ?? dial.since.replace('{since}', since)),
+  !here && dial.behind.replace('{tag}', tagOf('tyto')!),
+].filter(Boolean);
+---
+
+<section class:list={['readout', at]}>
+  <h3>{name}</h3>
+  <p id={runsId}>{runs}</p>
+  {rows.length > 0 && <dl>{rows.map((row) => <div class={row}><dt>{dial[row]}</dt><dd>{Astro.props[row]}</dd></div>)}</dl>}
+  {link && <p class="state">{state.join(' ')} {here && <a href={link.href}>{link.text}</a>}</p>}
+</section>

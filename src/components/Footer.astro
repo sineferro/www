@@ -1,0 +1,51 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { readSources, refOf } from '../../scripts/sources.mjs';
+import { links } from '../links';
+
+const { id } = Astro.locals.starlightRoute;
+const source = readSources().find(({ base }) => id === base || id.startsWith(`${base}/`));
+const license = source
+  ? { name: source.license, href: `https://github.com/${source.repo}/blob/${refOf(source)}/LICENSE` }
+  : { name: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' };
+const subject = source ? `These docs are part of ${source.repo.split('/')[1]},` : 'Text and drawings are';
+---
+
+<Default />
+<nav aria-label="Footer">
+  {links.map(({ text, href }) => <a href={href}>{text}</a>)}
+  <a href="https://github.com/sineferro">GitHub</a>
+</nav>
+<div class="theme"><ThemeSelect /></div>
+<p class="copyright">
+  © 2026 Nick Cammorato. {subject} licensed under{' '}
+  <a rel="license" href={license.href}>{license.name}</a>{source?.except && `, but for ${source.except}`}.
+</p>
+
+<style>
+  nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    font-size: var(--sl-text-sm);
+  }
+  .theme {
+    display: none;
+    margin-top: 1rem;
+  }
+  @media (max-width: 49.99rem) {
+    :root:not([data-has-sidebar]) .theme {
+      display: block;
+      width: fit-content;
+    }
+  }
+  .copyright {
+    margin-block: 0.75rem 1rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  a {
+    color: var(--sl-color-text-accent);
+  }
+</style>

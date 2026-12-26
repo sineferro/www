@@ -1,0 +1,124 @@
+/* The redline of the engine, from where it begins to its end. */
+:root { --redline: #ff6175; --hot: #ff3357; }
+:root[data-theme='light'] { --redline: #db3a5a; --hot: #c4113a; }
+
+/* The dial. The state is in its radio buttons and its switch, and read from them by :has(). */
+.dial { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 2.5rem 4rem; margin-top: clamp(3.5rem, 6vw, 5rem); --fill: 65; --turn: -65deg; }
+.dial * { margin: 0; }
+.dial .head { grid-column: 1 / -1; max-width: 46rem; }
+.dial h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 450; line-height: 1.1; text-wrap: balance; }
+.dial .head p { margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.5; }
+.dial .head .warn { font-weight: 600; color: var(--sl-color-white); }
+.dial a { color: var(--sl-color-text-accent); }
+
+.control { align-self: start; }
+.face { position: relative; width: 100%; max-width: 27rem; aspect-ratio: 380 / 330; margin-inline: auto !important; }
+.face svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: none; pointer-events: none; cursor: grab; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.face .grip { fill: var(--sl-color-bg); stroke: var(--sl-color-gray-3); stroke-width: 3; }
+/* A finger turns the dial on the knob and at the stops, and scrolls the page on all else. A mouse may take it anywhere. */
+.face :is(.grip, .at) { pointer-events: all; }
+@media (pointer: fine) { .face svg { pointer-events: auto; } }
+[data-held] svg { cursor: grabbing; }
+.face .rail { stroke: var(--sl-color-gray-5); stroke-width: 14; }
+.face .lit path { stroke-width: 14; stroke-linecap: butt; }
+.face mask path { stroke: #fff; stroke-width: 14; stroke-dasharray: var(--sweep) 400; stroke-dashoffset: calc(var(--sweep) - var(--fill)); transition: stroke-dashoffset 0.45s cubic-bezier(0.3, 0.7, 0.3, 1); }
+[data-held] .face mask path { transition: none; }
+.face .at { fill: var(--sl-color-bg); stroke: transparent; stroke-width: 24; }
+.hand, .face .chip, .name { pointer-events: none; }
+.hand { transform: rotate(var(--turn)); transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1); }
+[data-held] .hand { transition: none; }
+.hand path { stroke: var(--sl-color-white); stroke-width: 7; }
+.hand .end { fill: var(--sl-color-bg); stroke: var(--sl-color-white); stroke-width: 5; }
+.face .chip { stroke: var(--sl-color-gray-3); stroke-width: 2.5; }
+.face .name { fill: var(--sl-color-gray-2); font: 600 17px var(--__sl-font); text-anchor: middle; }
+.face label { position: absolute; width: max-content; transform: translate(-50%, -50%); padding: 0.4rem 0.3rem; font-size: 1rem; line-height: 1.2; color: var(--sl-color-gray-2); cursor: pointer; }
+.face label:hover, .face label:has(:checked) { color: var(--sl-color-white); }
+.face label:has(:checked) { font-weight: 600; }
+.face input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.face label:has(:focus-visible) { outline: 3px solid var(--sl-color-text-accent); border-radius: 4px; }
+.stop-0 { left: 13%; top: 88%; }
+.stop-1 { left: 7%; top: 27%; }
+.stop-2 { left: 50%; top: 3%; }
+.stop-3 { left: 95%; top: 27%; }
+.stop-4 { left: 87%; top: 88%; }
+
+.switch { display: flex; align-items: center; gap: 0.75rem; width: max-content; max-width: 100%; margin: 1.5rem auto 0 !important; font-size: 1rem; color: var(--sl-color-white); cursor: pointer; }
+.switch input { appearance: none; flex: none; position: relative; width: 3rem; height: 1.625rem; margin: 0; border: 2.5px solid var(--sl-color-gray-3); border-radius: 1rem; background: none; cursor: inherit; }
+.switch input::after { content: ''; position: absolute; left: 0.2rem; top: 50%; width: 0.95rem; aspect-ratio: 1; border-radius: 50%; background: var(--sl-color-gray-3); translate: 0 -50%; transition: left 0.2s; }
+.switch input:checked { border-color: var(--signal-b); }
+.switch input:checked::after { left: calc(100% - 1.15rem); background: var(--signal-b); }
+.switch input:focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: 3px; }
+
+.readouts { display: grid; gap: 1.75rem; align-content: start; }
+.pile { display: grid; }
+.readout { grid-area: 1 / 1; align-self: start; visibility: hidden; max-width: 40rem; }
+.readout h3 { font-size: 1.5rem; font-weight: 550; line-height: 1.15; color: var(--sl-color-white); }
+.readout p, .readout dl { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+.readout dl > div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0.75rem; padding-top: 0.35rem; }
+.readout dt { font-weight: 600; color: var(--sl-color-white); }
+.readout dd { padding: 0; }
+.readout .time dd { font-weight: 500; color: var(--sl-color-white); }
+.dial .readout .state { font-size: 0.9375rem; color: var(--sl-color-gray-3); }
+.side .readout { padding-inline-start: 1.25rem; border-inline-start: 3px solid var(--sl-color-gray-5); }
+.side h3 { font-size: 1.125rem; }
+.side :is(p, dl) { font-size: 0.9375rem !important; }
+.mix { grid-column: 1 / -1; max-width: 54rem; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+
+.dial:has(.stop-0 :checked) { --fill: 0; --turn: -130deg; .set-0, .fw-none { visibility: visible; } }
+.dial:has(.stop-1 :checked) { --fill: 65; --turn: -65deg; .set-1 { visibility: visible; } }
+.dial:has(.stop-2 :checked) { --fill: 130; --turn: 0deg; .set-2 { visibility: visible; } }
+.dial:has(.stop-3 :checked) { --fill: 195; --turn: 65deg; .set-3 { visibility: visible; } }
+.dial:has(.stop-4 :checked) { --fill: 260; --turn: 130deg; .set-4, .fw-real { visibility: visible; } }
+.dial:has(:is(.stop-0, .stop-4) :checked) {
+  .face .chip { stroke-dasharray: 3 6; }
+  .switch { color: var(--sl-color-gray-3); cursor: default; }
+  .switch input { border-style: dashed; }
+  .switch input::after { background: var(--sl-color-gray-5); }
+}
+/* The BMC is grey where it is mocked, green where its firmware runs in an emulator, and blue where it is the real one: red reads as an error. */
+.dial:has(.stop-4 :checked) .face { .chip { stroke-dasharray: none; stroke: var(--signal-a); stroke-width: 5; } .name { fill: var(--sl-color-white); } }
+.dial:has(:is(.stop-1, .stop-2, .stop-3) :checked) {
+  &:not(:has(.switch :checked)) .fw-off, &:has(.switch :checked) .fw-on { visibility: visible; }
+  &:has(.switch :checked) .chip { stroke: var(--signal-b); stroke-width: 5; }
+  &:has(.switch :checked) .name { fill: var(--sl-color-white); }
+}
+
+/* What the texts at the right are longer by than the dial is room for the last note. */
+@media (min-width: 62rem) and (scripting: enabled) {
+  .dial { grid-template-rows: auto auto 1fr; row-gap: 2rem; }
+  .readouts { grid-area: 2 / 2 / 4 / 3; }
+  .mix { grid-area: 3 / 1; }
+  /* The dial keeps the room of its longest text, so that the page does not jump as it is turned. That is part of this gap. */
+  .dial ~ .engine { margin-top: 3rem; }
+}
+@media (max-width: 61.99rem) {
+  .dial { grid-template-columns: minmax(0, 1fr); }
+  .readout { max-width: none; }
+}
+/* The texts stand below the dial here, so each takes only its own height. */
+@media (max-width: 61.99rem) and (scripting: enabled) {
+  .readout { height: 0; overflow: hidden; }
+  .dial:has(.stop-0 :checked) :is(.set-0, .fw-none), .dial:has(.stop-1 :checked) .set-1, .dial:has(.stop-2 :checked) .set-2,
+  .dial:has(.stop-3 :checked) .set-3, .dial:has(.stop-4 :checked) :is(.set-4, .fw-real),
+  .dial:has(:is(.stop-1, .stop-2, .stop-3) :checked):not(:has(.switch :checked)) .fw-off,
+  .dial:has(:is(.stop-1, .stop-2, .stop-3) :checked):has(.switch :checked) .fw-on { height: auto; overflow: visible; }
+}
+@media (max-width: 49.99rem) {
+  .face { max-width: 21rem; margin-top: 1rem !important; }
+  .face label { font-size: 0.9375rem; }
+  .face svg { inset: 7% 9%; width: 82%; height: 82%; }
+  .stop-0 { left: 17%; top: 85%; }
+  .stop-1 { left: 14%; top: 16%; }
+  .stop-2 { left: 50%; top: 6%; }
+  .stop-3 { left: 83.5%; top: 16%; }
+  .stop-4 { left: 83%; top: 85%; }
+  .switch { margin-top: 0.75rem !important; }
+}
+@media (prefers-reduced-motion: reduce) { .dial *, .dial *::after { transition: none !important; } }
+/* All settings, one after another, where nothing can turn the dial by hand. */
+@media (scripting: none) {
+  .control { display: none; }
+  .dial { grid-template-columns: minmax(0, 1fr); }
+  .pile { gap: 2rem; }
+  .dial .readout { grid-area: auto; visibility: visible; }
+}
