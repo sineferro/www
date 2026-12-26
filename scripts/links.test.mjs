@@ -10,3 +10,8 @@ const pages = new Map([
 test('a link to no page or to no heading is dead, and one to a file or elsewhere is not', () => {
   assert.deepEqual(deadLinks(pages, (address) => address === '/feed.xml'), ['/a/: #gone', '/a/: ../b/']);
 });
+
+test('an ampersand in a link is decoded once', () => {
+  const page = new Map([['/', '<a href="/a?b&amp;c">a</a> <a href="/a&#38;b">b</a> <a href="/a&amp;#38;b">c</a>']]);
+  assert.deepEqual(deadLinks(page, (address) => address === '/a' || address === '/a&b'), ['/: /a&#38;b']);
+});

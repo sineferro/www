@@ -7,7 +7,7 @@ export function deadLinks(pages, has) {
   const ids = new Map([...pages].map(([page, html]) => [page, new Set([...html.matchAll(/\sid="([^"]*)"/g)].map((m) => m[1]))]));
   const dead = [];
   for (const [page, html] of pages) {
-    const links = new Set([...html.matchAll(/<a\s[^>]*?\bhref="([^"]*)"/g)].map((m) => m[1].replaceAll('&amp;', '&').replaceAll('&#38;', '&')));
+    const links = new Set([...html.matchAll(/<a\s[^>]*?\bhref="([^"]*)"/g)].map((m) => m[1].replace(/&(?:amp|#38);/g, '&')));
     for (const link of links) {
       if (/^([a-z][a-z+.-]*:|\/\/)/i.test(link)) continue;
       const url = new URL(link, `http://site${page}`);

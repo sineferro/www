@@ -48,6 +48,9 @@ of a directory is the page of that directory. Fix a mistake in one of those in i
 To build from docs that are not released yet, name their checkouts:
 `LOCAL_DOCS=tyto=../tyto,qemu-build=../qemu-build make`. A project left out comes from its pin. The `docker-` targets do not read it.
 
+`overrides` in `package.json` gives svgo, which comes with Astro, versions of its parsers without known holes. Take it away once svgo
+asks for them itself: `npm audit` still says 0 then.
+
 A new release needs one line changed in `releases/action.yml`: the commit, and the tag behind it. Dependabot looks once a day and
 opens a pull request that does it, whose checks build the site with the new docs. The file has the form of an action only so that
 Dependabot reads it, and nothing runs it. When a check fails, the site has to follow in that pull request. A new page outside
