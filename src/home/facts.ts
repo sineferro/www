@@ -1,8 +1,8 @@
 // What the home page works out for itself, so that a release or another project in a scenario is one edit.
-import { readSources } from '../../scripts/sources.mjs';
+import { readProjects } from '../../lib/projects.mjs';
 import { catalog, type Name } from './words.ts';
 
-const sources: Source[] = readSources();
+const sources: Source[] = readProjects();
 
 export type State = 'released' | 'unreleased' | 'developing';
 interface Source {
@@ -11,7 +11,7 @@ interface Source {
   tag?: string;
 }
 
-// What is still in development has no entry in sources.json, and what is not released has none in releases/action.yml.
+// What is still in development has no file in projects/, and what is not released has none in releases/action.yml.
 export function stateOf(name: string, from: Source[] = sources): State {
   const source = from.find(({ repo }) => repo.split('/')[1] === name);
   if (!source) return 'developing';

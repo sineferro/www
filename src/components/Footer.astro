@@ -1,15 +1,16 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
-import { readSources, refOf } from '../../scripts/sources.mjs';
+import { refOf } from '../../lib/projects.mjs';
+import { site } from '../../lib/site.mjs';
 import { links } from '../links';
 
 const { id } = Astro.locals.starlightRoute;
-const source = readSources().find(({ base }) => id === base || id.startsWith(`${base}/`));
+const source = site.projects.find(({ base }) => id === base || id.startsWith(base && `${base}/`));
 const license = source
   ? { name: source.license, href: `https://github.com/${source.repo}/blob/${refOf(source)}/LICENSE` }
   : { name: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' };
-const subject = source ? `These docs are part of ${source.repo.split('/')[1]},` : 'Text and drawings are';
+const subject = source ? `These docs are part of ${source.name},` : 'Text and drawings are';
 ---
 
 <Default />

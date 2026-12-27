@@ -1,0 +1,110 @@
+---
+title: owlet
+description: The host agent of a simulated server, which has the programs inside see the state of its parts.
+template: splash
+prev: false
+next: false
+head:
+  - tag: title
+    content: 'owlet: simulated GPUs for the programs in a virtual machine | Sine Ferro'
+hero:
+  tagline: 'The host agent of a simulated server. It tells the programs in the virtual machine what state the simulated server is in. The first thing it shows them is GPUs.'
+  actions:
+    - text: Read the docs
+      link: /owlet/docs/
+    - text: Source on GitHub
+      link: https://github.com/sineferro/owlet
+---
+
+import GpuDemo from '#components/GpuDemo.astro';
+
+<div class="demo">
+
+## Try it
+
+Change a GPU from outside the machine, and see what a program inside reads.
+
+<GpuDemo />
+
+</div>
+
+<div class="project">
+
+## Get started
+
+<div>
+
+Get the two packages from a [release](https://github.com/sineferro/owlet/releases), and install them in a virtual machine
+that tyto runs with the setting `state-port`. On Debian or Ubuntu:
+
+```sh frame="none"
+apt-get install ./owlet_VERSION_amd64.deb ./owlet-nvml_VERSION_amd64.deb
+```
+
+`owlet-nvml` replaces the library of NVIDIA's driver, so install it only where that driver is not.
+[Install it in a guest](/owlet/docs/guides/install/) covers other systems and cloud-init. You can also
+[try it](/owlet/docs/guides/try/) without a virtual machine.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Who it's for
+
+<div>
+
+You test software that runs on a server and reads its state, such as a GPU monitoring agent, and you do not have that server.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## What a program sees
+
+<div>
+
+owlet gets the machine's state from tyto and keeps it in one file. From that it writes the files of
+[Mokka](https://github.com/NVIDIA/k8s-test-infra), whose library stands in for NVIDIA's NVML. So a program that asks NVML sees the
+simulated GPUs. Your own programs can read the state file too.
+
+This is the state of the machine itself. If your test makes the BMC lie, owlet still shows the truth.
+
+For network cards, use [cuckoo](/cuckoo/).
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Where it runs
+
+<div>
+
+In the virtual machine that [tyto](/tyto/) runs as the host of a simulated server. tyto sends the state over a port of that
+machine. A real server does not have the port, so there the package does nothing by itself.
+
+</div>
+
+</div>
+
+<div class="project guides">
+
+## [Docs](/owlet/docs/)
+
+<div>
+
+New to owlet? Read the [concepts](/owlet/docs/concepts/) first.
+
+- [Try it](/owlet/docs/guides/try/)
+- [Install it in a guest](/owlet/docs/guides/install/)
+- [Describe your GPUs](/owlet/docs/guides/gpus/)
+- [CLI reference](/owlet/docs/reference/cli/)
+
+</div>
+
+</div>

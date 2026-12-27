@@ -1,0 +1,77 @@
+---
+title: belfry
+description: Simulated machines that anyone can start, and labs in which real open source tools work on such machines.
+template: splash
+prev: false
+next: false
+head:
+  - tag: title
+    content: 'belfry: simulated servers and labs, not released yet | Sine Ferro'
+hero:
+  tagline: 'Not released yet. Simulated machines that anyone can start, and labs in which real open source tools work on them, in containers on one computer.'
+---
+
+import ProjectDocs from '#components/ProjectDocs.astro';
+
+<div class="project">
+
+## When it is released
+
+<div>
+
+The machines, the labs and their docs will be public with the first release. You will then start with:
+
+```sh frame="none"
+git clone https://github.com/sineferro/belfry && cd belfry
+docker compose up -d --wait
+```
+
+Until then, you can [test a tool against one of tyto's machines](/tyto/docs/guides/test-a-tool/).
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Start a machine
+
+<div>
+
+One command will start a simulated server. Its BMC answers over Redfish and IPMI, and you can turn it on, read its sensors and
+break it. Use it to try a tool or a script when you do not have the server.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Run a lab
+
+<div>
+
+A lab is one folder with one tool: the real one, as its own project publishes it.
+[parliament](/parliament/) and [tyto](/tyto/) simulate the machines, their BMCs and their network, so you need no server.
+
+A test lets the tool do its work, such as installing the machines, and then checks the result. The lab's README says what the tool does
+when the hardware fails. So a lab also shows how to use the projects together.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Where the machines come from
+
+<div>
+
+belfry is a [roost](/roost/) that anyone may use. A machine in it is invented, or made from data that its owner has published
+under a license that allows it. belfry makes no claim about real hardware.
+
+</div>
+
+</div>
+
+<ProjectDocs />

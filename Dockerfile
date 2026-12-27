@@ -4,7 +4,8 @@ WORKDIR /site
 COPY package.json package-lock.json ./
 RUN npm ci
 # Keeps the projects' docs in a layer of their own, so that only a new pin fetches them again.
-COPY sources.json ./
+COPY lib ./lib
+COPY projects ./projects
 COPY releases ./releases
 COPY scripts ./scripts
 RUN npm run sync
