@@ -61,9 +61,10 @@ test('each text of a page is marked with its place in the file, and nothing else
   const marked = mark('home', copy);
   assert.equal(marked.b.link.href, '/x/');
   const page = (words) => `<title>${words.a}</title><p title="${words.c} > ${words.a}">${words.b[1]}</p><script>"${words.a}"</script><text>${words.c}</text>`;
-  const html = comments(page(marked));
-  assert.equal(html.replace(/<!--.*?-->/g, ''), page(copy));
-  assert.deepEqual(html.match(/<!--.*?-->[^<]*/g), ['<!--copy home b.1-->Two & 2', '<!--/copy-->', '<!--copy home c-->Three', '<!--/copy-->']);
+  assert.equal(
+    comments(page(marked)),
+    '<title>One</title><p title="Three > One"><!--copy home b.1-->Two & 2<!--/copy--></p><script>"One"</script><text><!--copy home c-->Three<!--/copy--></text>',
+  );
 });
 
 test('each picture in the news says what it shows', () => {
