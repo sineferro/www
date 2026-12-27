@@ -23,28 +23,6 @@ export default {
     spec: 'docs/reference/operator-api.json',
     address: 'http://127.0.0.1:9443',
     token: '$TYTO_ADMIN_TOKEN',
-    guide: 'docs/guides/operator.md',
-    about: "explains these calls with worked examples. A node answers 404 to a call it does not have, such as one of the machine's where it was served without `--platform`.",
-    notes: {
-      restore: {
-        Body: 'a snapshot, as `snapshot` answers it',
-        On: 'modelled',
-      },
-      'machine-changes': {
-        Answers: 'what changed in the machine after an event, given by its `seq` as in `?after=7`: at most 4096 changes',
-        On: 'modelled',
-      },
-    },
-    groups: {
-      'Status and requests': ['status', 'requests', 'redfish-requests', 'ipmi-requests'],
-      Machine: ['machine', 'level'],
-      Controller: ['controller', 'surface'],
-      'Clock and schedule': ['clock', 'schedule'],
-      'Faults, pins and desync': ['protocol', 'pins', 'desync'],
-      'Firmware updates': ['updates', 'update'],
-      Attestation: ['attestation'],
-      'Snapshot and restore': ['snapshot', 'restore'],
-    },
   },
   sidebar: [
     { label: 'Overview', slug: '' },
@@ -57,6 +35,7 @@ export default {
         'guides/operator',
         'guides/ipmi',
         'guides/host-vm',
+        'guides/cloud-init',
         'guides/host-program',
         'guides/emulate',
         'guides/scenarios',

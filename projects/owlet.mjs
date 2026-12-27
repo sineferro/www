@@ -14,6 +14,7 @@ export default {
         'guides/try',
         'guides/install',
         'guides/gpus',
+        'guides/inventory',
       ],
     },
     { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },

@@ -21,6 +21,7 @@ export default {
         'guides/attach',
         'guides/card-file',
         'guides/control',
+        'guides/listed-device',
         'guides/container',
         'guides/guest',
       ],

@@ -48,7 +48,3 @@ about a call is written here. The document needs:
 
 Descriptions are Markdown, with links relative to the document. The commands on the page begin with `address` and `token`, and for an
 API on a Unix socket `socket` stands for its path.
-
-tyto's document has no words of its own yet. Until it does, `guide`, `about`, `notes` and `groups` take them from the tables of its
-operator guide. A call that is in no group comes last, under Other, and one that the tables leave out needs a note. Take the four away
-once the document has a summary and a tag for each call.
