@@ -100,7 +100,7 @@ function polar(angle: number, r: number) {
     </div>
   </div>
   <ol>
-    {engine.strokes.map(({ name, text }, i) => (
+    {Object.values(engine.strokes).map(({ name, text }, i) => (
       <li>
         <svg class="still" viewBox="-420 -112 340 208" aria-hidden="true"><Cylinder angle={stills[i]} /></svg>
         <h3>{name}</h3>

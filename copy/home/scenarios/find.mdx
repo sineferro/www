@@ -1,0 +1,20 @@
+---
+tab: Find what is failing
+short: Find
+from: telemetry and probes
+---
+
+# Two GPUs, two network cards and two disks are gone. What failed?
+
+1. Six devices of one machine are gone, each with an alert of its own.
+   *You start from a real machine*
+2. It looks like six failures, so you would swap six parts.
+   *All six may be good*
+3. augury follows the PCIe tree upwards. All six hang under one switch, on a riser.
+   *Your roost says what hangs on what*
+4. One part to replace, not six. Not sure? Take it out of a simulated machine, and compare.
+   *Only here does a simulation take part*
+
+augury is in development, and this is an illustration. Today tyto can take a riser or a switch out of a simulated machine, and all that your data hangs on it goes too. It does not model how a switch fails by itself, and the diagnosis is your own.
+
+[Take a part out](/tyto/docs/guides/operator/#the-calls)

@@ -14,7 +14,10 @@ import { flip, ran, start, turnOn } from '../src/demos/rack.ts';
 import { depthOf, has, isPart, released, releaseOf, skips, stateOf, tagOf, waiting } from '../src/home/facts.ts';
 import { Player } from '../src/home/player.ts';
 import projects from '../projects/index.mjs';
-import { beside, capture, catalog, dial, engine, firmware, layers, scenarios, settings } from '../src/home/words.ts';
+import { beside, capture, catalog, dial, engine, firmware, layers, scenarios, search, settings } from '../src/home/words.ts';
+import { inOrder, names, sections } from '../src/home/sections.ts';
+import copy from '../copy/home.json' with { type: 'json' };
+import { textsOf } from '../lib/editor/marks.mjs';
 
 const rests = [1, 2, 0];
 const deck = (still = false) => new Player(rests, 4, still);
@@ -187,7 +190,7 @@ test('what came with a release is there once its docs are of that release or a l
 
 test('the dial has a stop for each setting, all equally far apart, and real hardware is the last', () => {
   assert.equal(stops.length, settings.length);
-  assert.equal(settings.at(-1).name, 'Real hardware');
+  assert.equal(settings.at(-1).name, copy.dial.settings.real.name);
   assert.deepEqual(stops.slice(1).map((stop, i) => stop - stops[i]), [65, 65, 65, 65]);
 });
 
@@ -224,7 +227,7 @@ test('the arc of the dial goes from blue to green and on to white without a brea
 });
 
 test('the redline begins where the system sees its parts, at once, and is hottest at real hardware', () => {
-  assert.equal(settings[stops.indexOf(redline)].mark, 'Sees its parts');
+  assert.equal(settings[stops.indexOf(redline)].mark, copy.dial.settings.parts.mark);
   const [cool, hot] = ['var(--signal-b) %, var(--signal-a)', 'var(--hot) %, var(--redline)'];
   const at = (angle) => heat(angle).replace('color-mix(in oklab, ', '').replace(/\)$/, '').replace(/[\d.]+%/, '%');
   assert.deepEqual([stops[0], stops[2], redline - 1, redline, stops[4]].map(at), [cool, cool, cool, hot, hot]);
@@ -251,9 +254,8 @@ test('beside a project in development, the text says whose the output is, or tha
   const developing = scenarios.filter(({ uses }) => uses.some((name) => stateOf(name) === 'developing'));
   assert.deepEqual(developing.map(({ id }) => id), ['cabling', 'find']);
   for (const { id, beats, today } of developing) {
-    assert.match(today, /in development/, id);
-    assert.match(today, /illustration/, id);
-    assert.equal(beats.some(({ say }) => say), /lines above are from parliament and flightpath/.test(today), id);
+    for (const words of ['in development', 'illustration']) assert.ok(today.includes(words), `the last paragraph of ${id}.mdx has to say "${words}", as a project in it is not there yet`);
+    assert.equal(beats.some(({ say }) => say), /lines above are from parliament and flightpath/.test(today), `only if ${id}.mdx has \`output\`, its last paragraph has to say that "The lines above are from parliament and flightpath"`);
   }
 });
 
@@ -269,7 +271,7 @@ test('roost is lit less where codex and augury read from it how a thing should b
 
 test('you cause the outage before the alert fires, and only then take the snapshot', () => {
   const [{ act }] = scenarios.find(({ id }) => id === 'runbook').beats;
-  assert.match(act, /^You .*on purpose.*alert fires.*snapshot/);
+  assert.match(act, /^You .*on purpose.*alert fires.*snapshot/, 'step 1 of runbook.mdx has to say that you cause it "on purpose", then that the "alert fires", then the "snapshot"');
 });
 
 test('each scenario has four beats, and shows one of them at rest', () => {
@@ -448,11 +450,10 @@ test('the engine turns by the time between two frames, and makes no leap after a
 });
 
 test('the words of the engine: one for each stroke, HOOTL named once, and no number', () => {
-  assert.deepEqual(engine.strokes.map(({ name }) => name.toLowerCase()), [...strokes]);
-  const words = JSON.stringify(engine);
-  assert.equal(words.match(/HOOTL/g).length, 1);
-  assert.ok(/^Run each test sooner\b.*cheapest$/.test(engine.title));
-  assert.doesNotMatch(words, /\d|\u2014/);
+  assert.equal(Object.keys(engine.strokes).length, strokes.length);
+  const words = textsOf(engine).map(({ text }) => text).join('\n');
+  assert.equal(words.match(/HOOTL/g)?.length, 1, 'the words of the engine name HOOTL once');
+  assert.doesNotMatch(words, /\d|\u2014/, 'the words of the engine claim no number');
 });
 
 test('who looks for a mock finds the word at the modelled machine and its BMC, and no recording or firmware has it', () => {
@@ -460,24 +461,21 @@ test('who looks for a mock finds the word at the modelled machine and its BMC, a
   assert.deepEqual(settings.map(mocks), [false, true, false, false, false]);
   assert.deepEqual(Object.keys(firmware).filter((id) => mocks(firmware[id])), ['off']);
   assert.ok(mocks(catalog.lines.tyto));
-  for (const page of ['index', 'tyto/index']) {
-    const [, description] = /^description: (.+)$/m.exec(readFileSync(new URL(`../docs/${page}.mdx`, import.meta.url), 'utf8'));
-    assert.match(description, /\bmock\b.*\bBMC\b/, page);
-  }
+  const [, tyto] = /^description: (.+)$/m.exec(readFileSync(new URL('../docs/tyto/index.mdx', import.meta.url), 'utf8'));
+  for (const description of [search.description, tyto]) assert.match(description, /\bmock\b.*\bBMC\b/);
 });
 
 test('one loop makes the model from a capture, and the next one holds it to production', () => {
   const [make, keep] = capture.loops.map(({ steps }) => steps);
-  assert.deepEqual(make.map(({ name }) => name), ['Capture', 'Sanitize', 'Build', 'Serve', 'Compare', 'Correct']);
-  assert.deepEqual(keep.map(({ name }) => name), ['Run', 'Measure', 'Compare', 'True up']);
-  assert.match(make[4].text, /capture/);
-  assert.match(keep[2].text, /yours to judge/);
-  assert.match(capture.note, /says nothing/);
+  assert.deepEqual([make.length, keep.length], [6, 4]);
+  assert.match(make[4].text, /capture/, 'step 5 of the first loop has to say that it compares with the capture');
+  assert.match(keep[2].text, /yours to judge/, 'step 3 of the second loop has to say that the result is "yours to judge"');
+  assert.match(capture.note, /says nothing/, 'the note has to say what a capture "says nothing" of');
 });
 
 test('each point on the way adds to the model and takes nothing from it, and heat is a stand-in until production', () => {
   const worth = { none: 0, guess: 1, told: 2, inband: 2, redfish: 2, production: 3 };
-  const sums = capture.rounds.map((_, round) => capture.parts.reduce((sum, { from }) => sum + worth[from[round]], 0));
+  const sums = Object.values(capture.rounds).map((_, round) => capture.parts.reduce((sum, { from }) => sum + worth[from[round]], 0));
   assert.ok(sums.every((sum, i) => i === 0 || sum > sums[i - 1]), sums);
   for (const { name, from } of capture.parts) from.slice(1).forEach((at, i) => assert.ok(worth[at] >= worth[from[i]], name));
   assert.deepEqual(capture.parts.find(({ name }) => name === 'Heating').from, ['guess', 'guess', 'production']);
@@ -510,4 +508,11 @@ test('the layers have the programs once, those in development on top, and the ti
 test('what goes with the programs is no layer, and the home page and the About page have the same of it', () => {
   assert.deepEqual(besides, Object.keys(catalog.beside));
   assert.deepEqual(besides.filter((name) => name in catalog.lines), []);
+});
+
+test('the home page has the sections that are listed, each once and in that order', () => {
+  assert.deepEqual(inOrder(['catalog', 'dial', 'catalog', 'gone']), ['catalog', 'dial']);
+  assert.deepEqual(sections, JSON.parse(readFileSync('copy/order.json', 'utf8')).sections);
+  const page = readFileSync('src/components/home/Sections.astro', 'utf8');
+  for (const name of Object.keys(names)) assert.match(page, new RegExp(`[{ ]${name}: [A-Z]`));
 });

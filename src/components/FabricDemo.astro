@@ -24,7 +24,7 @@ const ups = Array.from({ length: 8 }, (_, leaf) => [0, 1, 2, 3].map((k) => {
 const lines = Object.entries(report(false, false));
 ---
 
-<fabric-demo class="not-content bench-demo" data-on="">
+<fabric-demo class="demo not-content bench-demo" data-on="">
   <div class="bench">
     <svg viewBox="0 0 640 340" aria-hidden="true">
       {ups.map(({ d, name }) => <path class={`up ${name}`} d={d} />)}

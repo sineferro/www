@@ -1,6 +1,9 @@
 ---
-// Text with links in it, written as [text](/address/).
-const parts = Astro.props.text.split(/(\[[^\]]+\]\([^)]+\))/).map((part: string) => /^\[(.+)\]\((.+)\)$/.exec(part) ?? part);
+import { langOf, parts } from '../../home/markup';
 ---
 
-{parts.map((part: string | RegExpExecArray) => (typeof part === 'string' ? part : <a href={part[2]}>{part[1]}</a>))}
+{
+  parts(Astro.props.text).map((part) =>
+    typeof part === 'string' ? part : part.href ? <a href={part.href}>{part.text}</a> : <i lang={langOf(part.text)}>{part.text}</i>,
+  )
+}

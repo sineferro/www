@@ -1,0 +1,20 @@
+---
+tab: Rehearse a deploy
+short: Deploy
+from: Tinkerbell
+---
+
+# Your racks arrive in 90 days. Are you ready?
+
+1. You simulate the racks, and your real provisioner installs them.
+   *With cuckoo, the installer can find a network card on the PCI bus*
+2. You cut the power feed of rack 1 while its disks are written.
+   `Connection reset by peer`
+3. The feed is back, but the machines stay off. You add their restart to your procedure.
+   `"PowerState":"Off"`
+4. The racks arrive. You install them by the procedure that you have rehearsed.
+   *Faults that nobody modeled can still show here*
+
+We ran the rehearsal on virtual machines, without cuckoo, and on no real rack. Tinkerbell 0.26 finished once the machines booted again. In MAAS 3.8 we had to release them and deploy them again.
+
+[What parliament does](/parliament/)

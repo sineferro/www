@@ -1,11 +1,10 @@
 ---
 // How a machine of your own comes to be simulated: a loop that makes the model, and one that it goes on to, which keeps it true to
 // production. They meet as the two waves of the Sine Ferro mark do. Then what the model has at three points on the way.
-import Words from './Words.astro';
 import { capture } from '../../home/words';
 import '../../styles/home-capture.css';
 
-const { title, text, note, more, loops, joint, rounds, parts, origins, pause, run } = capture;
+const { title, text, note, link, loops, joint, rounds, parts, origins, pause, run } = capture;
 
 const mid = 130;
 const swing = 78;
@@ -74,7 +73,7 @@ const drawn = loops.map(({ id, steps }, l) => {
       </g>
     ))}
     <circle class="joint" cx="600" cy={mid} r="9" />
-    <text class="small" x="600" y="196">{joint.map((line, i) => <tspan x="600" dy={i ? '1.25em' : 0}>{line}</tspan>)}</text>
+    <text class="small" x="600" y="196">{Object.values(joint).map((line, i) => <tspan x="600" dy={i ? '1.25em' : 0}>{line}</tspan>)}</text>
     <circle class="light" r="8" style={`offset-path: path('M${line(way)}')`} />
   </svg>
   </two-loops>
@@ -93,7 +92,7 @@ const drawn = loops.map(({ id, steps }, l) => {
   </div>
   <ol class="rounds">
     {
-      rounds.map(({ name, text }, round) => (
+      Object.values(rounds).map(({ name, text }, round) => (
         <li>
           <h3>{name}</h3>
           <p>{text}</p>
@@ -107,7 +106,7 @@ const drawn = loops.map(({ id, steps }, l) => {
     }
   </ol>
   <p class="note">{note}</p>
-  <p class="more"><Words text={more} /></p>
+  <p class="more"><a href={link.href}>{link.text}</a></p>
 </section>
 
 <script>

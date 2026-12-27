@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import linksValidator from 'starlight-links-validator';
+import words from './copy/home.json' with { type: 'json' };
+import { editor } from './lib/editor/index.mjs';
 import { followOwn } from './lib/pages.mjs';
 import { local, redirectsOf, sidebarOf, site } from './lib/site.mjs';
 
@@ -14,7 +16,7 @@ const token = process.env.CF_ANALYTICS;
 const analytics = {
   tag: /** @type {const} */ ('script'),
   attrs: {
-    defer: true,
+    type: 'module',
     src: 'https://static.cloudflareinsights.com/beacon.min.js',
     'data-cf-beacon': JSON.stringify({ token }),
   },
@@ -25,7 +27,7 @@ export default defineConfig({
   base,
   redirects: redirectsOf(site),
   integrations: [
-    followOwn(),
+    ...(site.alone ? [] : [followOwn(), editor()]),
     starlight({
       title: site.title,
       logo: { dark: './src/assets/mark-dark.svg', light: './src/assets/mark-light.svg', alt: '' },
@@ -34,7 +36,7 @@ export default defineConfig({
       favicon: '/favicon.svg',
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: new URL('/social.png', site.address).href } },
-        { tag: 'meta', attrs: { property: 'og:image:alt', content: "Sine Ferro: Break the hardware you don’t have" } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: `Sine Ferro: ${words.hero.title}` } },
         ...(token ? [analytics] : []),
         ...(base ? [{ tag: /** @type {const} */ ('meta'), attrs: { name: 'robots', content: 'noindex' } }] : []),
       ],
@@ -51,7 +53,7 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
       },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/sineferro' }],
-      routeMiddleware: site.alone ? [] : './src/sidebar.ts',
+      routeMiddleware: site.alone ? [] : ['./src/sidebar.ts', './src/search.ts'],
       // It sees no id in a component. scripts/links.mjs does, and checks these too.
       // It knows no links without the base. Those of a preview are checked in the build at the root before it, and by scripts/links.mjs.
       plugins: base ? [] : [linksValidator({ exclude: ['/#capture', '/#catalog', '#catalog'] })],

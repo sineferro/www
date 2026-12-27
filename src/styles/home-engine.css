@@ -44,7 +44,7 @@
 .engine .level { stroke: var(--sl-color-gray-5); stroke-width: 6; }
 .engine :is(.level.quality, .weight.quality) { stroke: var(--signal-b); }
 .engine :is(.level.wait, .weight.wait) { stroke: var(--hot); }
-.engine .track { stroke: var(--sl-color-gray-5); stroke-width: 7; }
+.engine .track { stroke: var(--sl-color-gray-5); stroke-width: 6; }
 .engine .speed { stroke: var(--signal-b); stroke-width: 7; }
 .engine .needle { stroke: var(--sl-color-white); stroke-width: 5; }
 .engine .hub { fill: var(--sl-color-bg); stroke: var(--sl-color-white); }

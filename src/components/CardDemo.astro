@@ -7,7 +7,7 @@ const period = 28;
 const wave = `M${Array.from({ length: 99 }, (_, i) => `${i * 2} ${(-11 * Math.sin((2 * Math.PI * i * 2) / period)).toFixed(1)}`).join(' L')}`;
 ---
 
-<card-demo class="not-content bench-demo" data-on="">
+<card-demo class="demo not-content bench-demo" data-on="">
   <div class="bench">
     <svg viewBox="0 0 640 340" aria-hidden="true">
       <defs>
