@@ -1,0 +1,1452 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Use IPMI over LAN | Sine Ferro</title><link rel="canonical" href="https://www.sineferro.dev/pr-preview/pr-4/tyto/docs/guides/ipmi/"/><link rel="sitemap" href="/pr-preview/pr-4/sitemap-index.xml"/><link rel="shortcut icon" href="/pr-preview/pr-4/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Use IPMI over LAN"/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.sineferro.dev/pr-preview/pr-4/tyto/docs/guides/ipmi/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:site_name" content="Sine Ferro"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:image" content="https://www.sineferro.dev/social.png"/><meta property="og:image:alt" content="Sine Ferro: Break the hardware you don’t have"/><meta name="robots" content="noindex"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-4/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-4/_astro/common.BEkwSW4H.css"><script type="module" src="/pr-preview/pr-4/_astro/page.DAczVPFL.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-4/" class="site-title sl-flex" data-astro-cid-6rvad3va><img class="light:sl-hidden print:hidden" alt src="/pr-preview/pr-4/_astro/mark-dark.Cj_8xD_j.svg" width="50" height="39" data-astro-cid-6rvad3va><img class="dark:sl-hidden print:block" alt src="/pr-preview/pr-4/_astro/mark-light.CaurTnH-.svg" width="50" height="39" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Sine Ferro</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-4/_astro/Search.astro_astro_type_script_index_0_lang.BSTG6b46.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-4/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="185gepe" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>About tyto</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/concepts/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Concepts</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/test-a-tool/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Test a tool against a node</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/serve/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Serve a node</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/operator/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Drive a node with the operator API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/ipmi/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Use IPMI over LAN</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/host-vm/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Run a computer&#39;s host in a virtual machine</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/host-program/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Run a program as a host&#39;s software</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/emulate/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Run a BMC from its firmware image</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/scenarios/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Write a scenario</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/run-scenarios/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Run tests</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/characterize/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Characterize a machine, start to finish</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/compare/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Compare what is served with what was captured</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/guides/add-a-capability/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Add a capability</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CLI reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/reference/config/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/reference/exit-codes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exit codes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/reference/glossary/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Glossary</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/reference/operator-api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Operator API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/reference/roost-check/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The roost check</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Design</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/design-decisions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Design decisions</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/architecture/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Architecture</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/data-path/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The data path</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/implementation-notes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How it works, and why this way</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/bounds/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bounds</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/development/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Development</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-4/tyto/docs/security/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Security</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-4/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#start-a-node-that-serves-it" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Start a node that serves it</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-it-does-by-default" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What it does by default</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-it-answers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What it answers</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-it-does-not-do" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What it does not do</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-a-node-does-without" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What a node does without</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#break-it" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Break it</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#faults" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Faults</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#pins" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Pins</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#a-command-that-says-done-and-does-nothing" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>A command that says done and does nothing</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#a-service-that-hangs-crashes-or-goes-stale" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>A service that hangs, crashes or goes stale</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#a-redfish-service-that-hangs" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>A Redfish service that hangs</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#read-what-was-asked" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Read what was asked</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#repeat-it-as-a-scenario" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Repeat it as a scenario</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#state-it-for-a-platform" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>State it for a platform</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#how-each-part-behaves" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>How each part behaves</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#accounts" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Accounts</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-channel" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The channel</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#power-resets-and-the-identify-light" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Power, resets and the identify light</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-boot-flags" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The boot flags</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-lan-configuration" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The LAN configuration</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#sensors" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Sensors</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#fru-devices" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>FRU devices</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-event-log" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The event log</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-clock-and-ntp" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The clock and NTP</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#serial-over-lan" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Serial over LAN</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#a-vendors-commands" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>A vendor’s commands</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#where-to-go-next" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Where to go next</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-4/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#start-a-node-that-serves-it" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Start a node that serves it</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-it-does-by-default" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What it does by default</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-it-answers" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What it answers</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-it-does-not-do" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What it does not do</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#what-a-node-does-without" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>What a node does without</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#break-it" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Break it</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#faults" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Faults</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#pins" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Pins</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#a-command-that-says-done-and-does-nothing" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>A command that says done and does nothing</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#a-service-that-hangs-crashes-or-goes-stale" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>A service that hangs, crashes or goes stale</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#a-redfish-service-that-hangs" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>A Redfish service that hangs</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#read-what-was-asked" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Read what was asked</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#repeat-it-as-a-scenario" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Repeat it as a scenario</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#state-it-for-a-platform" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>State it for a platform</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#how-each-part-behaves" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>How each part behaves</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#accounts" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Accounts</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-channel" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The channel</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#power-resets-and-the-identify-light" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Power, resets and the identify light</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-boot-flags" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The boot flags</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-lan-configuration" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The LAN configuration</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#sensors" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Sensors</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#fru-devices" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>FRU devices</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-event-log" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The event log</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#the-clock-and-ntp" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>The clock and NTP</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#serial-over-lan" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Serial over LAN</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#a-vendors-commands" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>A vendor’s commands</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#where-to-go-next" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Where to go next</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-4/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><nav aria-label="Breadcrumbs" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-4/" data-astro-cid-vx4iavld>Sine Ferro</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-4/tyto/" data-astro-cid-vx4iavld>tyto</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-4/tyto/docs/" data-astro-cid-vx4iavld>Docs</a></li><li data-astro-cid-vx4iavld>Guides</li><li aria-current="page" data-astro-cid-vx4iavld>Use IPMI over LAN</li></ol></nav><h1 id="_top" data-astro-cid-bebwqqxs>Use IPMI over LAN</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>A node can answer IPMI over LAN beside Redfish. The two are views of one machine and one controller: what a client does
+over one, the other shows. IPMI holds no state of the machine, but it has sessions of its own, and it can be wrong: it
+may hang, crash, show what was true a while ago, or say that something was done that was not.</p>
+<p>If you test a tool that talks IPMI, read on as far as <a href="#break-it">Break it</a>. If you write the files of a platform, read
+<a href="#state-it-for-a-platform">State it for a platform</a> too. <a href="#how-each-part-behaves">How each part behaves</a> is to look
+things up in, and <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi">roost.md</a> has every key.</p>
+<ul>
+<li><a href="#start-a-node-that-serves-it">Start a node that serves it</a></li>
+<li><a href="#what-it-does-by-default">What it does by default</a></li>
+<li><a href="#what-it-answers">What it answers</a></li>
+<li><a href="#what-it-does-not-do">What it does not do</a></li>
+<li><a href="#break-it">Break it</a></li>
+<li><a href="#state-it-for-a-platform">State it for a platform</a></li>
+<li><a href="#how-each-part-behaves">How each part behaves</a>: <a href="#accounts">accounts</a>, <a href="#the-channel">the channel</a>, <a href="#power-resets-and-the-identify-light">power, resets
+and the identify light</a>, <a href="#the-boot-flags">the boot flags</a>, <a href="#the-lan-configuration">the LAN
+configuration</a>, <a href="#sensors">sensors</a>, <a href="#fru-devices">FRU devices</a>, <a href="#the-event-log">the event
+log</a>, <a href="#the-clock-and-ntp">the clock and NTP</a>, <a href="#serial-over-lan">serial over LAN</a>, <a href="#a-vendors-commands">a vendor’s
+commands</a></li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="start-a-node-that-serves-it">Start a node that serves it</h2><a class="sl-anchor-link" href="#start-a-node-that-serves-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Start a node that serves it”</span></a></div>
+<p>A node serves IPMI where the platform tree it models says so, by an <code dir="auto">ipmi</code> block in the BMC’s controller set. <code dir="auto">ipmi: {}</code>
+is enough. A replay of a capture without a tree serves none. In the test roost, four platforms have it:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>What to use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">stored</code></td>
+<td>the defaults, with an event log, a clock, NTP and serial over LAN; it has no boot flags, as its Redfish has no boot override to write</td>
+</tr>
+<tr>
+<td><code dir="auto">counted</code></td>
+<td>sensors, FRU devices, vendor commands and a family that states nearly every key otherwise: IPMI has users of its own, the channel is number 8 and stops at the operator’s level, and the refusals have other codes</td>
+</tr>
+<tr>
+<td><code dir="auto">desync</code></td>
+<td>the boot flags, and a controller that may lose a power-on</td>
+</tr>
+<tr>
+<td><code dir="auto">surface</code></td>
+<td>a Redfish service that hangs under load, to recover over IPMI</td>
+</tr>
+</tbody>
+</table>
+<p>You need an accounts file and a token, as for <a href="/pr-preview/pr-4/tyto/docs/guides/serve/#what-a-node-needs">any node</a>:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/pr-preview/pr-4/_astro/ec.w36nc.css"><script type="module" src="/pr-preview/pr-4/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">(umask 077; echo 'admin:example-password-1:Administrator' &gt; accounts)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">export TYTO_ADMIN_TOKEN=$(head -c 24 /dev/urandom | base64)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve --roost testing/roost --platform stored --accounts accounts \</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">--addr 127.0.0.1:8443 --admin-addr 127.0.0.1:9443 --ipmi-addr 127.0.0.1:8623</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="(umask 077; echo &#x27;admin:example-password-1:Administrator&#x27; > accounts)export TYTO_ADMIN_TOKEN=$(head -c 24 /dev/urandom | base64)tyto serve --roost testing/roost --platform stored --accounts accounts \    --addr 127.0.0.1:8443 --admin-addr 127.0.0.1:9443 --ipmi-addr 127.0.0.1:8623"><div></div></button></div></figure></div>
+<p>It prints its three addresses. The last is a UDP port:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">redfish 127.0.0.1:8443</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">admin 127.0.0.1:9443</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ipmi 127.0.0.1:8623</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="redfish 127.0.0.1:8443admin 127.0.0.1:9443ipmi 127.0.0.1:8623"><div></div></button></div></figure></div>
+<p>Without <code dir="auto">--ipmi-addr</code> it is port 8623 on every interface. IPMI’s own port is 623, so name the port to your client. Log
+in with the account of the file. With ipmitool:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ipmitool -I lanplus -C 17 -H 127.0.0.1 -p 8623 -U admin -P example-password-1 session info active</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ipmitool -I lanplus -C 17 -H 127.0.0.1 -p 8623 -U admin -P example-password-1 chassis power status</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ipmitool -I lanplus -C 17 -H 127.0.0.1 -p 8623 -U admin -P example-password-1 session info activeipmitool -I lanplus -C 17 -H 127.0.0.1 -p 8623 -U admin -P example-password-1 chassis power status"><div></div></button></div></figure></div>
+<p><code dir="auto">-I lanplus</code> is IPMI 2.0, the only kind of session there is here, and <code dir="auto">-C</code> names the cipher suite, 3 or 17 by default.
+On <code dir="auto">counted</code> add <code dir="auto">-L OPERATOR</code>, as a login there may not be an administrator’s.</p>
+<p>With a client in Go, here <a href="https://github.com/bougou/go-ipmi">go-ipmi</a>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="go"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">package</span><span style="--0:#D6DEEB;--1:#403F53"> main</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">import</span><span style="--0:#D6DEEB;--1:#403F53"> (</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">context</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">fmt</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">log</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">github.com/bougou/go-ipmi/pkg/client</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">func</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">main</span><span style="--0:#D6DEEB;--1:#403F53">() {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">ctx</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">:=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">context</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">Background</span><span style="--0:#D6DEEB;--1:#403F53">()</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">c</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">:=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">client</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">NewClient</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">127.0.0.1</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#F78C6C;--1:#AA0982">8623</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">admin</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">example-password-1</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">!=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6A83;--1:#A24848">nil</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C5E478;--1:#3B61B0">log</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">Fatal</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">:=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">c</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">WithCipherSuiteID</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#F78C6C;--1:#AA0982">17</span><span style="--0:#D6DEEB;--1:#403F53">).</span><span style="--0:#82AAFF;--1:#3B61B0">Connect20</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">ctx</span><span style="--0:#D6DEEB;--1:#403F53">); </span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">!=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6A83;--1:#A24848">nil</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C5E478;--1:#3B61B0">log</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">Fatal</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">defer</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">c</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">Close</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">ctx</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">status</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">:=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">c</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">GetChassisStatus</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">ctx</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">!=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6A83;--1:#A24848">nil</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C5E478;--1:#3B61B0">log</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">Fatal</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">err</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">fmt</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#82AAFF;--1:#3B61B0">Println</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">power on:</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">status</span><span style="--0:#D6DEEB;--1:#403F53">.</span><span style="--0:#C5E478;--1:#3B61B0">PowerIsOn</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="package mainimport (  &quot;context&quot;  &quot;fmt&quot;  &quot;log&quot;  &quot;github.com/bougou/go-ipmi/pkg/client&quot;)func main() {  ctx := context.Background()  c, err := client.NewClient(&quot;127.0.0.1&quot;, 8623, &quot;admin&quot;, &quot;example-password-1&quot;)  if err != nil {    log.Fatal(err)  }  if err := c.WithCipherSuiteID(17).Connect20(ctx); err != nil {    log.Fatal(err)  }  defer c.Close(ctx)  status, err := c.GetChassisStatus(ctx)  if err != nil {    log.Fatal(err)  }  fmt.Println(&quot;power on:&quot;, status.PowerIsOn)}"><div></div></button></div></figure></div>
+<p>It prints <code dir="auto">power on: true</code>. The examples below use the <a href="/pr-preview/pr-4/tyto/docs/guides/operator/">operator API</a> as well, and these names:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">R=https://127.0.0.1:8443</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">O=http://127.0.0.1:9443/admin/v1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">AUTH="Authorization: Bearer $TYTO_ADMIN_TOKEN"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="R=https://127.0.0.1:8443O=http://127.0.0.1:9443/admin/v1AUTH=&quot;Authorization: Bearer $TYTO_ADMIN_TOKEN&quot;"><div></div></button></div></figure></div>
+<p>Three things to know before a test surprises you:</p>
+<ul>
+<li><strong>A session times out on the node’s clock</strong>, after a minute without a packet by default. A <code dir="auto">clock-advance</code> of a minute
+or more ends it.</li>
+<li><strong>Behind a port mapping</strong>, publish the port under the number that the node is bound to. Serial over LAN tells its
+client that number.</li>
+<li><strong>On macOS and the BSDs</strong> an answer on every interface leaves from the address that the route chooses, so a client
+that asks at a second address of the machine may get none. Name that address in <code dir="auto">--ipmi-addr</code>. On Linux an answer
+leaves from the address that was asked.</li>
+</ul>
+<p>Several nodes in one process, by <code dir="auto">--count</code>, take the ports that follow.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-it-does-by-default">What it does by default</h2><a class="sl-anchor-link" href="#what-it-does-by-default"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What it does by default”</span></a></div>
+<p>Where the platform states nothing, a node does what is in the middle column. The status lists each of these values: as
+<code dir="auto">provisional</code> where it is tyto’s default, so a guess for your machine, as <code dir="auto">manual</code> where the platform states it, and as
+<code dir="auto">client</code> where a client set it. A default follows what a public open-source BMC does, also where the IPMI specification asks
+otherwise.</p>
+<p>A key of the <em>family</em> says how its controllers answer, and one of the <em>set</em> how this controller is set up. Each links to
+the reference.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>By default</th>
+<th>To have it otherwise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On or off</td>
+<td>on for good</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1"><code dir="auto">enabledAt</code></a>, a Redfish property that switches it</td>
+</tr>
+<tr>
+<td>Users</td>
+<td>the accounts of Redfish</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#a-user-table-of-its-own"><code dir="auto">users</code></a>, a table of their own</td>
+</tr>
+<tr>
+<td>Levels</td>
+<td><code dir="auto">Administrator</code>, <code dir="auto">Operator</code> and <code dir="auto">ReadOnly</code> have those of an administrator, an operator and a user; any other role has no access</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">roles</code></a></td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>number 1, up to an administrator</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1"><code dir="auto">channel</code></a></td>
+</tr>
+<tr>
+<td>Sessions</td>
+<td>15 at once; a minute idle</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">sessions</code></a></td>
+</tr>
+<tr>
+<td>Lockout</td>
+<td>a login over IPMI does not count for it; an account that is locked cannot log in</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">lockout</code></a>, and <code dir="auto">badPasswords</code> to have the LAN configuration tell of it</td>
+</tr>
+<tr>
+<td>A user there is not</td>
+<td>told apart from a wrong password</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">hideUsers</code></a></td>
+</tr>
+<tr>
+<td>Cipher suites</td>
+<td>3 and 17, for every level</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">cipherSuites</code></a></td>
+</tr>
+<tr>
+<td>Levels of the suites</td>
+<td>told, and a client may set them, but no login is held to them</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">suiteLimits</code></a></td>
+</tr>
+<tr>
+<td>Device ID</td>
+<td>zeros, and the version of the controller’s firmware</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">device</code>, <code dir="auto">version</code></a>; set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1"><code dir="auto">firmware</code></a></td>
+</tr>
+<tr>
+<td>Warm Reset</td>
+<td>not served</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">warmReset</code></a></td>
+</tr>
+<tr>
+<td>Chassis controls</td>
+<td>each does the act of its name</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1"><code dir="auto">control</code></a></td>
+</tr>
+<tr>
+<td>Identify</td>
+<td>Get Chassis Status alone shows it</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1"><code dir="auto">identify</code></a>, a Redfish property</td>
+</tr>
+<tr>
+<td>Power restore policy</td>
+<td>unknown</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1"><code dir="auto">restorePolicyAt</code></a>, a Redfish property</td>
+</tr>
+<tr>
+<td>Boot flags</td>
+<td>the boot override of Redfish, where the set has the <a href="/pr-preview/pr-4/roost/docs/reference/capabilities/#boot-override"><code dir="auto">boot-override</code></a> capability, and none elsewhere; they stay until a boot takes them</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1"><code dir="auto">boot</code></a>; family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">bootFlagsExpire</code>, <code dir="auto">unservedBootOptions</code></a></td>
+</tr>
+<tr>
+<td>LAN settings</td>
+<td>what Redfish shows of the manager’s first interface; none can be set</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1"><code dir="auto">lan</code></a></td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td>none: an empty repository</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#sensor-data-records"><code dir="auto">sdr</code></a>; family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">invalidSensor</code></a></td>
+</tr>
+<tr>
+<td>FRU devices</td>
+<td>none</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#fru-inventory-devices"><code dir="auto">fru</code></a>; family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">fruRead</code></a></td>
+</tr>
+<tr>
+<td>Event log</td>
+<td>none: its commands are not served</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#the-system-event-log"><code dir="auto">sel</code></a>; family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">selAddsDropped</code>, <code dir="auto">selReadsWhole</code></a></td>
+</tr>
+<tr>
+<td>Clock and NTP</td>
+<td>with an event log, Set SEL Time sets the clock; NTP is off</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#the-system-event-log"><code dir="auto">clockAt</code>, <code dir="auto">ntpAt</code></a> of <code dir="auto">sel</code></td>
+</tr>
+<tr>
+<td>Serial over LAN</td>
+<td>none: its commands are not served</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#serial-over-lan"><code dir="auto">sol</code></a>; family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">solNotices</code></a></td>
+</tr>
+<tr>
+<td>Vendor commands</td>
+<td>none</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#oem-commands"><code dir="auto">oem</code></a></td>
+</tr>
+<tr>
+<td>Refusals</td>
+<td>the codes of the IPMI specification</td>
+<td>family: <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">statuses</code>, <code dir="auto">codes</code>, <code dir="auto">commandLevels</code></a></td>
+</tr>
+<tr>
+<td>A life of its own</td>
+<td>always up with its controller</td>
+<td>set: <a href="/pr-preview/pr-4/roost/docs/reference/capabilities/#surface-life"><code dir="auto">surface-life</code></a> with <code dir="auto">ipmi</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-it-answers">What it answers</h2><a class="sl-anchor-link" href="#what-it-answers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What it answers”</span></a></div>
+<p>The network function (NetFn) and the number are in hexadecimal, and the level is the lowest that a session needs. A
+session starts at the level of a user, or lower where its login is for less, and Set Session Privilege Level raises it,
+up to what the login asked for. Most clients do that by themselves. A family may have another level for a command, by
+<code dir="auto">commandLevels</code>.</p>
+<table>
+<thead>
+<tr>
+<th>NetFn</th>
+<th>Number</th>
+<th>Command</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06</td>
+<td>38</td>
+<td>Get Channel Authentication Capabilities</td>
+<td>none, before a login</td>
+</tr>
+<tr>
+<td>06</td>
+<td>54</td>
+<td>Get Channel Cipher Suites</td>
+<td>none, before a login</td>
+</tr>
+<tr>
+<td>06</td>
+<td>3B</td>
+<td>Set Session Privilege Level</td>
+<td>user</td>
+</tr>
+<tr>
+<td>06</td>
+<td>3C</td>
+<td>Close Session</td>
+<td>callback; administrator for another session</td>
+</tr>
+<tr>
+<td>06</td>
+<td>3D</td>
+<td>Get Session Info</td>
+<td>user</td>
+</tr>
+<tr>
+<td>06</td>
+<td>01</td>
+<td>Get Device ID</td>
+<td>user</td>
+</tr>
+<tr>
+<td>06</td>
+<td>02, 03</td>
+<td><a href="#power-resets-and-the-identify-light">Cold Reset</a>, Warm Reset where the family states it</td>
+<td>administrator</td>
+</tr>
+<tr>
+<td>06</td>
+<td>25</td>
+<td>Get Watchdog Timer</td>
+<td>user</td>
+</tr>
+<tr>
+<td>06</td>
+<td>40</td>
+<td>Set <a href="#the-channel">Channel</a> Access</td>
+<td>administrator</td>
+</tr>
+<tr>
+<td>06</td>
+<td>41, 42</td>
+<td>Get Channel Access, Get Channel Info</td>
+<td>user</td>
+</tr>
+<tr>
+<td>06</td>
+<td>43, 45, 47</td>
+<td>Set <a href="#accounts">User</a> Access, Set User Name, Set User Password</td>
+<td>administrator</td>
+</tr>
+<tr>
+<td>06</td>
+<td>44, 46</td>
+<td>Get User Access, Get User Name</td>
+<td>operator</td>
+</tr>
+<tr>
+<td>00</td>
+<td>01</td>
+<td>Get <a href="#power-resets-and-the-identify-light">Chassis</a> Status</td>
+<td>user</td>
+</tr>
+<tr>
+<td>00</td>
+<td>02, 04</td>
+<td>Chassis Control, Chassis Identify</td>
+<td>operator</td>
+</tr>
+<tr>
+<td>00</td>
+<td>08, 09</td>
+<td>Set and Get <a href="#the-boot-flags">System Boot Options</a></td>
+<td>operator</td>
+</tr>
+<tr>
+<td>04</td>
+<td>23, 25, 27, 2D</td>
+<td>Get <a href="#sensors">Sensor</a> Reading Factors, Hysteresis, Thresholds, Reading</td>
+<td>user</td>
+</tr>
+<tr>
+<td>0A</td>
+<td>10, 11</td>
+<td>Get <a href="#fru-devices">FRU</a> Inventory Area Info, Read FRU Data</td>
+<td>user</td>
+</tr>
+<tr>
+<td>0A</td>
+<td>20, 22, 23</td>
+<td>Get SDR Repository Info, Reserve SDR Repository, Get SDR</td>
+<td>user</td>
+</tr>
+<tr>
+<td>0C</td>
+<td>01</td>
+<td>Set <a href="#the-lan-configuration">LAN Configuration</a> Parameters</td>
+<td>administrator</td>
+</tr>
+<tr>
+<td>0C</td>
+<td>02</td>
+<td>Get LAN Configuration Parameters</td>
+<td>operator</td>
+</tr>
+</tbody>
+</table>
+<p>Where the set has an <a href="#the-event-log">event log</a>:</p>
+<table>
+<thead>
+<tr>
+<th>NetFn</th>
+<th>Number</th>
+<th>Command</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0A</td>
+<td>40, 42, 43, 48</td>
+<td>Get SEL Info, Reserve SEL, Get SEL Entry, Get SEL Time</td>
+<td>user</td>
+</tr>
+<tr>
+<td>0A</td>
+<td>44, 47, 49</td>
+<td>Add SEL Entry, Clear SEL, Set SEL Time</td>
+<td>operator</td>
+</tr>
+</tbody>
+</table>
+<p>Where it has <a href="#serial-over-lan">serial over LAN</a>:</p>
+<table>
+<thead>
+<tr>
+<th>NetFn</th>
+<th>Number</th>
+<th>Command</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06</td>
+<td>48</td>
+<td>Activate Payload</td>
+<td>the one that the set states, a user’s by default</td>
+</tr>
+<tr>
+<td>06</td>
+<td>49, 4A, 4B</td>
+<td>Deactivate Payload, Get Payload Activation Status, Get Payload Instance Info</td>
+<td>user</td>
+</tr>
+<tr>
+<td>06</td>
+<td>4C</td>
+<td>Set User Payload Access</td>
+<td>administrator</td>
+</tr>
+<tr>
+<td>06</td>
+<td>4D</td>
+<td>Get User Payload Access</td>
+<td>operator</td>
+</tr>
+<tr>
+<td>06</td>
+<td>4E, 4F</td>
+<td>Get Channel Payload Support, Get Channel Payload Version</td>
+<td>user</td>
+</tr>
+<tr>
+<td>0C</td>
+<td>21</td>
+<td>Set SOL Configuration Parameters</td>
+<td>administrator</td>
+</tr>
+<tr>
+<td>0C</td>
+<td>22</td>
+<td>Get SOL Configuration Parameters</td>
+<td>user</td>
+</tr>
+</tbody>
+</table>
+<p>A <a href="#a-vendors-commands">vendor’s commands</a>, under functions 2C, 2E and 30 to 3E, are those that the family states. Any
+other command has the family’s code for <code dir="auto">unserved</code>, C1h by default. An ASF ping is answered too.</p>
+<p>A write or a control is refused as Redfish refuses the same: with the family’s code for <code dir="auto">state</code>, D5h by default, where
+the machine or a lockdown does not let it, and with the one for <code dir="auto">busy</code>, C0h by default, while an update locks the
+controller’s writes. A write of an account does not wait for an update.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-it-does-not-do">What it does not do</h2><a class="sl-anchor-link" href="#what-it-does-not-do"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What it does not do”</span></a></div>
+<ul>
+<li><strong>Cipher suites with xRC4, or with the MD5-128 integrity</strong>: 4, 5, 9 to 14, 18 and 19. A login with one is refused as with a
+suite that is not offered.</li>
+<li><strong>IPMI 1.5 sessions.</strong> They are dropped without an answer. What a client asks before it logs in is answered in the 1.5
+framing too.</li>
+<li><strong>A BMC key</strong> (Kg), the second secret of a login. Leave it empty in your client: a login with one fails.</li>
+<li><strong>Broadcasts and bridging.</strong> A message for any address but 20h, the controller’s own, is dropped. Send Message and its
+kin are not served, so nothing behind the controller can be reached through it.</li>
+<li><strong>The interfaces within a machine</strong>: KCS, SMIC, BT, SSIF, IPMB and the serial ones. There is only the LAN.</li>
+<li><strong>Alerts and event filters.</strong> No trap is ever sent, and the PEF commands are not served.</li>
+<li><strong>A watchdog.</strong> Get Watchdog Timer tells of one that is stopped, and none can be set.</li>
+<li><strong>Changes of what a machine is.</strong> Writes of FRU data, of sensor records, of thresholds and hysteresis are not served.</li>
+<li><strong>Other commands that some tools ask for</strong>, all answered with C1h by default: Get System GUID (the GUID in a login is
+zeros), Get Self Test Results, Get POH Counter, Get System Restart Cause, Set Power Restore Policy, Get Sensor Event
+Status, Suspend/Resume Payload Encryption.</li>
+<li><strong>IPv6 settings</strong> in the LAN configuration, and a limit on the sessions of one user, which Set User Access refuses.</li>
+<li><strong>Redfish credentials</strong> given out over IPMI, whatever a family states.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-a-node-does-without">What a node does without</h3><a class="sl-anchor-link" href="#what-a-node-does-without"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What a node does without”</span></a></div>
+<p>A family says what its controller does, which may be more than that. A client that asks for none of it sees no difference, so
+the node starts, does without, and says so: on standard error as <code dir="auto">tyto serve</code> starts, in the status’s
+<a href="/pr-preview/pr-4/tyto/docs/guides/serve/#read-the-runs-validity"><code dir="auto">warnings</code></a>, and in the report of <a href="/pr-preview/pr-4/tyto/docs/reference/roost-check/#output-and-exit-codes"><code dir="auto">tyto roost check</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>The family states</th>
+<th>The node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>in <code dir="auto">cipherSuites</code>, a suite that is not served</td>
+<td>offers the others, and counts and lists those alone</td>
+</tr>
+<tr>
+<td><code dir="auto">legacySessions: true</code></td>
+<td>tells a client that it has sessions of IPMI 2.0 only</td>
+</tr>
+<tr>
+<td><code dir="auto">sdrs: true</code></td>
+<td>leaves the bit for device SDRs clear in Get Device ID</td>
+</tr>
+</tbody>
+</table>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">tyto serve: families/&lt;family&gt;.yaml states cipher suite 4 in its profile at /ipmi/cipherSuites/value/1/id, which tyto does not serve, so the node does not offer it</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="tyto serve: families/<family>.yaml states cipher suite 4 in its profile at /ipmi/cipherSuites/value/1/id, which tyto does not serve, so the node does not offer it"><div></div></button></div></figure></div>
+<p>The pointer is within the profile: the <code dir="auto">defaults</code> of the family or the <code dir="auto">profile</code> of an image. A family whose suites are all of
+the kind that is not served is refused, by the check and at a start, since no client could log in. A level that <code dir="auto">commandLevels</code>
+gives a command that is not served changes nothing, and nor does a boot option of <code dir="auto">unservedBootOptions</code> that the node never
+has: the command and the option are refused either way.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="break-it">Break it</h2><a class="sl-anchor-link" href="#break-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Break it”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="faults">Faults</h3><a class="sl-anchor-link" href="#faults"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Faults”</span></a></div>
+<p>A fault changes how the node answers a request that matches it. The kinds that begin with <code dir="auto">ipmi-</code> are of IPMI, and
+neither surface meets the faults of the other. This one loses the answer of the next Get Chassis Status, NetFn 0 and
+command 1:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"kind": "ipmi-drop", "netFn": 0, "command": 1, "count": 1}' $O/protocol/faults/add</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;kind&quot;: &quot;ipmi-drop&quot;, &quot;netFn&quot;: 0, &quot;command&quot;: 1, &quot;count&quot;: 1}&#x27; $O/protocol/faults/add"><div></div></button></div></figure></div>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it does</th>
+<th>Is the command carried out?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">ipmi-latency</code></td>
+<td>has the request wait for <code dir="auto">delay</code> on the node’s clock</td>
+<td>after the wait, as its session, its level and the surface are then</td>
+</tr>
+<tr>
+<td><code dir="auto">ipmi-drop</code></td>
+<td>loses the answer</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">ipmi-code</code></td>
+<td>answers with the completion code <code dir="auto">code</code> and no data</td>
+<td>no, and no privilege level is asked of the session</td>
+</tr>
+<tr>
+<td><code dir="auto">ipmi-truncate</code></td>
+<td>cuts the answer after <code dir="auto">bytes</code> of data, 0 by default, or before its last byte where it has no more; one without data loses its completion code. The packet and its checksums are right for what is left</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code dir="auto">ipmi-expire</code></td>
+<td>ends the session the request came in, which gets no answer</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">netFn</code> and <code dir="auto">command</code> are plain numbers in JSON, so decimal: Get Session Info is 6 and 61. <code dir="auto">netFn</code> alone matches each
+command of the function, and with neither every request matches. <code dir="auto">count</code>, <code dir="auto">probability</code> and <code dir="auto">window</code> are as for <a href="/pr-preview/pr-4/tyto/docs/guides/test-a-tool/#4-break-the-protocol">any
+fault</a>. On a node whose platform serves no IPMI at any of its bundles, adding one
+is a 400.</p>
+<p>What a fault matches:</p>
+<ul>
+<li>A request, in a session or out of one; for <code dir="auto">ipmi-expire</code> in a session alone, and one outside uses none of its <code dir="auto">count</code>.</li>
+<li>Not the messages that open a session (Open Session and RAKP), nor a ping, nor a packet of serial over LAN.</li>
+<li>The commands that your client sends by itself too, as Get Channel Authentication Capabilities and Set Session
+Privilege Level. So give the fault the <code dir="auto">netFn</code> and the <code dir="auto">command</code> that it is for.</li>
+</ul>
+<p>What becomes of a request that waits:</p>
+<ul>
+<li>A <code dir="auto">delay</code> of the session timeout or more outlasts the session, so the request is lost, unless another keeps it open.</li>
+<li>At most 256 wait at once. One more is dropped, with no row in <code dir="auto">ipmi-requests</code>, and the fault keeps its count.</li>
+<li>It is dropped as the service that holds it ends: as the surface crashes or restarts, cleanly or not, or the controller
+resets. Where IPMI over LAN is turned off it goes with the next datagram that comes, or at the end of its wait. The
+count stays used, and it has a row without a code.</li>
+<li>One that waits as the node moves to another level, or restarts after a panic, has no row.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="pins">Pins</h3><a class="sl-anchor-link" href="#pins"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Pins”</span></a></div>
+<p>A pin is of Redfish alone. No IPMI command shows one, and a Set stores none of it. To put a value in front of both
+surfaces, change the machine: hold a signal, replace a part, remove one.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="a-command-that-says-done-and-does-nothing">A command that says done and does nothing</h3><a class="sl-anchor-link" href="#a-command-that-says-done-and-does-nothing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A command that says done and does nothing”</span></a></div>
+<p>A controller whose set has <a href="/pr-preview/pr-4/roost/docs/reference/capabilities/#desync"><code dir="auto">desync</code></a> may lose or put off what it answered as done,
+over IPMI as over Redfish. The <code dir="auto">desync</code> platform may lose a power-on. With the host off, arm that:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"controller": "bmc", "effect": "power-on"}' $O/desync/arm</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">ipmitool -I lanplus -C 17 -H 127.0.0.1 -p 8623 -U admin -P example-password-1 chassis power on</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;controller&quot;: &quot;bmc&quot;, &quot;effect&quot;: &quot;power-on&quot;}&#x27; $O/desync/armipmitool -I lanplus -C 17 -H 127.0.0.1 -p 8623 -U admin -P example-password-1 chassis power on"><div></div></button></div></figure></div>
+<p>The control is answered with 00h and the host stays off, on both surfaces. The next one works.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="a-service-that-hangs-crashes-or-goes-stale">A service that hangs, crashes or goes stale</h3><a class="sl-anchor-link" href="#a-service-that-hangs-crashes-or-goes-stale"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A service that hangs, crashes or goes stale”</span></a></div>
+<p>Where the set’s <code dir="auto">surface-life</code> names <code dir="auto">ipmi</code>, the IPMI service has a life of its own, apart from that of Redfish. No
+platform of the test roost states it. To try it, copy the roost and add a line to the <code dir="auto">surface-life</code> in
+<code dir="auto">platforms/surface/controllers/bmc/L1.yaml</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">surface-life</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">redfish</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#919F9F;--1:#5F636F"># as it is</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">ipmi</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">restart</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">30s</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="  surface-life:    redfish:      # as it is    ipmi: {restart: 30s}"><div></div></button></div></figure></div>
+<p>Then set its state by <a href="/pr-preview/pr-4/tyto/docs/guides/operator/#surface-life"><code dir="auto">surface-set</code></a>. Without that line the call is a 409.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"controller": "bmc", "surface": "ipmi", "state": "stale"}' $O/surface/set</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;controller&quot;: &quot;bmc&quot;, &quot;surface&quot;: &quot;ipmi&quot;, &quot;state&quot;: &quot;stale&quot;}&#x27; $O/surface/set"><div></div></button></div></figure></div>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>A client sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">stuck</code></td>
+<td>no answer: each datagram is read and dropped</td>
+</tr>
+<tr>
+<td><code dir="auto">crashed</code>, <code dir="auto">restarting</code></td>
+<td>on Linux, where the kernel lets it, a closed port (ICMP port unreachable); elsewhere, no answer. On kernels before about 5.10, refusing needs a privilege. Every IPMI session has ended, and no Redfish one</td>
+</tr>
+<tr>
+<td><code dir="auto">stale</code></td>
+<td>answers from a copy of what it showed as it went stale</td>
+</tr>
+</tbody>
+</table>
+<p>It shares its controller’s fate: it answers nothing while the controller is down, or while a load has left all of the
+controller stuck.</p>
+<p>Its <code dir="auto">triggers</code> count requests, or the sessions open at once. A request is what <code dir="auto">ipmi-requests</code> lists, so a login, a ping
+and a datagram that is dropped count for nothing. The request or the login that takes the load over its count meets the
+new state: where that answers nothing, it has no answer, no row and no fault.</p>
+<p>On a <strong>stale</strong> surface:</p>
+<ul>
+<li>What it tells of the machine and the controller is from the copy: users, channel, device, chassis, boot options, LAN
+configuration, sensors, FRU devices, the event log and its clock, the settings of serial over LAN and the vendor’s
+commands.</li>
+<li>A write or a control reaches the controller as from a live one. Redfish shows it at once, and IPMI once the state
+ends.</li>
+<li>Logins, passwords, Test Password and whether a session still stands are judged by the accounts as they are. But the
+channel, its limit and the levels of the cipher suites are as the copy has them: a limit that is lowered meanwhile
+holds no login and no session until the state ends, and then all of them.</li>
+<li>Sessions stay open as the surface goes stale and as it catches up.</li>
+<li>Serial over LAN shows the output that the host had written by then, and the rest once the state ends. A console
+activated meanwhile shows nothing until then, and then all that the host wrote since the surface went stale. What is
+typed reaches the host at once. With <code dir="auto">solNotices</code> the console is told of the host’s power as it was.</li>
+<li>The status lists no <code dir="auto">desync</code> row for it.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="a-redfish-service-that-hangs">A Redfish service that hangs</h3><a class="sl-anchor-link" href="#a-redfish-service-that-hangs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A Redfish service that hangs”</span></a></div>
+<p>A tool can recover a stuck Redfish service by a Cold Reset over IPMI, unless a load of the controller left both stuck.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="read-what-was-asked">Read what was asked</h3><a class="sl-anchor-link" href="#read-what-was-asked"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Read what was asked”</span></a></div>
+<p><code dir="auto">ipmi-requests</code> lists the requests that came over IPMI, and <code dir="auto">requests</code> those of both surfaces in the order they came:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" $O/ipmi-requests</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; $O/ipmi-requests"><div></div></button></div></figure></div>
+<p>A row has the times, the channel, the session, its level, the network function, the command, the completion code, the
+length of the data and any fault, but never the data. A request that a fault left neither carried out nor answered has
+no code. A login, a ping and a packet of serial over LAN are no requests. <a href="/pr-preview/pr-4/tyto/docs/guides/operator/#the-calls">Drive a node with the operator API</a> has the
+rest.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="repeat-it-as-a-scenario">Repeat it as a scenario</h3><a class="sl-anchor-link" href="#repeat-it-as-a-scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Repeat it as a scenario”</span></a></div>
+<p>A <a href="/pr-preview/pr-4/tyto/docs/guides/scenarios/">scenario</a> has an <code dir="auto">ipmi</code> step, which sends one command and judges its completion code and bytes, or
+holds a login to be refused. Such a scenario has <code dir="auto">ipmi</code> in its <code dir="auto">needs</code>. The test roost’s <code dir="auto">ipmi-account</code>, <code dir="auto">ipmi-boot</code>,
+<code dir="auto">ipmi-event-log</code>, <code dir="auto">ipmi-power</code> and <code dir="auto">ipmi-sensor</code> hold the two surfaces to each other. <a href="/pr-preview/pr-4/tyto/docs/guides/scenarios/#steps">Write a scenario</a>
+says how to write one, and <a href="/pr-preview/pr-4/roost/docs/reference/roost/#scenarios-scenariosyaml">roost.md</a> has the keys.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="state-it-for-a-platform">State it for a platform</h2><a class="sl-anchor-link" href="#state-it-for-a-platform"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “State it for a platform”</span></a></div>
+<p>The least is one line in the controller set of the BMC, at each level that serves IPMI:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># platforms/&lt;platform&gt;/controllers/bmc/&lt;level&gt;.yaml</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">ipmi</span><span style="--0:#D6DEEB;--1:#403F53">: {}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="# platforms/<platform>/controllers/bmc/<level>.yamlipmi: {}"><div></div></button></div></figure></div>
+<p>The node then does all that the <a href="#what-it-does-by-default">middle column</a> says. <code dir="auto">tyto roost scaffold</code> writes no <code dir="auto">ipmi</code>,
+as a capture of Redfish does not show it, so you add it by hand. In what order to state more:</p>
+<ol>
+<li><strong>Who may log in, and how</strong>: the family’s <code dir="auto">cipherSuites</code>, <code dir="auto">roles</code>, <code dir="auto">sessions</code> and <code dir="auto">lockout</code>, and the set’s <code dir="auto">channel</code>.
+A tool fails on these first.</li>
+<li><strong>What the machine has</strong>: the set’s <code dir="auto">sdr</code>, <code dir="auto">fru</code>, <code dir="auto">sel</code> and <code dir="auto">sol</code>, and the family’s <code dir="auto">device</code>. Without them a tool
+finds no sensors, no FRU devices, no log and no console.</li>
+<li><strong>What the LAN commands may set</strong>: <code dir="auto">lan</code>. Each parameter is a place in the Redfish tree or a constant, and none can
+be set until you say so.</li>
+<li><strong>How it differs from the default</strong>: <code dir="auto">bootFlagsExpire</code>, <code dir="auto">users</code>, <code dir="auto">codes</code> and the rest, where you know that yours
+does.</li>
+<li><strong>The vendor’s commands</strong> that your tool sends, as <code dir="auto">oem</code>.</li>
+</ol>
+<p>The family’s keys say where a value is from, and the set’s do not:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># families/&lt;family&gt;.yaml</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">defaults</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">ipmi</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">lockout</span><span style="--0:#D6DEEB;--1:#403F53">: {</span><span style="--0:#7FDBCA;--1:#111111">value</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#111111">from</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">manual</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="# families/<family>.yamldefaults:  ipmi:    lockout: {value: true, from: manual}"><div></div></button></div></figure></div>
+<p><code dir="auto">tyto roost check</code> refuses what cannot be: a place that the capture has no value at, a reading that the hardware never
+has, a record that breaks its own format, an event log that the set does not model. It tells of a family that limits a
+cipher suite and leaves out <code dir="auto">suiteLimits</code>, as no login is held to that limit then, and of what a family states and <a href="#what-a-node-does-without">no node
+does</a>. What you leave out it does not tell: start a node and read its
+<a href="/pr-preview/pr-4/tyto/docs/guides/serve/#read-the-runs-validity">status</a>, where each default is a <code dir="auto">provisional</code> row. The <code dir="auto">counted</code> platform and family of
+the test roost are an example of nearly every key.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-each-part-behaves">How each part behaves</h2><a class="sl-anchor-link" href="#how-each-part-behaves"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How each part behaves”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="accounts">Accounts</h3><a class="sl-anchor-link" href="#accounts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Accounts”</span></a></div>
+<p>IPMI and Redfish have one set of accounts, unless the family gives IPMI <a href="#where-ipmi-has-users-of-its-own">users of its
+own</a>. A change over one surface holds on the other at once. User 1 is the null user,
+which is disabled and stays so; 2 to 17 are the accounts.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get User Access</td>
+<td>a user’s access, and the counts of users</td>
+</tr>
+<tr>
+<td>Get User Name</td>
+<td>the first 16 bytes of the account’s name, or zeros for an id without a user</td>
+</tr>
+<tr>
+<td>Set User Name</td>
+<td>renames an account that a client made, and ends its sessions; no name deletes it. The name that Get User Name gives changes nothing when written back, cut or not. On an id without a user it makes an account, as below</td>
+</tr>
+<tr>
+<td>Set User Password</td>
+<td>sets a password of 16 or 20 bytes, under the account policy, and ends the account’s sessions as a Redfish write does; tests one; enables or disables the account, which Redfish shows as <code dir="auto">Enabled</code></td>
+</tr>
+<tr>
+<td>Set User Access</td>
+<td>gives the account the role that the family maps to the level. Where no role has the level, or several do, it is refused. The account’s Redfish sessions stay open and have the new role from their next request; its IPMI sessions are lowered where the new level is lower, and never raised. With messaging off the account has no login over IPMI, and Redfish is unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>An account made by Set User Name has the role at the lowest level. It is disabled, has no password, and has messaging
+off, so give it a password, enable it, and turn messaging on by Set User Access before it logs in over IPMI. One made
+over Redfish has messaging on.</p>
+<p>An account that the node was started with keeps its name and its role, and no client deletes it, over either surface: a
+Set User Access that would give it another role changes nothing. It can be disabled, the last administrator too; a
+factory default brings it back. Over Redfish no request deletes the account whose token or password it carries either:
+it is answered as one that the role does not allow.</p>
+<p>A lockdown refuses every write of these. A write that waits behind others is judged again as its turn comes. Where its
+session has ended by then, as its account was deleted, disabled or given another password, or the controller restarted,
+it changes nothing and has no answer. Where the session was lowered below the command’s level it is refused for that.
+Setting the password that an account has succeeds and ends nothing, unless the family says otherwise. A test of a
+password is no login, and does not count towards the lockout.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="who-cannot-log-in">Who cannot log in</h4><a class="sl-anchor-link" href="#who-cannot-log-in"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Who cannot log in”</span></a></div>
+<p>IPMI takes a user name of at most 16 bytes and a password of at most 20. An account over either is accepted, the
+accounts file’s too, and logs in over Redfish alone.</p>
+<p>Nor can one whose password a <a href="/pr-preview/pr-4/tyto/docs/guides/operator/#take-a-snapshot-and-restore-it">restore</a> did not bring back. IPMI needs the
+password itself, and a snapshot holds only its digest, beside the user id, what IPMI set of the account’s access, and
+that there was a password. So after a restore an account that was created, or whose password was changed, while the node
+ran logs in over Redfish alone until its password is set again. An account with its password of the accounts file is not
+affected. A restart of the controllers, and a move between bundles, by way of one that serves no IPMI too, keep every id
+and password.</p>
+<p>At a bundle that serves IPMI, the status lists each such account as a <code dir="auto">no-ipmi-login</code> divergence with the reason.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="what-ends-the-sessions">What ends the sessions</h4><a class="sl-anchor-link" href="#what-ends-the-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What ends the sessions”</span></a></div>
+<p>Every IPMI session ends at a restore, a restart of the controller, a <code dir="auto">machine-replace</code> that brings back the part holding
+its image, a move between bundles, a crash or a restart of the IPMI service, and as IPMI over LAN is turned off.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="where-ipmi-has-users-of-its-own">Where IPMI has users of its own</h4><a class="sl-anchor-link" href="#where-ipmi-has-users-of-its-own"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Where IPMI has users of its own”</span></a></div>
+<p>With the family’s <code dir="auto">users</code> as <code dir="auto">split</code>, which the <code dir="auto">IPMI users</code> row of the status shows, IPMI has a table of its own. It
+starts with the accounts that the node was started with, so each of them logs in over both surfaces. From then on no
+command here changes a Redfish account or ends a session of one, and no Redfish request changes a user. The commands
+work as above, but for these:</p>
+<ul>
+<li>Set User Name makes a user without access, disabled and with messaging off: give it a level with Set User Access. Its
+name may be one that a Redfish account has.</li>
+<li>Set User Access gives a user any level, whatever the family’s roles have.</li>
+<li>Failed logins count and lock on the surface that they came over, those over IPMI only where the family’s <code dir="auto">lockout</code>
+says so. The account policy that Redfish shows holds for both.</li>
+</ul>
+<p>A user that the node was started with keeps its name and its level here too, and a factory default puts both tables
+back. What is said above of a restore is then of these users: a snapshot holds them beside the accounts, at a bundle
+that serves no IPMI too, and the status lists one as <code dir="auto">IPMI user &lt;id&gt;</code>. Of a password set over Redfish the node holds the
+digest alone.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-channel">The channel</h3><a class="sl-anchor-link" href="#the-channel"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The channel”</span></a></div>
+<p>Set Channel Access sets whether the channel takes messages, and its highest level. There are two settings:</p>
+<ul>
+<li>The one <strong>in force</strong> is put back to the one that is kept by every reset of the host, one that its OS carries out
+included, or its power going off, and by a restart of the controller, a move between bundles, a crash or a restore.</li>
+<li>The one that is <strong>kept</strong> outlasts all of these, and a snapshot holds it once a client has set it.</li>
+</ul>
+<p>A factory default puts both back to what the platform states.</p>
+<p>A channel with messaging disabled answers a ping and nothing else outside a session: no login is taken. Sessions already
+open go on, and an administrator’s can enable it again. With none open, where only the setting in force was disabled,
+restart the host over Redfish, or restart the controller:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"controller": "bmc"}' $O/controller/reset</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;controller&quot;: &quot;bmc&quot;}&#x27; $O/controller/reset"><div></div></button></div></figure></div>
+<p>Where the kept setting was disabled too, only a factory default or a restore of a snapshot from before brings it back.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="power-resets-and-the-identify-light">Power, resets and the identify light</h3><a class="sl-anchor-link" href="#power-resets-and-the-identify-light"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Power, resets and the identify light”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get Device ID</td>
+<td>gives the numbers that the family states, or zeros, and the version of the controller’s firmware, that of the one the set names where it has several</td>
+</tr>
+<tr>
+<td>Cold Reset</td>
+<td>restarts the controller, as below</td>
+</tr>
+<tr>
+<td>Warm Reset</td>
+<td>the same, where the family states <code dir="auto">warmReset</code></td>
+</tr>
+<tr>
+<td>Get Chassis Status</td>
+<td>the power as the controller has it, which is what Redfish’s <code dir="auto">PowerState</code> says at that instant; the restore policy; whether the AC failed, or the system was put on over IPMI; and the identify state</td>
+</tr>
+<tr>
+<td>Chassis Control</td>
+<td>power down, power up, power cycle, hard reset, diagnostic interrupt and soft shutdown</td>
+</tr>
+<tr>
+<td>Chassis Identify</td>
+<td>has the chassis show itself for a number of seconds, 15 where none is given, or until it is told otherwise</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chassis Control</strong> does to the machine what a Redfish reset of the same act does, in the same time. The set says which
+act each control is, and the status lists them. The code 00h means that the machine took it, not that it is done. A
+control with nothing to do changes nothing and answers 00h: power up when it is on, and power down, a hard reset, a
+diagnostic interrupt or a soft shutdown when it is off, and one that asks for what is under way already, as a second power
+down within the time of the first. A power down also ends a start or a reset that is under way, and the machine stays off.
+These are refused:</p>
+<ul>
+<li>a power cycle when it is off, whatever act the set has it do, with the code for <code dir="auto">state</code>; a cycle that is under way has it
+off for its time too;</li>
+<li>a control that a power constraint or another transition under way does not let, with the code for <code dir="auto">state</code>;</li>
+<li>one under an update that locks the controller’s writes, with the code for <code dir="auto">busy</code>.</li>
+</ul>
+<p>Lockdown leaves every control open, as it does a Redfish reset of the system.</p>
+<p><strong>Cold Reset</strong> is answered first. The controller then restarts, as for the <code dir="auto">GracefulRestart</code> of its Redfish manager. The
+host’s power and its signals go on. Every IPMI session ends, and every Redfish session too but on a set with
+<a href="/pr-preview/pr-4/roost/docs/reference/capabilities/#reset-keeps-sessions"><code dir="auto">reset-keeps-sessions</code></a>. It brings back a Redfish service that is
+stuck, by an act or by a load scoped to the surface. Where a load has left all of the controller stuck it has no answer,
+like any other reset that a client can ask for. Lockdown refuses it, as it refuses the Redfish reset of the manager, and
+so does an update that locks the manager’s reset.</p>
+<p><strong>Get Chassis Status</strong> reports no fault, no intrusion and no disabled button, whatever faults stand on the machine. The
+last power event is unknown, and its bits clear, after a restart of the node’s controller by a crash, a move between
+bundles or a restore.</p>
+<p><strong>Identify.</strong> Where the set’s <code dir="auto">identify</code> names a place, Redfish shows the state there, and Get Chassis Status has it lit
+only while the place holds the value for that. A lockdown leaves Chassis Identify open, and a PATCH of that place alone.
+What becomes of it:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>An identify for a time</th>
+<th>One without an end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A write of the place over Redfish</td>
+<td>ended</td>
+<td>takes the value written</td>
+</tr>
+<tr>
+<td>A restart or a crash of the controller, a move between bundles</td>
+<td>ended</td>
+<td>stays where Redfish can write the place, as that write would; ended elsewhere</td>
+</tr>
+<tr>
+<td>A snapshot and its restore</td>
+<td>never in a snapshot, ended by a restore</td>
+<td>as the snapshot has the place; ended where Redfish cannot write it</td>
+</tr>
+</tbody>
+</table>
+<p>Where the set names no place, Get Chassis Status alone shows it, and the status lists an <code dir="auto">ipmi-only</code> divergence.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-boot-flags">The boot flags</h3><a class="sl-anchor-link" href="#the-boot-flags"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The boot flags”</span></a></div>
+<p>The boot flags, parameter 5 of the boot options, are the controller’s boot override, the one that Redfish shows under
+<code dir="auto">Boot</code>. A write over either surface shows on both, unless the set <a href="#where-ipmi-has-a-boot-store-of-its-own">splits the
+stores</a>. A Set passes what a PATCH of the override does. Lockdown refuses it,
+an update that locks the controller’s writes does, and what the set or the capture does not take has the code for
+<code dir="auto">field</code>, CCh by default. The flags are the system’s override also where a settings resource takes it, beside the system or
+alone.</p>
+<table>
+<thead>
+<tr>
+<th>Boot flags</th>
+<th>The override</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>not valid</td>
+<td><code dir="auto">BootSourceOverrideEnabled</code> is <code dir="auto">Disabled</code>, and no boot takes them. They read back as for the next boot alone, persistent or not, as <code dir="auto">Disabled</code> has no word for that. A Set of these writes the target and the mode too; where the override does not take them, it disables the override and leaves them as they were</td>
+</tr>
+<tr>
+<td>valid, for the next boot alone</td>
+<td><code dir="auto">Once</code></td>
+</tr>
+<tr>
+<td>valid, persistent</td>
+<td><code dir="auto">Continuous</code></td>
+</tr>
+<tr>
+<td>legacy, EFI</td>
+<td><code dir="auto">BootSourceOverrideMode</code> is <code dir="auto">Legacy</code>, <code dir="auto">UEFI</code>. Where the override takes one mode alone, the bit says nothing: that mode is set, and reads back</td>
+</tr>
+<tr>
+<td>device 0, 1, 2, 4, 5, 6</td>
+<td><code dir="auto">BootSourceOverrideTarget</code> is <code dir="auto">None</code>, <code dir="auto">Pxe</code>, <code dir="auto">Hdd</code>, <code dir="auto">Diags</code>, <code dir="auto">Cd</code>, <code dir="auto">BiosSetup</code></td>
+</tr>
+<tr>
+<td>device 15</td>
+<td><code dir="auto">Usb</code>, or <code dir="auto">Floppy</code> where that alone is taken; both read as 15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Devices without a word.</strong> The override has none for the disk in safe mode (3) and the media that the controller
+redirects (7, 8, 9 and 11), among others. A Set of one is answered with 00h and writes the rest of the flags, valid or
+not, the EFI bit included, and the target stays as it was. That is a trap: a client that asks for a safe mode once arms
+the device that stood before. By default that is none where a boot took the last flags; where the target is kept (below),
+it is the device the boot took. A device that the override has a word for
+and does not take is refused with the code for <code dir="auto">field</code>. A target that has no device, such as <code dir="auto">UefiTarget</code>, reads as
+device 0, with the valid bit as the override has it.</p>
+<p><strong>What a boot does with them.</strong> The flags stay until a boot takes them or a client writes them, over a restart of the
+controller, a loss of AC, a crash and a snapshot, as a setting of the controller does. A boot takes those for the next
+boot alone, whichever surface set them: they are then no longer valid, the override is <code dir="auto">Disabled</code>, and by default they are of
+no device and its target is <code dir="auto">None</code>. The mode stays.</p>
+<p>A set that gives its boot override <code dir="auto">targetAfterOnce: keep</code> has the target stay as the boot took it. So does a capture
+whose allowable targets list no <code dir="auto">None</code>, whatever the set states, as a write of <code dir="auto">None</code> would fail there. The flags then
+stay of the device the boot took, with the valid bit clear. That is the device the trap above arms: a Set of a safe mode
+once, which is answered and not taken, arms that device again.</p>
+<p>Any boot takes them, whoever asked for it, as the host’s firmware would: a reset over Redfish and the power button do as
+a Chassis Control does. The IPMI specification has it otherwise: the controller would clear the valid bit at a reset or
+a power cycle that no Chassis Control asked for.</p>
+<p>A factory default leaves an override that either surface set as a boot does, whether or not a boot ever took one: its target
+is <code dir="auto">None</code>, or stays where a boot leaves it. An override that nothing ever set stays as captured. Where the stores are split, a factory default empties the one that no
+boot takes, its mode too, and it shows what was captured.</p>
+<p><strong>What else the flags ask for.</strong> Neither the controller nor the boot does anything with it:</p>
+<ul>
+<li>A CMOS clear and a verbosity read back as they were set, until the boot that takes the flags, their expiry, another
+Set or a PATCH of the override. The CMOS clear goes where the flags go, over a restart, a loss of AC, a crash, a move,
+and a snapshot and its restore; of these the verbosity outlasts the restore alone. Where a <a href="/pr-preview/pr-4/roost/docs/reference/capabilities/#desync">desync
+rule</a> loses a Set or puts it off, both stay those of the flags that stand, unless the
+rule reports what was asked; they come with a Set that lands late.</li>
+<li>These are taken and read as zero: a locked keyboard, reset, power or sleep button, a blank screen, console
+redirection, progress traps, a password bypass, the shared mode and the mux setting of the serial port, a device
+instance.</li>
+<li>A reserved bit, a reserved value and a mux setting that IPMI does not define are refused with the code for <code dir="auto">field</code>.</li>
+</ul>
+<p><strong>The other parameters</strong> are what the controller alone holds, and Redfish shows none of them:</p>
+<ul>
+<li>0, set in progress: 0 or 1. A Set of 1 where it is 1 has the code 81h. The commit, 2, has the code 81h always, and
+does nothing. A restart of the computer puts it at 0.</li>
+<li>3, what keeps the flags valid. Its bits read back as they were set, and do nothing unless the flags
+<a href="#where-boot-flags-expire">expire</a>.</li>
+<li>4, the boot info acknowledge: the bits that its mask names are set.</li>
+</ul>
+<p>A Set without data marks a parameter as locked or invalid, or takes the mark off. Get shows the mark, and it does
+nothing else. A restart, a crash and a move each put parameters 0, 3 and 4, and the marks, back to zero. A restore puts
+them back as the snapshot has them, and to zero from a snapshot that says nothing of them.</p>
+<p>Any other parameter has the code 80h. So has each of these where the family’s <code dir="auto">unservedBootOptions</code> lists it, and all of
+them where the controller writes no boot override: the <code dir="auto">IPMI boot store</code> row of the status says so.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="where-boot-flags-expire">Where boot flags expire</h4><a class="sl-anchor-link" href="#where-boot-flags-expire"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Where boot flags expire”</span></a></div>
+<p>With <code dir="auto">bootFlagsExpire: {value: true, from: manual}</code> in the family, the controller clears the valid bit where no boot
+begins within 60 seconds of node time after a Set of valid flags, and Redfish shows <code dir="auto">Disabled</code>. To see what a tool does
+there that is late with its reset, set the flags, advance the clock by a minute, and have the tool reset the machine.</p>
+<p>The expiry is no write of the override that a <a href="/pr-preview/pr-4/roost/docs/reference/capabilities/#desync">desync rule</a> counts or loses. Bit 3
+of parameter 3 keeps the flags: while it is set no countdown clears them, and a Set without it begins the countdown of
+flags that IPMI set. This becomes of the countdown and of those flags:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>The countdown</th>
+<th>The flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A boot that begins, whichever surface asked for it</td>
+<td>is over</td>
+<td>stay for the boot, which takes them</td>
+</tr>
+<tr>
+<td>A Chassis Control that the machine takes, where no boot begins</td>
+<td>starts again, at 60 s, if it goes on</td>
+<td>stay meanwhile</td>
+</tr>
+<tr>
+<td>Another Set of valid flags</td>
+<td>starts again</td>
+<td>as set</td>
+</tr>
+<tr>
+<td>A Set of parameter 3 with bit 3</td>
+<td>is over</td>
+<td>stay</td>
+</tr>
+<tr>
+<td>A Set of parameter 3 without bit 3</td>
+<td>starts, at 60 s, unless it goes on already</td>
+<td>stay meanwhile</td>
+</tr>
+<tr>
+<td>A PATCH of the override over Redfish, but where the stores are split</td>
+<td>is over</td>
+<td>as written, and without an end</td>
+</tr>
+<tr>
+<td>A PATCH of <code dir="auto">BootOrder</code> alone, a lockdown</td>
+<td>goes on</td>
+<td>as they were</td>
+</tr>
+<tr>
+<td>A restart of the controller</td>
+<td>is over</td>
+<td>no longer valid, kept by parameter 3 or not, unless a boot has begun</td>
+</tr>
+<tr>
+<td>A factory default</td>
+<td>is over</td>
+<td>taken away, whatever boot has begun</td>
+</tr>
+<tr>
+<td>A loss of AC, an AC cycle included</td>
+<td>is over</td>
+<td>no longer valid, whatever boot has begun or follows</td>
+</tr>
+<tr>
+<td>A loss of the controller’s own image</td>
+<td>is over as the controller boots again</td>
+<td>stay until then</td>
+</tr>
+<tr>
+<td>A crash of the controller, a move between bundles</td>
+<td>goes on with what it had left</td>
+<td>as they were; a bundle that serves no IPMI boot flags, or whose flags never expire, drops the countdown and keeps the flags; one that drops IPMI’s boot store, or gives it one of its own, drops the countdown with them</td>
+</tr>
+<tr>
+<td>A snapshot and its restore</td>
+<td>goes on from what it had left when the snapshot was taken</td>
+<td>as the snapshot has them</td>
+</tr>
+</tbody>
+</table>
+<p>Flags set at a level whose family never expires them have no countdown after a move to one whose family does, until a
+Set of the flags there begins one, and a restart and a loss of AC there leave them.</p>
+<p>Flags that parameter 3 kept over a crash, a move or a restore still have no countdown, until a Set of parameter 3
+without bit 3 begins one.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="where-ipmi-has-a-boot-store-of-its-own">Where IPMI has a boot store of its own</h4><a class="sl-anchor-link" href="#where-ipmi-has-a-boot-store-of-its-own"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Where IPMI has a boot store of its own”</span></a></div>
+<p>The <code dir="auto">IPMI boot store</code> row of the status says whether the set splits the stores, and which one a boot takes, as in
+<code dir="auto">split, a boot takes IPMI's</code>. Then each surface shows and writes its own, and a boot leaves the other as it was.</p>
+<p>The one that no boot takes starts empty, as <code dir="auto">Disabled</code>, and only the controller holds it. It goes on over a restart, a
+crash and a snapshot. A factory default empties it, and so does a move to a bundle whose set does not split the stores
+alike. A write of it never reaches the machine, so an armed <code dir="auto">boot-override</code> of a desync neither loses it nor is used up
+by it. <code dir="auto">BootOrder</code> stays one for both. A countdown is of the flags that IPMI has.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-lan-configuration">The LAN configuration</h3><a class="sl-anchor-link" href="#the-lan-configuration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The LAN configuration”</span></a></div>
+<p>The address, the mask, the gateway, the MAC, the VLAN and the source of the address are by default what Redfish shows of
+the first address of the manager’s first <code dir="auto">EthernetInterface</code>, and none is settable. The set may have another place or a
+constant for each parameter that it has a <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1">key</a> for, and the status lists the place of
+each that has one, and names those that are constant. A MAC address that a row of the platform gives to a part is that of the
+new part after a <code dir="auto">machine-replace</code>. Only what Redfish shows changes: the node still listens where it
+did, and its sessions go on.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, set in progress</td>
+<td>what the controller alone holds, 0 or 1</td>
+</tr>
+<tr>
+<td>1 and 2, the authentication types</td>
+<td>those of IPMI 1.5 that the family says it offers, alike for each level</td>
+</tr>
+<tr>
+<td>3, 4, 5, 6, 12, 20</td>
+<td>the address, its source, the MAC, the mask, the gateway, the VLAN</td>
+</tr>
+<tr>
+<td>7, 10, 11, 13, 14, 15, 16, 21</td>
+<td>the header, ARP control, the ARP interval, the gateway’s MAC, the backup gateway and its MAC, the community string, the VLAN’s priority</td>
+</tr>
+<tr>
+<td>22, 23, 24, the cipher suites</td>
+<td>how many the family offers, their ids, and the highest level of each in that order, <a href="#the-levels-of-the-cipher-suites">which a client can set</a></td>
+</tr>
+<tr>
+<td>26, the threshold of bad passwords</td>
+<td>none, the code 80h, but where the family’s <code dir="auto">badPasswords</code> has it: the account service’s lockout, its times rounded up to tens of seconds; zeros where it locks nothing, or where the family does not count IPMI’s failures</td>
+</tr>
+</tbody>
+</table>
+<p>A Get may ask for the revision of the parameters alone.</p>
+<p>Any other parameter has the code 80h, and a Set of one that is not settable has 82h, in lockdown too. A place that shows
+a null, or a value that the parameter has no data for, reads as zeros. Where there is no address either, the mask reads
+as 255.255.255.255 instead, unless the set states it as a constant.</p>
+<p><code dir="auto">ipmitool lan print</code> of version 1.8.19 exits 1 where the threshold of bad passwords, parameter 26, is not served, as by
+default. It has printed all the rest by then.</p>
+<p>A Set is the PATCH that says the same, and is refused as that is: with the code for <code dir="auto">state</code> in lockdown, the one for
+<code dir="auto">busy</code> under an update that locks the controller’s writes, and the one for <code dir="auto">field</code> where the parameter or the PATCH does
+not take the value. More of a Set:</p>
+<ul>
+<li>It is in force at once, so a client that sets the address, the mask and the gateway one after another shows each step
+on both surfaces.</li>
+<li>A place in an array, as the first of <code dir="auto">IPv4Addresses</code>, is written by a PATCH of the whole array with the rest of it as
+it is, so a member that a client’s PATCH left out of its object is put in. Where a client has taken the object itself
+away over Redfish, as by a PATCH of an empty array, or the family shows no such resource for now, the Set has the code
+FFh.</li>
+<li>The source may be set to 1, <code dir="auto">Static</code>, to 0, which is <code dir="auto">Static</code> too and reads as 1, or to 2, <code dir="auto">DHCP</code>. While it reads as
+2, a Set of the address, the mask or the gateway has the code for <code dir="auto">state</code>, whatever it gives and however long that is;
+a PATCH still changes them.</li>
+<li>It takes no mask with a gap in it, nor 0.0.0.0, with the code for <code dir="auto">field</code>; a PATCH does.</li>
+<li>A VLAN that is turned off keeps its id.</li>
+</ul>
+<p>A Set of 1 to set in progress where it is 1 has the code 81h, and refuses no other Set. The commit, 2, is taken where it
+is 1, and does nothing, as each Set is in force already; elsewhere it is refused with the code for <code dir="auto">field</code>. A restart of
+the computer or of the controller, a crash, a move between bundles and a restore put it at 0.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="the-levels-of-the-cipher-suites">The levels of the cipher suites</h4><a class="sl-anchor-link" href="#the-levels-of-the-cipher-suites"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The levels of the cipher suites”</span></a></div>
+<p>Parameter 24 tells the highest level of each suite, an administrator’s for one that the family gives no limit. It is
+settable whatever the set says, as <code dir="auto">ipmitool lan set 1 cipher_privs</code> does. A Set gives a level to each of 16 places, in
+the order in which parameter 23 lists the suites; that of a place without a suite is kept, and says nothing. A level
+above 5 and a reserved byte that is not zero are refused with the code for <code dir="auto">field</code>.</p>
+<p>The levels are a setting of the controller, which Redfish does not show. They outlast a restart, a loss of AC, a crash,
+and a snapshot and its restore. A factory default puts back those of the family, and so does a move to a bundle whose
+family offers other suites, or the same in another order.</p>
+<p>A login is held to its level only where the family’s <code dir="auto">suiteLimits</code> is true. There a suite without a limit holds none
+until a client sets the levels. From then on each login is held to what was set, in place of the family’s limits: a
+suite at level 0 has no login, and one whose family gives it no limit is held too. No open session changes.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="sensors">Sensors</h3><a class="sl-anchor-link" href="#sensors"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sensors”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get SDR Repository Info</td>
+<td>the number of the records. Nothing can add to them, so there is no free space, and no time of a change is told</td>
+</tr>
+<tr>
+<td>Reserve SDR Repository</td>
+<td>a reservation, which ends the one before it, whoever has that</td>
+</tr>
+<tr>
+<td>Get SDR</td>
+<td>a record or a part of it, and the id of the next. A part that does not start at the first byte needs the reservation that holds, C5h else; more than a message has room for is refused with CAh</td>
+</tr>
+<tr>
+<td>Get Sensor Reading</td>
+<td>the raw value, and the thresholds it is past or the states asserted</td>
+</tr>
+<tr>
+<td>Get Sensor Thresholds, Get Sensor Hysteresis, Get Sensor Reading Factors</td>
+<td>what the sensor’s record says of them</td>
+</tr>
+</tbody>
+</table>
+<p>The records are those of the set’s <a href="/pr-preview/pr-4/roost/docs/reference/roost/#sensor-data-records"><code dir="auto">sdr</code></a>. Nothing over IPMI changes a
+record or a sensor.</p>
+<p>A sensor reads what a Redfish sensor of the same source reads at that instant, so every act on the machine shows in
+both. On the <code dir="auto">counted</code> platform, put one past a threshold with <code dir="auto">machine-hold</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"signal": "card1.temp0", "value": "45"}' $O/machine/hold</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;signal&quot;: &quot;card1.temp0&quot;, &quot;value&quot;: &quot;45&quot;}&#x27; $O/machine/hold"><div></div></button></div></figure></div>
+<p>and end that with <code dir="auto">machine-release</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"signal": "card1.temp0"}' $O/machine/release</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;signal&quot;: &quot;card1.temp0&quot;}&#x27; $O/machine/release"><div></div></button></div></figure></div>
+<p>The controller judges the thresholds at each second of the node’s clock, and at each act, whether or not a client asks.
+A threshold that was reached stays so until the reading is back past it by more than its hysteresis. What crossed a
+threshold between two of these and came back is not seen, as it is in no Redfish reading either. A sensor of a part that
+is absent or has no power has no valid reading, and answers in the family’s form.</p>
+<p>A restart of the controller, a crash and a restore end every reservation. The first two have the thresholds judged
+afresh; a snapshot holds which of them were reached, and a restore puts that back.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="fru-devices">FRU devices</h3><a class="sl-anchor-link" href="#fru-devices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “FRU devices”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get FRU Inventory Area Info</td>
+<td>the size of a device, which is read by bytes</td>
+</tr>
+<tr>
+<td>Read FRU Data</td>
+<td>a part of a device, after the number of its bytes. A read that asks for more than the family gives at once, or than is left, is cut to that; one that starts at the end or past it is refused with C9h</td>
+</tr>
+</tbody>
+</table>
+<p>The devices are those of the set’s <a href="/pr-preview/pr-4/roost/docs/reference/roost/#fru-inventory-devices"><code dir="auto">fru</code></a>. One that there is not, and one
+whose part is absent, answer with the family’s code for <code dir="auto">noDevice</code>, CBh by default. Nothing is written to them over
+IPMI: what a device tells changes as the machine does.</p>
+<p>A device tells of a part what the controller has of it at that instant, as Redfish does, so a replaced part changes both
+at once. On <code dir="auto">counted</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"component": "card1", "serial": "SYN-CRD-0002"}' $O/machine/replace</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;component&quot;: &quot;card1&quot;, &quot;serial&quot;: &quot;SYN-CRD-0002&quot;}&#x27; $O/machine/replace"><div></div></button></div></figure></div>
+<p>Each read is of the device as it is then, as of a controller that reads the part’s memory at every request. Parts read
+before and after a replacement do not join to one device: they mix the old text and the new, and an area’s checksum
+fails, so read the device again. A controller that keeps a copy until it looks for its parts again would show the old
+part meanwhile; a <code dir="auto">stale</code> surface does that.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-event-log">The event log</h3><a class="sl-anchor-link" href="#the-event-log"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The event log”</span></a></div>
+<p>The log is the one that Redfish shows. A record that IPMI adds is in both, and so is an entry that a machine event or an
+act appends where its model states an <code dir="auto">event</code>; one without is in Redfish alone. A clear over either empties both.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get SEL Info</td>
+<td>the number of records, a free space of <code dir="auto">FFFFh</code>, which is that much or more however full the log is, when a record was last added and the log last cleared, and whether it has dropped an event since, as it was full and stops</td>
+</tr>
+<tr>
+<td>Reserve SEL</td>
+<td>a reservation, which ends the one before it</td>
+</tr>
+<tr>
+<td>Get SEL Entry</td>
+<td>a record or a part of it, and the id of the next. A count of FFh gives the whole record, whatever the offset; with any other an offset of 16 or more, or a count over 16, has the code for <code dir="auto">field</code>. No part needs a reservation, and one that is given must hold; C5h else. An empty log and an id that there is not have CBh</td>
+</tr>
+<tr>
+<td>Add SEL Entry</td>
+<td>appends a record of type 02h under an id and a time of the log’s own, not those of the request. One of any other type is dropped, and answered as if it were stored, with the id that it came with. A log that is full and stops has the family’s code for <code dir="auto">full</code></td>
+</tr>
+<tr>
+<td>Clear SEL</td>
+<td>clears the log at once, of all that is in it by then, with the reservation that holds. Its status, which needs that too, is always that of a clear that is done</td>
+</tr>
+<tr>
+<td>Get SEL Time</td>
+<td>the controller’s clock, in seconds of UTC</td>
+</tr>
+<tr>
+<td>Set SEL Time</td>
+<td>sets <a href="#the-clock-and-ntp">that clock</a></td>
+</tr>
+</tbody>
+</table>
+<p>Get SEL Allocation Info, Partial Add SEL Entry, Delete SEL Entry and the two commands of the UTC offset are not served.</p>
+<p>A family may have an add that stores nothing and reads of whole records alone, by <code dir="auto">selAddsDropped</code> and <code dir="auto">selReadsWhole</code>.</p>
+<p><strong>Reservations.</strong> One holds at a time, whichever session has it. It ends in two ways:</p>
+<ul>
+<li>by a command of IPMI: an Add SEL Entry of a whole record, also one that is dropped or refused, a Clear SEL that
+clears, and the next Reserve SEL;</li>
+<li>with the IPMI sessions as they all end: at a reset or a crash of the controller, a loss of AC, a factory default, a
+restore, a move to another level, a restart or a crash of the IPMI service, and as IPMI over LAN is turned off.</li>
+</ul>
+<p>What a machine event, an act or a ClearLog over Redfish does to the log leaves it, so a clear takes entries that came
+after the reservation too. A reservation holds no record in the log: the parts of one read under it are of one record
+for as long as the log has that, and CBh says that it is gone. Read them by the record’s own id, as 0000h and FFFFh name
+whichever is the first and the last by then.</p>
+<p><strong>What refuses a write.</strong> A clear passes what a ClearLog over Redfish does. Lockdown refuses it, an add and a set of the
+clock, and so does an update that locks the controller’s writes. An add that stores nothing is refused alike, but needs
+no room in the log. What the log’s model states for <code dir="auto">log-cleared</code> it appends after a clear over either surface.</p>
+<p><strong>Records and entries.</strong> A record’s id is that of its entry in Redfish, up to FFFEh; the entry after that has 1 again.
+An entry that no record could hold takes room in the log, and IPMI passes over it, also in the time that a record was
+last added. IPMI gives the records in the order of their ids, also where the capture lists the newest first; Redfish
+lists the entries so once the log has changed. A record that a client added shows in Redfish as a <code dir="auto">SEL</code> entry of the
+severity <code dir="auto">OK</code>, by its sensor and event. The event sent to subscribers for it names the message
+<code dir="auto">ResourceEvent.1.0.ResourceCreated</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="the-clock-and-ntp">The clock and NTP</h3><a class="sl-anchor-link" href="#the-clock-and-ntp"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The clock and NTP”</span></a></div>
+<p>A controller has <a href="/pr-preview/pr-4/tyto/docs/guides/operator/#the-controllers-clock">a clock</a>, which is the node’s plus an offset of its own. The offset
+is zero until a client sets the clock, which takes an event log that IPMI serves. There are two ways:</p>
+<ul>
+<li><strong>Set SEL Time.</strong> FFFFFFFFh, which says no time, has the code for <code dir="auto">field</code>. ipmitool reads the time in the form of its
+locale: <code dir="auto">LC_ALL=C TZ=UTC ipmitool ... sel time set "01/02/30 03:04:05"</code> is the second of January 2030, in UTC.</li>
+<li><strong>A PATCH of the place that the set’s <code dir="auto">clockAt</code> names</strong>, where the set keeps it by <code dir="auto">stored-settings</code>. Redfish shows
+the clock there, in the captured time zone or a <code dir="auto">DateTimeLocalOffset</code> stored beside it. A value that is
+no date and time from 1970 to 2106 is refused as one of the wrong form.</li>
+</ul>
+<p>The resource’s <code dir="auto">ETag</code> leaves the clock out: it holds as time goes by and when the clock is set, over either surface, and
+any other change moves it. The offset is kept over a restart, a factory default, a loss of AC, a crash, a snapshot and a
+move to a level that serves the log, but where NTP is then on. A <code dir="auto">DateTime</code> that a client had stored at a level where
+a PATCH of it does not set the clock is dropped by a move to one where it does, and by a restore there.</p>
+<p><strong>While NTP is on</strong>, the clock is the node’s, as a synchronised one shows the true time, and no client sets it. Set SEL
+Time has the code for <code dir="auto">state</code>, whatever the time, and a PATCH at <code dir="auto">clockAt</code> is refused whole with status 400 and the
+message <code dir="auto">PropertyValueConflict</code>, which names the clock and the NTP property. The set’s <code dir="auto">ntpAt</code> names the place that says
+whether NTP is on, as <code dir="auto">NTP/ProtocolEnabled</code> of the manager’s <code dir="auto">ManagerNetworkProtocol</code>; where the set names none, NTP is
+off. So against a capture whose NTP is on, <code dir="auto">ipmitool sel time set</code> fails until a client turns NTP off by a PATCH there,
+as on <code dir="auto">stored</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -sk -u admin:example-password-1 -X PATCH -H 'Content-Type: application/json' \</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">-d '{"NTP": {"ProtocolEnabled": false}}' $R/redfish/v1/Managers/1/NetworkProtocol</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -sk -u admin:example-password-1 -X PATCH -H &#x27;Content-Type: application/json&#x27; \  -d &#x27;{&quot;NTP&quot;: {&quot;ProtocolEnabled&quot;: false}}&#x27; $R/redfish/v1/Managers/1/NetworkProtocol"><div></div></button></div></figure></div>
+<p>A PATCH of <code dir="auto">{"NTP": {}}</code> <a href="/pr-preview/pr-4/tyto/docs/guides/operator/#writes-of-objects-and-arrays">asks for nothing</a>, and NTP stays as it is. Where the
+place is in an array and a PATCH of that array leaves the member out, NTP is on or off as the capture has it.</p>
+<p>Wherever NTP comes to be on, the offset is gone: as a client turns it on, over a factory default or a restore that has
+it on, and at a move to a level that does. What the logs have dated stays so, and later entries are dated by the node’s
+clock. Turning it off moves nothing: the clock goes on from there until a client sets it. NTP servers that do not answer
+are not modelled. A pin of the place is of Redfish’s view alone, and changes neither.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="serial-over-lan">Serial over LAN</h3><a class="sl-anchor-link" href="#serial-over-lan"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Serial over LAN”</span></a></div>
+<p>A client reads and types at the serial console of the computer, as <code dir="auto">ipmitool -I lanplus sol activate</code> does. The
+activation names the port that the node is bound to, and ipmitool compares that with the one it dialled. You are the
+host; for a host that runs in a virtual machine, the guest is the host, and
+<a href="/pr-preview/pr-4/tyto/docs/guides/serve/#run-the-host-in-a-virtual-machine">which of its serial ports</a> is the console is the platform’s to say. Write to the
+console, and read what was typed there:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"computer": "host", "text": "login: "}' $O/machine/console-write</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">curl -s -H "$AUTH" -d '{"computer": "host"}' $O/machine/console</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="curl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;computer&quot;: &quot;host&quot;, &quot;text&quot;: &quot;login: &quot;}&#x27; $O/machine/console-writecurl -s -H &quot;$AUTH&quot; -d &#x27;{&quot;computer&quot;: &quot;host&quot;}&#x27; $O/machine/console"><div></div></button></div></figure></div>
+<p>The console is the computer’s serial port, a stream and no state of the BMC, so serial over LAN reads it and types at it
+directly.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activate Payload</td>
+<td>gives the session the console, at the port of IPMI over LAN. 80h while it is active, in the same session too; 81h where it, the user’s access to it or the channel is disabled; 84h where the request does without the encryption that the session has</td>
+</tr>
+<tr>
+<td>Deactivate Payload</td>
+<td>ends it, with 80h where none is active. That of another session takes a login of the same user, or the level of an administrator</td>
+</tr>
+<tr>
+<td>Get Payload Activation Status, Get Payload Instance Info</td>
+<td>whether it is active, and in which session</td>
+</tr>
+<tr>
+<td>Get Channel Payload Support, Get Channel Payload Version</td>
+<td>what the channel carries</td>
+</tr>
+<tr>
+<td>Get User Payload Access</td>
+<td>whether a user may activate it, as each may by default</td>
+</tr>
+<tr>
+<td>Set User Payload Access</td>
+<td>sets that. It holds from the next activation on</td>
+</tr>
+<tr>
+<td>Get SOL Configuration Parameters</td>
+<td>the parameters 0 to 8, but for the bit rates where the set states none</td>
+</tr>
+<tr>
+<td>Set SOL Configuration Parameters</td>
+<td>sets the parameters 0 to 4. The intervals, the threshold and the retries hold for a console that is active too, the others from the next activation on</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Output.</strong> One session has the console at a time, and it starts with what the host writes from then on: what was
+written before is not shown. Each packet goes again until the console acknowledges it or the retries are spent, when its
+characters are lost and the stream goes on. A console that answers with a NACK holds the output up until it
+acknowledges. Output that the 64 KiB bound took before it was sent is lost too, and the next packet has its overrun bit
+set.</p>
+<p>A retry interval of 0 has a packet’s copies sent back to back, as IPMI says: with the 7 retries of the default, 8 copies
+at once. The packet is lost where no acknowledgement comes within 10 ms of the last. A client far away needs an
+interval.</p>
+<p><strong>What was lost.</strong> The status counts the characters lost in both ways as <code dir="auto">solCharactersLost</code>. Characters that a console
+took of a packet that was given up later are in it, since the packet goes and is lost as a whole. It leaves out what no
+console was owed: what the host wrote while none was active, what a console flushed, and what was unsent or not
+acknowledged as the console ended. Nor does it tell of what was typed. The answer does where the host did not take it,
+but not where the host does not run: that is acknowledged, and lost without a word.</p>
+<p><strong>Input.</strong> A packet that is typed is taken whole, or not at all where the host has no room for all of it until it reads:
+the answer is then a NACK of no characters, and the same packet may come again. What is typed while the host does not
+run, as it is off or a reset holds it, is acknowledged whole and lost. A packet that was acknowledged and comes again is
+answered as before, and is typed once; one that was refused is judged again, as the host may have room by then. A break,
+and each other signal of the serial port, is acknowledged and does nothing: the host here has no port that would see
+one.</p>
+<table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>The console</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the host stops running or runs again, at a power-off, a power-on or a reset that takes time</td>
+<td>stays, is told nothing, and shows what the host writes next</td>
+</tr>
+<tr>
+<td>another session deactivates it or closes its session</td>
+<td>ends without a word</td>
+</tr>
+<tr>
+<td>its own session does that</td>
+<td>ends with the answer to the command</td>
+</tr>
+<tr>
+<td>the channel takes no messages any more</td>
+<td>stays, as its session does: the setting is for the logins and the activations after it</td>
+</tr>
+<tr>
+<td>its session times out, its account goes, the controller resets or is restored, the IPMI service restarts or crashes, IPMI over LAN is turned off</td>
+<td>ends without a word</td>
+</tr>
+<tr>
+<td>the IPMI service is stuck</td>
+<td>is sent nothing, and takes nothing typed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notices.</strong> A family with <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi"><code dir="auto">solNotices</code></a> tells the console more. A packet with the NACK and
+the “character transfer unavailable” bits says that the host stopped running, and one with the NACK bit alone that it
+runs again. What is typed between is refused with both bits. A command of another session’s that ends it sends one with
+the NACK and the “SOL deactivating” bits. Nothing is sent where its own command ends it, since a client may take the
+first packet that comes for the answer.</p>
+<p><strong>Its session.</strong> What a client sends keeps its session open, an acknowledgement too. Output that nobody acknowledges
+does not, so a client that vanished loses the session at its timeout.</p>
+<p><strong>What is kept.</strong> The settings and each user’s access outlast a reset of the controller, and the snapshot holds them. A
+factory default puts the set’s back. The settings belong to a bundle whose set has <code dir="auto">sol</code>: a move to one without it drops
+what a client set, so that a move back finds the set’s own, and a restore there of a snapshot that holds some is
+refused. A user’s access belongs to the account, and goes with it through both.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="a-vendors-commands">A vendor’s commands</h3><a class="sl-anchor-link" href="#a-vendors-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A vendor’s commands”</span></a></div>
+<p>tyto has no OEM or group-extension command of its own. A family states those of its controllers in its
+<a href="/pr-preview/pr-4/roost/docs/reference/roost/#oem-commands"><code dir="auto">oem</code></a>, and the status lists each in the row <code dir="auto">IPMI OEM commands</code>: its function and
+number, whose it is, the level it needs, and what it shows, sets or does, with <code dir="auto">constant</code> for one that answers the same
+always. An answer under function 2Ch or 2Eh begins with the group that the request names, also where a fault sets its
+code, and a request too short to name one has the code for <code dir="auto">length</code>, C7h by default.</p>
+<p>Such a command shows what the controller has of the machine and of its own settings, as Redfish does, and does only what
+Redfish could:</p>
+<table>
+<thead>
+<tr>
+<th>A command that</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>acts on the host</td>
+<td>the reset that a chassis control would do. A lockdown lets it by. The family may have it refused while the host is on, or off, with a code of its own</td>
+</tr>
+<tr>
+<td>sets something</td>
+<td>the PATCH that says the same. It is refused with the code for <code dir="auto">state</code> in lockdown, which lets by only the indicator that identifies the machine, or once the object that held the property is gone, and with the one for <code dir="auto">field</code> where the value is none that the property may have</td>
+</tr>
+</tbody>
+</table>
+<p>Both are refused with the code for <code dir="auto">busy</code> while an update locks such writes. A fault finds the command by <code dir="auto">netFn</code> and
+<code dir="auto">command</code>, which are all that it and <code dir="auto">ipmi-requests</code> know of it: commands of two groups with one number are one to a
+fault.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="where-to-go-next">Where to go next</h2><a class="sl-anchor-link" href="#where-to-go-next"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Where to go next”</span></a></div>
+<ul>
+<li><a href="/pr-preview/pr-4/tyto/docs/guides/serve/">Serve a node</a> says how to start and stop a node and how to read its status.</li>
+<li><a href="/pr-preview/pr-4/tyto/docs/guides/operator/">Drive a node with the operator API</a> has the acts on the machine, snapshots, and what else an operator does to a node.</li>
+<li><a href="/pr-preview/pr-4/tyto/docs/guides/test-a-tool/">Test a tool against a node</a> puts them to use in a test.</li>
+<li><a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi">roost.md</a> has the keys of a family, <a href="/pr-preview/pr-4/roost/docs/reference/roost/#ipmi-1">and those of a set</a>.</li>
+</ul>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/tyto/blob/main/docs/guides/ipmi.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/pr-preview/pr-4/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of tyto, licensed under <a rel="license" href="https://github.com/sineferro/tyto/blob/v0.12.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>

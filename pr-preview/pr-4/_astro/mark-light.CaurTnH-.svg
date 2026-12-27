@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 39" fill="none">
+  <defs>
+    <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="45" y2="0"><stop stop-color="#0891b2"/><stop offset="1" stop-color="#059669"/></linearGradient>
+    <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="5" y1="0" x2="45" y2="0"><stop stop-color="#0e7490"/><stop offset="1" stop-color="#0d131a"/></linearGradient>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="39"><path fill="#fff" d="M0 0h50v39H0z"/><path stroke="#000" stroke-width="6.5" d="M18 34.5 C24 34.5 26 4.5 32 4.5"/></mask>
+  </defs>
+  <path mask="url(#gap)" stroke="url(#s)" stroke-width="3" d="M9.5 19.5 C14 19.5 13.5 4.5 18 4.5 C24 4.5 26 34.5 32 34.5 C36.5 34.5 36 19.5 40.5 19.5"/>
+  <path class="r" stroke="url(#r)" stroke-width="3" d="M9.5 19.5 C14 19.5 13.5 34.5 18 34.5 C24 34.5 26 4.5 32 4.5 C36.5 4.5 36 19.5 40.5 19.5"/>
+  <circle cx="5.5" cy="19.5" r="3.5" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="44.5" cy="19.5" r="3.5" stroke="#059669" stroke-width="2"/>
+</svg>
