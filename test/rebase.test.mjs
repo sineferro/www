@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { home } from '../lib/site.mjs';
-import { rebase } from '../scripts/rebase.mjs';
+import { markPreview, rebase } from '../scripts/rebase.mjs';
 
 const at = (html) => rebase(html, '/pr-preview/pr-1');
 
@@ -24,4 +24,12 @@ test('other links and text are left alone', () => {
 test('the previews are at the address of the site', () => {
   const workflow = readFileSync(new URL('../.github/workflows/site.yml', import.meta.url), 'utf8');
   assert.match(workflow, new RegExp(`pages-base-url: ${new URL(home).host}\n`));
+});
+
+test('a preview says so in its tab and on the page, and leads to the live site', () => {
+  const page = '<html><head><title>tyto</title><link rel="canonical" href="https://a.dev/pr-preview/pr-7/tyto/"/></head><body class="x"><p>Words</p></body></html>';
+  const marked = markPreview(page, '/pr-preview/pr-7');
+  assert.match(marked, /<title>\[Preview of pull request 7\] tyto<\/title>/);
+  assert.match(marked, /<body class="x"><aside class="not-live"[^>]*><span>Preview of pull request 7\. This is not the live site\.<\/span> <a href="https:\/\/a\.dev\/">/);
+  assert.ok(marked.endsWith('</aside><p>Words</p></body></html>'));
 });

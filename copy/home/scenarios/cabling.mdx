@@ -1,0 +1,20 @@
+---
+tab: Check the cabling
+short: Cables
+from: its cables, and its design
+---
+
+# A job on your cluster is slow, and every link is up. Is it the cabling?
+
+1. One job runs on all hosts, and it is slow. The others wait for host 3.
+   *Every machine says that it is well*
+2. codex finds two cables of host 3 that are not as designed.
+   `host-3/card1 from leaf-2 to leaf-1`
+3. Six pairs of cards go over the spine, and the job waits.
+   `42 of 48 pairs and 7 of 8 hosts are right`
+4. You swap the two plugs, and the job runs at its full speed.
+   `48 of 48 pairs and 8 of 8 hosts are right`
+
+codex is in development. The lines above are from parliament and flightpath, for 8 hosts in a file. The slow job is an illustration: we measured none. parliament can read a real InfiniBand network too, tried on simulated ones only. The same check judges a design before it is built.
+
+[Judge a network by its cables](/parliament/)

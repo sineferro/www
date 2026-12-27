@@ -1,0 +1,20 @@
+---
+tab: Break a BMC
+short: BMC
+from: a CI job
+---
+
+# Your tool breaks when a BMC, the small computer that manages a server, hangs. Can you make one hang in every CI run?
+
+1. Your tool asks for the power state.
+   `200 "PowerState":"On"`
+2. You have the BMC refuse one request. Your tool asks again.
+   `503`
+3. You hang the BMC. The machine behind it runs on.
+   *No answer until your tool gives up*
+4. You have the BMC refuse a firmware image.
+   *The update fails, and nothing is written*
+
+You can do this now, on the invented machine in tyto’s repository.
+
+[Test a tool against a node](/tyto/docs/guides/test-a-tool/)

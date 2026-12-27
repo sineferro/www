@@ -4,7 +4,10 @@ import ProjectMark from './ProjectMark.astro';
 import RoostMark from './RoostMark.astro';
 import SineFerroMark from './SineFerroMark.astro';
 import TytoMark from './TytoMark.astro';
+import Words from './home/Words.astro';
 import { isPart } from '../home/facts';
+import { sections } from '../home/sections';
+import { hero as words } from '../home/words';
 
 const { id, entry } = Astro.locals.starlightRoute;
 const { title, hero } = entry.data;
@@ -17,19 +20,17 @@ const Mark = { tyto: TytoMark, roost: RoostMark }[id] ?? (family ? ProjectMark :
   <div>
     {!home && <Breadcrumbs />}
     <h1 id="_top" class:list={{ name: !home, long: title.length > 7 }}>
-      {home ? "Break the hardware you don’t have" : title}
+      {home ? words.title : title}
     </h1>
     {
       home ? (
-        <p>
-          <i lang="la">Sine ferro</i> is Latin for <i>without iron</i>: these open source tools stand in for the hardware, on a laptop
-          or in CI. Test server, rack and network tools without the servers, racks or network.
-        </p>
+        <p><Words text={words.text} /></p>
       ) : (
         <p>{hero?.tagline}</p>
       )
     }
     <div class:list={['actions', { lime: isPart(id) }]}>
+      {home && sections.includes('catalog') && <a href="#catalog">{words.button}</a>}
       {hero?.actions.map(({ text, link }) => <a href={link}>{text}</a>)}
     </div>
   </div>

@@ -1,0 +1,20 @@
+---
+tab: Roll out firmware
+short: Update
+from: a firmware updater
+---
+
+# One update in the rack stalls. Does your tool notice, or say that it is done?
+
+1. Your tool updates the BMCs of six trays.
+   *Each BMC takes the image and starts a task*
+2. You stall the update of tray 3. It never gets past half.
+   `"TaskState":"Running"`
+3. Nobody has reset the BMC of tray 5, so it still runs the old version.
+   `"Version":"1.0"`
+4. Your tool should read the version of each BMC, and name both trays.
+   *If it says that all is done, mend it*
+
+We ran this on six simulated trays, with a script as the tool. Ironic updated such a BMC too, without a stall. It expects the BMC to restart by itself, and ours waits for a reset. After five minutes Ironic went on without an error, and the BMC still ran the old version.
+
+[Updates that fail](/tyto/docs/guides/operator/#firmware-updates)

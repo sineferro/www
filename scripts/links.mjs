@@ -20,6 +20,9 @@ export function deadLinks(pages, has) {
   return dead;
 }
 
+// What only the editor of the dev server has.
+export const editing = /<!--copy \w+ \w|[\uE000-\uE002]|page-pane|data-typed|\/api\/keystatic/;
+
 if (import.meta.main) {
   const dist = path.resolve(import.meta.dirname, '../dist');
   const base = process.env.BASE ?? '';
@@ -27,6 +30,12 @@ if (import.meta.main) {
   const pages = new Map();
   for (const file of files) {
     if (file.endsWith('.html')) pages.set(file.replace(/index\.html$/, ''), await readFile(path.join(dist, file.slice(base.length)), 'utf8'));
+  }
+  for (const file of files) {
+    if (/\.(html|js|css)$/.test(file) && editing.test(await readFile(path.join(dist, file.slice(base.length)), 'utf8'))) {
+      console.error(`The editor is in the build: ${file}`);
+      process.exitCode = 1;
+    }
   }
   const dead = deadLinks(pages, (address) => files.has(address));
   if (dead.length > 0) {

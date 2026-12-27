@@ -1,0 +1,25 @@
+---
+// One of the things that a page can show, by itself, for the text editor to have in its place.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+export const prerender = false;
+const all = import.meta.glob<{ default: any }>('../../src/components/*.astro', { eager: true });
+const { default: Shown } = all[`../../src/components/${Astro.params.name}.astro`];
+---
+
+<StarlightPage frontmatter={{ title: Astro.params.name!, template: 'splash', pagefind: false }}>
+  <Shown {...Object.fromEntries(Astro.url.searchParams)} />
+</StarlightPage>
+
+<style is:global>
+  html { overflow: hidden; }
+  .page > :not(.main-frame), .sl-container > :not(.sl-markdown-content), mobile-starlight-toc, astro-dev-toolbar, .content-panel:has(h1) { display: none !important; }
+  :root { --sl-nav-height: 0rem !important; --sl-mobile-toc-height: 0rem !important; }
+  body, .page, main, .content-panel { min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none; }
+  .sl-container { margin: 0 !important; }
+  .sl-markdown-content > * { margin-block: 0.5rem !important; }
+</style>
+<script>
+  const fit = () => window.frameElement && ((window.frameElement as HTMLElement).style.height = `${document.querySelector('main')!.offsetHeight + 8}px`);
+  new ResizeObserver(fit).observe(document.querySelector('main')!);
+</script>

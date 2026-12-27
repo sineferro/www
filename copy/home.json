@@ -1,0 +1,209 @@
+{
+  "hero": {
+    "title": "Break the hardware you don’t have",
+    "text": "*Sine ferro* is Latin for *without iron*: these open source tools stand in for the hardware, on a laptop or in CI. Test server, rack and network tools without the servers, racks or network.",
+    "button": "See the projects"
+  },
+  "scenarios": {},
+  "dial": {
+    "title": "How much fidelity does your test need?",
+    "intro": "Turn the dial. The further, the more of the machine really runs, and the longer you wait for it.",
+    "warn": "Do not measure performance on anything short of real hardware. Speeds and times here are those of the simulator.",
+    "label": "What runs of the machine",
+    "switch": "Run the BMC’s own firmware",
+    "good": "Good for",
+    "not": "Not for",
+    "time": "Time",
+    "size": "Size",
+    "since": "From tyto {since} on.",
+    "behind": "The docs here are of {tag}.",
+    "rough": "All figures are rough, and most are from one computer.",
+    "mix": "[parliament](/parliament/) sets each machine of a site by itself, so a few can boot an operating system while the rest are modeled.",
+    "settings": {
+      "recorded": {
+        "name": "Recorded answers",
+        "mark": "Recorded",
+        "runs": "Nothing of the machine. tyto plays back the answers that a BMC once gave.",
+        "good": "Tools that only read, such as an inventory, and parsers that meet the odd answers of one BMC.",
+        "not": "Anything that acts. Power and readings stand still, and writes are refused.",
+        "time": "Next to none, as nothing boots. But somebody has to capture that BMC first.",
+        "size": "Very light. It fits an ordinary CI runner.",
+        "link": {
+          "text": "Replay a capture",
+          "href": "/tyto/docs/guides/serve/#replay-a-sanitized-capture"
+        }
+      },
+      "modeled": {
+        "name": "A modeled machine",
+        "mark": "Modeled",
+        "runs": "This is the mock: none of the software of the machine runs. But it follows no script. A model of the machine gives the answers, so they change together. Turn the power off, and Redfish, IPMI and the sensors all tell it.",
+        "good": "Power, updates and alerts, in every CI run.",
+        "not": "What goes on inside the machine. There is no system to log in to.",
+        "time": "Seconds, even for a rack of them. Your test steps the clock past a boot, and does not sit through it.",
+        "size": "Tens of MB of memory for a GPU server, where many share one tyto, and next to no processor. Many fit an ordinary CI runner.",
+        "sinceEach": "From tyto v0.1.0 on, with IPMI from v0.3.0 on.",
+        "link": {
+          "text": "Test against a modeled machine",
+          "href": "/tyto/docs/guides/test-a-tool/"
+        }
+      },
+      "boots": {
+        "name": "An operating system boots",
+        "mark": "Boots",
+        "runs": "A real operating system, from your own image, in a virtual machine behind the BMC.",
+        "good": "Installers, network boot, the serial console, and a shutdown that the system itself answers.",
+        "not": "Drivers and agents for parts that a virtual machine lacks.",
+        "time": "About half a minute with KVM until you can log in, and some minutes for an installation. The clock cannot be stepped.",
+        "size": "As heavy as any virtual machine: 2 GB of memory, unless you set another size. A few fit a CI runner. Whole racks belong in a lab on Kubernetes.",
+        "link": {
+          "text": "Run the host in a virtual machine",
+          "href": "/tyto/docs/guides/host-vm/"
+        }
+      },
+      "parts": {
+        "name": "The system sees its parts",
+        "mark": "Sees its parts",
+        "runs": "The same system, with Linux’s own driver on a network card that cuckoo simulates. owlet has its programs see the GPUs of the simulated server.",
+        "good": "Drivers, agents and monitors that run inside the machine.",
+        "not": "Use without work of your own yet: you put owlet into the system, and start cuckoo beside it for each card.",
+        "time": "That of a boot, and of all that your drivers and agents do after it.",
+        "size": "The virtual machine, and an ordinary program beside it for each card. That needs no module or privilege on the host.",
+        "sinceEach": "owlet from tyto v0.6.0 on, cuckoo from tyto v0.7.0 on.",
+        "link": {
+          "text": "What cuckoo simulates",
+          "href": "/cuckoo/"
+        }
+      },
+      "real": {
+        "name": "Real hardware",
+        "mark": "Real hardware",
+        "runs": "All of it, on hardware of your own. None of our projects stands in for anything here.",
+        "good": "Performance, real timing, the faults that nobody modeled, and the final word before you ship.",
+        "not": "Failure on demand. It is hard to make it fail when you want, and what a test breaks stays broken.",
+        "time": "The most. You wait for your turn on a machine, and then for each of its boots.",
+        "size": "Hardware that you have to own."
+      }
+    },
+    "firmware": {
+      "none": {
+        "name": "No BMC runs",
+        "runs": "A recording is only answers. Turn the dial on for a machine that firmware can run on."
+      },
+      "off": {
+        "name": "The BMC is mocked by tyto",
+        "runs": "No firmware. tyto answers by the data in your roost.",
+        "good": "Every fault that tyto has: one refused request, a hang, a stale answer, an update that stalls.",
+        "not": "Bugs of the firmware itself.",
+        "time": "Adds no time.",
+        "sinceEach": "From tyto v0.1.0 on, with updates that stall from v0.2.1 on.",
+        "link": {
+          "text": "The faults",
+          "href": "/tyto/docs/guides/test-a-tool/#4-break-the-protocol"
+        }
+      },
+      "on": {
+        "name": "The BMC runs its own firmware",
+        "runs": "The firmware, in an emulator. You bring the image, such as a public build of OpenBMC, and tyto plays the board around it.",
+        "good": "What the firmware does by itself: its Redfish, its logins, its restarts.",
+        "not": "Snapshots, a stepped clock, or a fault for one request. Some images need chips that the emulator lacks.",
+        "time": "Slow to start: minutes, where processors are scarce.",
+        "size": "About 1 GB of memory and two processors more, for each BMC.",
+        "link": {
+          "text": "Run a BMC from its firmware image",
+          "href": "/tyto/docs/guides/emulate/"
+        }
+      },
+      "real": {
+        "name": "The BMC is the hardware’s own",
+        "runs": "Its firmware runs on its own chip, and there is nothing to switch."
+      }
+    }
+  },
+  "engine": {
+    "title": "Run each test sooner, where it’s cheapest",
+    "text": "Testing with the hardware out of the loop, or HOOTL, is like an engine that runs on bugs. It shifts each failure left: from real hardware, where tests wait their turn, to your laptop or CI, where you see it right after the change that caused it.",
+    "strokes": {
+      "1": {
+        "name": "Intake",
+        "text": "Bugs come in, wherever they were found."
+      },
+      "2": {
+        "name": "Compression",
+        "text": "Squeeze each test to the cheapest setting that shows the bug."
+      },
+      "3": {
+        "name": "Power",
+        "text": "Each test fires on every change."
+      },
+      "4": {
+        "name": "Exhaust",
+        "text": "Velocity goes up, quality goes up, and the wait goes down."
+      }
+    },
+    "quality": "Quality",
+    "wait": "Wait",
+    "velocity": "Velocity",
+    "cool": "Found sooner, for less",
+    "hot": "Some bugs stay hot.",
+    "rest": "Only real hardware shows them.",
+    "pause": "Pause the engine",
+    "run": "Run the engine"
+  },
+  "loops": {
+    "joint": {
+      "1": "the model answers",
+      "2": "as captured"
+    },
+    "pause": "Pause the loops",
+    "run": "Run the loops",
+    "origins": {
+      "redfish": "Redfish",
+      "inband": "in-band",
+      "told": "from you",
+      "production": "production",
+      "guess": "stand-in",
+      "none": "not there yet"
+    }
+  },
+  "catalog": {
+    "title": "The projects",
+    "order": "From one machine and its data up to many machines and their network. [Why they are separate](/about/#why-they-are-separate)",
+    "lines": {
+      "tyto": "One simulated server with a mock BMC, which speaks Redfish and IPMI. Your test cuts its power, hangs its BMC or fails its updates.",
+      "roost": "The data of a machine, for tyto to serve: captured from a real BMC and from the server’s own system, sanitized and checked.",
+      "parliament": "A virtual data center, from one rack up: many machines, and the power, cooling and cables that they share.",
+      "flightpath": "The network over those cables, inside parliament or by itself: InfiniBand, NVLink or Ethernet. It can also score one that is only planned.",
+      "codex": "Will find where a real cluster differs from its design, such as a cable in the wrong port, and what that costs. Later, it will help to plan one. It will use parliament and flightpath.",
+      "augury": "Will find the failing part of a real machine, such as the one switch behind six lost devices. You can then try out a suspicion on tyto."
+    },
+    "beside": {
+      "owlet": "The agent inside the machine. It gives the programs there the state of the simulated server, and shows them its GPUs.",
+      "cuckoo": "Simulated cards on the machine’s PCI bus, for the drivers that Linux already has. The first are network cards.",
+      "qemu-build": "The QEMU that tyto boots virtual machines with: a pinned, verified build with patches.",
+      "belfry": "Simulated machines that anyone can start, and labs in which real open source tools work on them."
+    },
+    "begin": "No hardware needed: [test a tool against a simulated machine](/tyto/docs/guides/test-a-tool/), or [make your first roost](/roost/docs/guides/first-roost/)."
+  },
+  "labels": {
+    "tabs": "Scenarios",
+    "pause": "Pause the display",
+    "play": "Play the display",
+    "tool": "Your tool",
+    "real": {
+      "cluster": "Your cluster",
+      "machine": "Your machine"
+    },
+    "uses": "Projects that take part",
+    "fails": "Failure:",
+    "developing": "(in development)",
+    "states": {
+      "released": "Released",
+      "unreleased": "Not released yet",
+      "developing": "In development"
+    }
+  },
+  "search": {
+    "title": "Sine Ferro: test server, rack and network tools without the hardware",
+    "description": "Open source tools that stand in for the hardware, on a laptop or in CI. Test server, rack and network tools, from a mock BMC with Redfish and IPMI up."
+  }
+}

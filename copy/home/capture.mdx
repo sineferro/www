@@ -1,0 +1,51 @@
+# Capture, compare, correct, repeat
+
+Characterizing a machine is a loop that leads into another. The first makes a model from one real machine, until it answers as its capture does. The second holds that model to your machines in production.
+
+## First, characterize it
+
+Each round fills in more of the model.
+
+1. **Capture**
+   roost reads the BMC over Redfish. In-band, on the server itself, you list its hardware with lspci and such.
+2. **Sanitize**
+   Serial numbers, addresses and host names are replaced in both.
+3. **Build**
+   roost writes down the parts that both show, with stand-ins for the rest.
+4. **Serve**
+   tyto runs the model. Your test turns it off, and its answers follow.
+5. **Compare**
+   tyto holds its answers against the capture, and lists where they differ.
+6. **Correct**
+   You mend those, and put what you know in place of the stand-ins.
+
+## Then, true it up
+
+Your telemetry and your incidents show what the model still gets wrong. Each one leads back to the next capture.
+
+1. **Run**
+   Your tools, tested on the model, go to work on the real machines.
+2. **Measure**
+   Telemetry gives you heat and boot times. You capture machines there too, and record what your tools ask and get.
+3. **Compare**
+   tyto compares the model with the new captures. Timing and load are yours to judge.
+4. **True up**
+   You correct the model, and every test from then on has what production showed you.
+
+## From its BMC
+
+The parts that Redfish shows are there. It does not say how they behave.
+
+## From the server and you
+
+In-band, the server lists its PCI bus, which Redfish does not show. You time a boot.
+
+## From production
+
+In an incident a supply fails, and you capture that. Boot and heat now go by your telemetry.
+
+---
+
+This machine is made up. A capture says nothing beyond what one machine answered at one time, so production has the last word.
+
+[Walk through the first loop, no hardware needed](/tyto/docs/guides/characterize/)

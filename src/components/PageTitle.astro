@@ -1,7 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
-import { day } from '../posts';
+import { dated } from '../dates';
 
 const { date, unreleased } = Astro.locals.starlightRoute.entry.data;
 ---
@@ -9,7 +9,7 @@ const { date, unreleased } = Astro.locals.starlightRoute.entry.data;
 <Breadcrumbs />
 <Default />
 {unreleased && <p>Not released yet. This page is of the code as it is now, and all of it may change.</p>}
-{date && <time datetime={date.toISOString().slice(0, 10)}>{day(date)}</time>}
+{date && <time datetime={date.toISOString().slice(0, 10)}>{dated(date)}</time>}
 
 <style>
   time,

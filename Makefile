@@ -20,13 +20,17 @@ ifeq ($(shell uname -s),Linux)
 NET         ?= --network host
 LISTEN      ?= 127.0.0.1
 else
+ifeq ($(origin NET),undefined)
+# The port is published to this machine alone, so the editor may be on.
+EDITOR_ENV   = -e EDITOR_HOST=container
+endif
 NET         ?= -p 127.0.0.1:$(PORT):$(PORT)
 LISTEN      ?= 0.0.0.0
 endif
 RUN          = $(ENGINE) run --rm $(shell test -t 0 && echo -it) $(NET)
 SERVER       = --host $(LISTEN) --port $(PORT)
 # What docker-dev follows as you edit. The rest, node_modules above all, stays the image's own.
-MOUNTS       = $(foreach f,docs lib projects public releases scripts src astro.config.mjs,-v '$(CURDIR)/$(f):/site/$(f)')
+MOUNTS       = $(foreach f,copy docs lib projects public releases scripts src astro.config.mjs keystatic.config.ts,-v '$(CURDIR)/$(f):/site/$(f)')
 
 .PHONY: help
 help: ## list the targets
@@ -40,7 +44,7 @@ node_modules/.package-lock.json: package.json package-lock.json
 dev: node_modules/.package-lock.json ## serve the site and follow edits
 	npm run dev -- --port $(PORT)
 
-test: node_modules/.package-lock.json ## test the docs conversion
+test: node_modules/.package-lock.json ## run the tests
 	npm test
 
 check: node_modules/.package-lock.json ## check types
@@ -63,7 +67,7 @@ clean: ## remove what the targets here write, but for node_modules
 .PHONY: docker-dev docker-build docker-serve docker-stop
 docker-dev: ## dev, in a container
 	$(ENGINE) build --target dev -t $(IMAGE):dev .
-	$(RUN) --name sineferro-dev $(MOUNTS) $(IMAGE):dev $(SERVER)
+	$(RUN) --name sineferro-dev $(EDITOR_ENV) $(MOUNTS) $(IMAGE):dev $(SERVER)
 
 docker-build: ## everything CI runs, in a container; the site goes into dist/
 	rm -rf dist

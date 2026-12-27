@@ -1,0 +1,20 @@
+---
+tab: Stage an outage
+short: Outage
+from: an alert and its runbook
+---
+
+# Have the 3 a.m. failure at 3 p.m. Does your runbook work?
+
+1. You overheat a card in tray 2 on purpose, and your alert fires. You take a snapshot of the rack.
+   `"Reading":45.0`
+2. Your third step turns off tray 5. It counts from the top, and the rack counts from the bottom.
+   `"PowerState":"Off"`
+3. You restore the snapshot. Tray 5 is on again, and tray 2 is still hot.
+   `restore: alert-fires`
+4. You mend the step and go again. Now it turns off tray 2.
+   `"PowerState":"Off"`
+
+We ran the side of the rack with parliament, on six modeled trays. The alert and the runbook are yours to bring. You can do the same on one machine now, with tyto alone.
+
+[Hold a sensor past its threshold](/tyto/docs/guides/ipmi/#sensors)

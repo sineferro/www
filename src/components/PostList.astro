@@ -1,5 +1,6 @@
 ---
-import { day, posts } from '../posts';
+import { dated } from '../dates';
+import { posts } from '../posts';
 
 const list = await posts();
 ---
@@ -10,7 +11,7 @@ const list = await posts();
     list.map(({ id, data }) => (
       <li>
         <p class="when">
-          <time datetime={data.date!.toISOString().slice(0, 10)}>{day(data.date!)}</time>
+          <time datetime={data.date!.toISOString().slice(0, 10)}>{dated(data.date!)}</time>
           {data.draft && ' (draft)'}
         </p>
         <div>

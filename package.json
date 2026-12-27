@@ -7,6 +7,7 @@
   },
   "imports": {
     "#components/*": "./src/components/*",
+    "#copy/*": "./copy/*",
     "#home/*": "./src/home/*.ts"
   },
   "scripts": {
@@ -15,8 +16,8 @@
     "build": "npm run sync && astro build && node scripts/links.mjs",
     "build:preview": "npm run sync && astro build && node scripts/rebase.mjs && node scripts/links.mjs",
     "preview": "astro preview",
-    "check": "npm run sync && astro check",
-    "test": "node --test test/"
+    "check": "npm run sync && astro sync && tsc --noEmit --runExternalCode",
+    "test": "node --import ./test/setup/raw.mjs --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -24,12 +25,25 @@
     "@fontsource-variable/red-hat-display": "^5.3.1",
     "@fontsource-variable/red-hat-mono": "^5.3.1",
     "@fontsource-variable/red-hat-text": "^5.3.1",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "js-yaml": "^4.3.3",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-mdx": "^3.0.0",
+    "mdast-util-to-markdown": "^2.2.6",
+    "micromark-extension-mdxjs": "^3.0.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "@types/js-yaml": "^4.0.9",
+    "@types/mdast": "^4.0.4",
+    "idb-keyval": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "starlight-links-validator": "^0.27.2",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "license": "BSD-3-Clause AND CC-BY-4.0",
   "overrides": {

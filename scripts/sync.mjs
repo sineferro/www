@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { apiDocument, apiPage } from '../lib/api.mjs';
+import { withImports } from '../lib/embeds.mjs';
 import { convert, slugOf, titleOf } from '../lib/markdown.mjs';
 import { own, readPages, writePages } from '../lib/pages.mjs';
 import { hasDocs } from '../lib/projects.mjs';
@@ -38,7 +39,8 @@ for (const source of sources) {
   read.set(source.repo, { source, tree, texts, titles });
 }
 
-const pages = site.alone ? new Map() : await readPages(own, '**/*.{md,mdx}');
+const pages = new Map();
+if (!site.alone) for (const [page, text] of await readPages(own, '**/*.{md,mdx}')) pages.set(page, withImports(text));
 for (const { source, tree, texts, titles } of read.values()) {
   const before = pages.size;
   const add = (page, body) => pages.set(path.join(source.base, page), body);

@@ -4,15 +4,18 @@ import type { Loader, LoaderContext } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
+import { isScheduled } from './dates';
 import type { Spec } from './openapi';
 
-// A build with no news has no page for it either.
+// The site has no piece whose day has not come. A build with no news has no page for it either.
 const pages = docsLoader();
 const loader: typeof pages = {
   ...pages,
   name: 'site-docs-loader',
   load: async (context) => {
     await pages.load(context);
+    const live = import.meta.env.PROD && import.meta.env.BASE_URL === '/';
+    for (const { id, data } of live ? context.store.values() : []) if (data.date && isScheduled(data.date as Date)) context.store.delete(id);
     const news = context.store.values().some(({ data }) => data.date && !data.draft);
     if (import.meta.env.PROD && !news) context.store.delete('news');
   },

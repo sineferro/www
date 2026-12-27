@@ -1,0 +1,12 @@
+---
+import Capture from './Capture.astro';
+import Deck from './Deck.astro';
+import Dial from './Dial.astro';
+import Engine from './Engine.astro';
+import Tiles from './Tiles.astro';
+import { sections } from '../../home/sections';
+
+const all = { scenarios: Deck, dial: Dial, engine: Engine, capture: Capture, catalog: Tiles };
+---
+
+{sections.map((name) => { const Section = all[name]; return <Section />; })}

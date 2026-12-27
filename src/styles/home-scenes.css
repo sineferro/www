@@ -6,20 +6,20 @@
 [data-beat='0'] .lb[data-on='0'], [data-beat='1'] .lb[data-on='1'], [data-beat='2'] .lb[data-on='2'], [data-beat='3'] .lb[data-on='3'] { opacity: 1; }
 
 .scene :is(path, rect, circle) { fill: none; stroke-width: 2.25px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.ink, .box, .chip, .bmcchip, .bmc { stroke: var(--sl-color-gray-3); }
-.frame { stroke: var(--sl-color-gray-2); }
-.box { fill: var(--sl-color-bg) !important; stroke: var(--sl-color-gray-2); }
-.live, .feed { stroke: var(--signal-a); }
-.wire { stroke: var(--sl-color-gray-4); stroke-width: 1.75px !important; }
-.bmc { stroke: var(--signal-b); stroke-width: 3px !important; fill: var(--sl-color-bg) !important; }
-.track { stroke: var(--sl-color-gray-5); stroke-width: 6px !important; }
-.fill { stroke: var(--signal-b); stroke-width: 6px !important; }
-.chip { stroke: var(--signal-a); }
+:where(.scene) .ink, :where(.scene) .box, :where(.scene) .chip, :where(.scene) .bmcchip, :where(.scene) .bmc { stroke: var(--sl-color-gray-3); }
+:where(.scene) .frame { stroke: var(--sl-color-gray-2); }
+:where(.scene) .box { fill: var(--sl-color-bg) !important; stroke: var(--sl-color-gray-2); }
+:where(.scene) .live, :where(.scene) .feed { stroke: var(--signal-a); }
+:where(.scene) .wire { stroke: var(--sl-color-gray-4); stroke-width: 1.75px !important; }
+:where(.scene) .bmc { stroke: var(--signal-b); stroke-width: 3px !important; fill: var(--sl-color-bg) !important; }
+:where(.scene) .track { stroke: var(--sl-color-gray-5); stroke-width: 6px !important; }
+:where(.scene) .fill { stroke: var(--signal-b); stroke-width: 6px !important; }
+:where(.scene) .chip { stroke: var(--signal-a); }
 .scene :is(path, rect, circle, g) { transition: opacity 0.45s, stroke 0.3s, transform 0.7s cubic-bezier(0.3, 0.7, 0.3, 1); }
-.ring { stroke: var(--sl-color-white); stroke-dasharray: 4 6; opacity: 0; }
-.ticks { stroke: var(--signal-b); stroke-width: 3.5px !important; }
-.ports, .flow { stroke-dasharray: 2 9; }
-.flow { stroke: var(--signal-a); stroke-width: 4px !important; stroke-dasharray: 1 13 !important; }
+:where(.scene) .ring { stroke: var(--sl-color-white); stroke-dasharray: 4 6; opacity: 0; }
+:where(.scene) .ticks { stroke: var(--signal-b); stroke-width: 3.5px !important; }
+:where(.scene) .ports, :where(.scene) .flow { stroke-dasharray: 2 9; }
+:where(.scene) .flow { stroke: var(--signal-a); stroke-width: 4px !important; stroke-dasharray: 1 13 !important; }
 
 /* The rehearsal: rack 1 loses its feed, the procedure gets one step more, and the real racks come in. */
 .s-rehearse :is(.border, .place) { stroke: var(--sl-color-gray-4); stroke-dasharray: 4 5; }
