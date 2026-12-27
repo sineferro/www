@@ -3,7 +3,7 @@
 // the version.
 import type { Switches } from './switches.ts';
 
-export const ran = { owlet: 'v0.1.0' };
+export const ran = { owlet: 'v0.1.1' };
 
 export const first = '"Temperature":"36"  "Throttle":"0x0"';
 
