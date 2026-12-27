@@ -1,0 +1,52 @@
+---
+title: About
+description: What Sine Ferro is, how it grew from one simulated machine, and who makes it.
+template: splash
+---
+
+import Layers from '#components/Layers.astro';
+
+*Sine ferro* is Latin for *without iron*. Iron is what people who run data centers call the machines themselves.
+
+Software that manages hardware is hard to test, because the test needs the hardware. It is expensive, somebody is usually using it,
+and it will not fail when you ask. So the code for the bad days, when a BMC hangs or a rack loses power, often runs for the first
+time on a bad day.
+
+Sine Ferro puts a simulated machine in that place. Your tool talks to it as it would to a server, on a laptop or in CI, and your
+test decides what breaks, and when.
+
+## It began with one machine
+
+All that a tool knows about a rack, it learns from the devices in it. So before there could be a rack, one server had to answer
+well. That is [tyto](/tyto/): a mock BMC, the small computer that manages a server, with a model of the machine behind it. Which
+machine it is comes from data and not from code, and [roost](/roost/) makes that data, from a real machine or by hand.
+
+With one machine there could be many. [parliament](/parliament/) gives them the power, cooling and cables that they share, and
+[flightpath](/flightpath/) runs the networks over those cables.
+
+<Layers />
+
+## Why they are separate
+
+- **A fault goes the whole way.** Cut the power feed of a rack in parliament, and every machine on it loses its power. Its BMC goes
+  dark because of that, and not because of a rule for racks.
+- **Each fact has one owner.** tyto's model knows whether the power is on. Redfish and IPMI are only views of that, and a view can
+  be wrong. So your test can have Redfish say "On" while the machine is off.
+- **You take only what you need.** To test a script against one BMC, tyto is enough. flightpath can run a network by itself, from a
+  file.
+
+## Where it is going
+
+A model and a real machine can be compared, and the difference says something either way. If you trust the machine, the model is
+wrong, and you [correct it](/#capture). If you trust the model, the machine has a fault. The first works today. The second is what
+augury, now in development, is to do for one machine, and codex for a whole cluster.
+
+## What it does not replace
+
+Real hardware. A simulated machine knows what its data says and no more, and its speed is that of the simulator. Find what you
+can without the iron, and keep your time on it for the rest.
+
+## Who makes it
+
+Sine Ferro is made by Nick Cammorato. The code is open source and lives on [GitHub](https://github.com/sineferro). To report a
+bug or ask for something, open an issue on the project it concerns.

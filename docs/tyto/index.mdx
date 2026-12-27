@@ -1,0 +1,136 @@
+---
+title: tyto
+description: A mock BMC with a model of the machine behind it, to test your tools over Redfish and IPMI.
+template: splash
+next: false
+head:
+  - tag: title
+    content: 'tyto: a mock BMC for Redfish and IPMI | Sine Ferro'
+hero:
+  tagline: A mock BMC with a model of the machine behind it. A BMC is the small computer in a server that manages it. Your tool talks Redfish or IPMI to the mock, and your test decides what goes wrong.
+  actions:
+    - text: Read the docs
+      link: /tyto/docs/
+    - text: Source on GitHub
+      link: https://github.com/sineferro/tyto
+---
+
+import { Code } from '@astrojs/starlight/components';
+import NodeDemo from '#components/NodeDemo.astro';
+import { tagOf } from '#home/facts';
+
+<div class="demo">
+
+## Try it
+
+You are the test. Press a button to change the machine or how it answers, and see what your tool gets.
+
+<NodeDemo />
+
+</div>
+
+<div class="project">
+
+## Get started
+
+<div>
+
+With Go installed:
+
+```sh frame="none" wrap
+go install github.com/sineferro/tyto@latest
+```
+
+Or download a binary for Linux, macOS or a BSD from the [releases](https://github.com/sineferro/tyto/releases).
+
+Then [test a tool against a node](/tyto/docs/guides/test-a-tool/), or read the [concepts](/tyto/docs/concepts/) first. The guide
+uses a test machine that is in tyto's repository but not in the program, so run its commands in a clone:
+
+<Code code={`git clone --depth 1 --branch ${tagOf('tyto')} https://github.com/sineferro/tyto\ncd tyto`} lang="sh" frame="none" />
+
+</div>
+
+</div>
+
+<div class="asks">
+
+## What a test can ask for
+
+A flaky management controller is hard to reproduce on demand. A simulated one fails when your test needs it to.
+
+- [Power lost mid-run](/tyto/docs/guides/operator/#lose-the-ac)
+
+  Cut a feed, restore it, and see how your tool copes with the machine that comes back.
+- [A dropped connection](/tyto/docs/guides/test-a-tool/#4-break-the-protocol)
+
+  Reset it, hang it, delay it, or cut the answer short of the length it declared.
+- [A crashed service](/tyto/docs/guides/test-a-tool/#make-the-service-hang-or-crash)
+
+  The controller's web service stops while the machine runs on, and every session is gone.
+- [A write that did nothing](/tyto/docs/guides/test-a-tool/#make-a-controller-report-state-out-of-step)
+
+  The controller says that it is done, but nothing has changed.
+- [A controller under load](/tyto/docs/guides/operator/#controller-load)
+
+  Answers slow down, then turn to refusals, then to silence.
+- [A stuck firmware update](/tyto/docs/guides/operator/#firmware-updates)
+
+  Refuse an image, or hold an update in one of its phases until you let it go.
+- [A broken PCI switch](/tyto/docs/guides/operator/#a-switch-takes-what-is-behind-it)
+
+  The host loses every device behind it at once, though each of them still has power.
+
+</div>
+
+<div class="project">
+
+## From a real machine to a simulated one
+
+<div>
+
+What makes one machine different from another is data, not code in tyto. That data is called a roost, and the [roost](/roost/)
+project makes and checks it. You can write one by hand, or start from a machine that you have:
+
+1. **Capture.** `roost capture` logs in to the BMC's Redfish service, reads it without changing anything, and logs out. In-&#8288;band, on the server itself,
+   `lspci` lists the PCI bus.
+2. **Sanitize.** `roost capture sanitize` replaces what identifies the machine and its site. Use the newest `roost` for that, and read
+   [its security page](/roost/docs/security/) before you capture a real machine.
+3. **Build.** `tyto roost scaffold` writes down what the capture shows, and `roost pci` adds the PCI bus. Stand-ins fill in
+   the rest.
+4. **Serve.** `tyto serve` answers your tool from a model of the machine, which powers on and off and boots.
+5. **Compare.** `tyto roost compare` checks what tyto serves against the capture.
+6. **Correct.** Fix the data where the two differ, and start over.
+
+[Characterize a machine](/tyto/docs/guides/characterize/) walks through these steps on a simulated unit. Once the model answers as
+captured, compare it with your machines in production: [see both loops](/#capture).
+
+A capture says what one machine answered at one time. tyto makes no claim that a node behaves as the hardware does.
+
+</div>
+
+</div>
+
+<div class="project guides">
+
+## [Docs](/tyto/docs/)
+
+<div>
+
+New to tyto? Read the [concepts](/tyto/docs/concepts/), then make [your first roost](/roost/docs/guides/first-roost/), the
+repository that holds your machines.
+
+- [Test a tool against a node](/tyto/docs/guides/test-a-tool/)
+- [Serve a node](/tyto/docs/guides/serve/)
+- [Drive a node with the operator API](/tyto/docs/guides/operator/)
+- [Use IPMI over LAN](/tyto/docs/guides/ipmi/)
+- [Boot the host as a virtual machine](/tyto/docs/guides/host-vm/)
+- [Run a BMC from its firmware image](/tyto/docs/guides/emulate/)
+- [Write a scenario](/tyto/docs/guides/scenarios/)
+- [Characterize a platform](/tyto/docs/guides/characterize/)
+- [CLI reference](/tyto/docs/reference/cli/)
+- [Settings](/tyto/docs/reference/config/)
+- [Glossary](/tyto/docs/reference/glossary/)
+
+</div>
+
+</div>

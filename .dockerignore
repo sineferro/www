@@ -1,9 +1,7 @@
 .git
-.github
 .astro
 .cache
 .env*
 dist
 node_modules
-src/content/docs/*/docs
-src/content/docs/qemu-build
+src/content/docs

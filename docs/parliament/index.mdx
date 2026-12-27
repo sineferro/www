@@ -1,0 +1,125 @@
+---
+title: parliament
+description: Many simulated machines as one rack or data center, with the power, cooling and cables that they share.
+template: splash
+prev: false
+next: false
+head:
+  - tag: title
+    content: 'parliament: simulated racks and data centers | Sine Ferro'
+hero:
+  tagline: 'Runs many tyto nodes together, from one rack to a whole data center. It keeps track of what they share: what feeds what, what cools what, which port is cabled to which, and what time it is.'
+  actions:
+    - text: Read the docs
+      link: /parliament/docs/
+    - text: Source on GitHub
+      link: https://github.com/sineferro/parliament
+---
+
+import { Code } from '@astrojs/starlight/components';
+import RackDemo from '#components/RackDemo.astro';
+import { tagOf } from '#home/facts';
+
+<div class="demo">
+
+## Try it
+
+This rack has two power feeds. Cut them, and see which machines go dark and what your tool gets.
+
+<RackDemo />
+
+</div>
+
+<div class="project">
+
+## Get started
+
+<div>
+
+You need Go, git, and Linux, macOS or a BSD. The small rack that comes with the code has six simulated machines, and
+its hardware is invented:
+
+<Code code={`GOBIN=$PWD/bin go install github.com/sineferro/tyto@v0.11.0
+git clone --depth 1 --branch ${tagOf('parliament')} https://github.com/sineferro/parliament
+go build -C parliament -o ../bin/ .
+(umask 077; echo 'admin:example-password-1:Administrator' > accounts)
+bin/parliament serve parliament/examples/small-rack/rack.yaml \\\n  --roost parliament/examples/rack/roost --tyto bin/tyto \\\n  --accounts accounts --dir run --listen 127.0.0.1:7080`} lang="sh" frame="none" />
+
+[Getting started](/parliament/docs/guides/getting-started/) picks up from here and cuts the rack's power.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## What a site is
+
+<div>
+
+A site is a file. It lists the places from the whole site down to the rack, the machines, and the feeds, cooling loops and cables
+between them. Change one of those, and every machine it affects changes at the same moment of the site's clock. If a machine is
+late, the run says so.
+
+- **Power.** Cut a feed or break a busbar.
+- **Cooling.** Lose a cooling loop, or make a rack leak.
+- **Cables.** Pull one, put it in the wrong port, or make it lose packets.
+- **Cards.** Put a card that has a BMC of its own, such as a DPU, [in a server](/parliament/docs/reference/site-file/#an-enclosure-in-another).
+  It goes where the server goes, and the server can hold it in reset.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Give your tool a lab
+
+<div>
+
+A lab is a site with virtual machines, made from a small file and run in containers, by Docker Compose or in Kubernetes. The BMCs
+answer over Redfish and IPMI, and the machines boot from the network. Your tool talks to them directly, never through parliament.
+Your test talks to parliament, to cut the power or pull a cable.
+
+[belfry](/belfry/) will have labs like this, each with a real tool at work on the machines. It is not released yet.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Judge a network by its cables
+
+<div>
+
+parliament knows the cables. [flightpath](/flightpath/), which is built into it, runs the networks over them. For a site that is
+planned or simulated, `parliament report` gives the radix, the blocking factor and the worst-case throughput. It also says whether
+the network is rail-optimized, and what is cabled wrong.
+
+If you have only the cables of a network, use flightpath. If power, places or machines matter too, use parliament.
+
+</div>
+
+</div>
+
+<div class="project guides">
+
+## [Docs](/parliament/docs/)
+
+<div>
+
+New to parliament? Read the [concepts](/parliament/docs/concepts/) first.
+
+- [Make a site](/parliament/docs/guides/making-a-site/)
+- [Describe your own rack](/parliament/docs/guides/your-own-rack/)
+- [Run a site](/parliament/docs/guides/operator/)
+- [Write scenarios](/parliament/docs/guides/scenarios/)
+- [Run a lab](/parliament/docs/guides/lab/)
+- [Judge a network](/parliament/docs/guides/fabric-report/)
+- [CLI reference](/parliament/docs/reference/cli/)
+- [Operator API](/parliament/docs/reference/operator-api/)
+
+</div>
+
+</div>

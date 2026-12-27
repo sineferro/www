@@ -45,7 +45,7 @@ export interface Operation {
 }
 export interface Spec {
   info: { description?: string };
-  'x-socket'?: string; // from sources.json, where the API is served over a Unix socket
+  'x-socket'?: string; // from projects/, where the API is served over a Unix socket
   tags?: { name: string; description?: string }[];
   paths: Record<string, Record<string, Operation>>;
   components: { schemas: Record<string, Schema>; securitySchemes?: Record<string, { type: string; description?: string }> };

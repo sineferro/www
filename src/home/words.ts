@@ -1,6 +1,6 @@
 // The words of the home page below its heading: the six scenarios, the dial, the engine, the capture, the tiles
 // of the projects, and what stands under those. The layers of the About page are here too.
-// A link is written as [text](/address/). How far a project is comes from sources.json and releases/action.yml, and never stands here.
+// A link is written as [text](/address/). How far a project is comes from projects/ and releases/action.yml, and never stands here.
 import type { State } from './facts.ts';
 
 export type Name = 'tyto' | 'roost' | 'parliament' | 'flightpath' | 'owlet' | 'cuckoo' | 'codex' | 'augury';

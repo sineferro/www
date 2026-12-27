@@ -20,6 +20,6 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# fetched by scripts/sync.mjs
+# written by scripts/sync.mjs
 .cache/
-src/content/docs/*/docs/
+src/content/docs/

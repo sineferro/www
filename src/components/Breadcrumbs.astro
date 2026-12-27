@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { site } from '../../lib/site.mjs';
 
 const { id, entry } = Astro.locals.starlightRoute;
 const pages = new Map((await getCollection('docs')).map((page) => [page.id, page.data.title]));
@@ -18,7 +19,7 @@ const crumbs = segments.map((segment, i) => {
     <nav aria-label="Breadcrumbs">
       <ol>
         <li>
-          <a href="/">Sine Ferro</a>
+          <a href="/">{site.title}</a>
         </li>
         {crumbs.map(({ text, href }, i) => (
           <li aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{href ? <a href={href}>{text}</a> : text}</li>

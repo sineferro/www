@@ -5,6 +5,10 @@
   "engines": {
     "node": ">=22.23.4"
   },
+  "imports": {
+    "#components/*": "./src/components/*",
+    "#home/*": "./src/home/*.ts"
+  },
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "dev": "npm run sync && astro dev",
@@ -12,7 +16,7 @@
     "build:preview": "npm run sync && astro build && node scripts/rebase.mjs && node scripts/links.mjs",
     "preview": "astro preview",
     "check": "npm run sync && astro check",
-    "test": "node --test scripts/"
+    "test": "node --test test/"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

@@ -26,7 +26,7 @@ endif
 RUN          = $(ENGINE) run --rm $(shell test -t 0 && echo -it) $(NET)
 SERVER       = --host $(LISTEN) --port $(PORT)
 # What docker-dev follows as you edit. The rest, node_modules above all, stays the image's own.
-MOUNTS       = $(foreach f,src public scripts astro.config.mjs sources.json releases,-v '$(CURDIR)/$(f):/site/$(f)')
+MOUNTS       = $(foreach f,docs lib projects public releases scripts src astro.config.mjs,-v '$(CURDIR)/$(f):/site/$(f)')
 
 .PHONY: help
 help: ## list the targets
@@ -58,7 +58,7 @@ ci: ## everything CI runs
 	$(MAKE) build
 
 clean: ## remove what the targets here write, but for node_modules
-	rm -rf dist .astro .cache src/content/docs/*/docs src/content/docs/qemu-build
+	rm -rf dist .astro .cache src/content/docs
 
 .PHONY: docker-dev docker-build docker-serve docker-stop
 docker-dev: ## dev, in a container
