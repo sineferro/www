@@ -86,6 +86,8 @@ mstflint. It has never been compared with a real card, and contains no vendor fi
 
 - **The card beside QEMU**, `cuckoo`. A PCI device for the usual driver and the firmware tools. The guest needs nothing of ours.
   Use it wherever you can give QEMU a device.
+- **A listed device**, such as a GPU. [The machine lists it](/cuckoo/docs/guides/listed-device/) with its link and serial numbers, but it does nothing
+  and no driver works on it. Use it for software that takes stock of a server.
 - **The driver in the guest**, `cuckoo-pib`. A kernel module makes InfiniBand cards that send data over UDP. Use it where you cannot
   add a device, but programs such as MPI have to send data.
 
@@ -104,6 +106,7 @@ New to cuckoo? Read the [concepts](/cuckoo/docs/concepts/) first.
 - [Attach the card](/cuckoo/docs/guides/attach/)
 - [Describe another card](/cuckoo/docs/guides/card-file/)
 - [Break the card](/cuckoo/docs/guides/control/)
+- [List a device such as a GPU](/cuckoo/docs/guides/listed-device/)
 - [Run it in a container](/cuckoo/docs/guides/container/)
 - [Cards in the guest](/cuckoo/docs/guides/guest/)
 - [What is invented](/cuckoo/docs/stand-ins/)

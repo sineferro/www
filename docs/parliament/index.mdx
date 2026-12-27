@@ -39,7 +39,7 @@ This rack has two power feeds. Cut them, and see which machines go dark and what
 You need Go, git, and Linux, macOS or a BSD. The small rack that comes with the code has six simulated machines, and
 its hardware is invented:
 
-<Code code={`GOBIN=$PWD/bin go install github.com/sineferro/tyto@v0.11.0
+<Code code={`GOBIN=$PWD/bin go install github.com/sineferro/tyto@${tagOf('tyto')}
 git clone --depth 1 --branch ${tagOf('parliament')} https://github.com/sineferro/parliament
 go build -C parliament -o ../bin/ .
 (umask 077; echo 'admin:example-password-1:Administrator' > accounts)
@@ -61,9 +61,11 @@ A site is a file. It lists the places from the whole site down to the rack, the 
 between them. Change one of those, and every machine it affects changes at the same moment of the site's clock. If a machine is
 late, the run says so.
 
-- **Power.** Cut a feed or break a busbar.
+- **Power.** Cut a feed or break a busbar. A server [on two feeds](/parliament/docs/reference/site-file/#a-machine-with-several-feeds) runs on with one.
 - **Cooling.** Lose a cooling loop, or make a rack leak.
 - **Cables.** Pull one, put it in the wrong port, or make it lose packets.
+- **Questions.** [Ask in GraphQL](/parliament/docs/guides/operator/#questions-in-graphql) what hangs on what, from a GPU to its server, its power
+  feed and its cables.
 - **Cards.** Put a card that has a BMC of its own, such as a DPU, [in a server](/parliament/docs/reference/site-file/#an-enclosure-in-another).
   It goes where the server goes, and the server can hold it in reset.
 

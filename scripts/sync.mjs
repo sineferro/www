@@ -45,9 +45,9 @@ for (const { source, tree, texts, titles } of read.values()) {
   const before = pages.size;
   const add = (page, body) => pages.set(path.join(source.base, page), body);
   for (const api of apisOf(source)) {
-    const { spec, guide } = api;
+    const { spec } = api;
     const text = await readFile(path.join(tree, spec), 'utf8');
-    const document = apiDocument(JSON.parse(text), texts.get(guide), { ...source, api }, titles, read);
+    const document = apiDocument(JSON.parse(text), { ...source, api }, titles, read);
     add(`${slugOf(spec)}.json`, JSON.stringify(document));
     add(`${slugOf(spec)}.mdx`, apiPage(document, { ...source, api }));
   }
