@@ -19,6 +19,7 @@ export default {
       label: 'Guides',
       items: [
         'guides/attach',
+        'guides/bluefield',
         'guides/card-file',
         'guides/control',
         'guides/listed-device',

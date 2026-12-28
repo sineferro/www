@@ -5,10 +5,10 @@ description: The releases whose docs the site has
 runs:
   using: composite
   steps:
-    - uses: sineferro/tyto@5f1ced24737e01682e272e4ada3c32bb5abb0922 # v0.14.0
+    - uses: sineferro/tyto@645431aefb3387bb7be2b7f0193df288b9a8ee11 # v0.15.0
     - uses: sineferro/roost@38528affc69ebae72d40e447e87d1804e70e7d79 # v0.8.0
     - uses: sineferro/qemu-build@85bf9290c41f013cbfff449d55ceb9fe6a75e2e7 # 11.2.0-sineferro-3
-    - uses: sineferro/parliament@0a63f97da1e6d8fe2329f837ec6510bc158ab444 # v0.4.0
+    - uses: sineferro/parliament@cb4e7699afe1776cc22454d856603610fdabc66e # v0.5.0
     - uses: sineferro/flightpath@d0586885bc2dc882ba292267546ed9557b22033c # v0.2.0
     - uses: sineferro/owlet@0cc83be3bc2e9d069198dcf5f06c615afda59598 # v0.3.0
-    - uses: sineferro/cuckoo@e6370e79af93812d7831b062d5ad7ac31fb183d8 # v0.3.0
+    - uses: sineferro/cuckoo@bf85c5a1ca48979f7c0ef03a0b27621e2937ef20 # v0.4.0
