@@ -30,7 +30,7 @@ const Mark = { tyto: TytoMark, roost: RoostMark }[id] ?? (family ? ProjectMark :
       )
     }
     <div class:list={['actions', { lime: isPart(id) }]}>
-      {home && sections.includes('catalog') && <a href="#catalog">{words.button}</a>}
+      {home && sections.includes('catalog') && <a href="/belfry/docs/labs/">{words.button}</a>}
       {hero?.actions.map(({ text, link }) => <a href={link}>{text}</a>)}
     </div>
   </div>

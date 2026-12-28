@@ -32,7 +32,8 @@ it. The file has the form of an action only so that Dependabot reads it, and not
 Before its first release it has no line in `releases/action.yml`. Its docs are then in a build only where `LOCAL_DOCS` names it, and
 each of their pages says that it is not released.
 
-With the first release, give it that line. On its page the section "When it is released" becomes "Get started", with its command and
+With the first release, give it that line. A project that has no releases, as belfry, has no line there and
+`follows: 'main'` in its file: each build takes its docs as they are then, and the site is built each night. On its page the section "When it is released" becomes "Get started", with its command and
 without what is to come. The home page follows by itself. For belfry there is more: `catalog.begin` in `copy/home.json` is to lead to its
 labs, as is the button at the top of the home page (`src/components/Hero.astro`), and parliament's page says that belfry is not released.
 

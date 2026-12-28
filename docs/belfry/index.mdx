@@ -6,27 +6,33 @@ prev: false
 next: false
 head:
   - tag: title
-    content: 'belfry: simulated servers and labs, not released yet | Sine Ferro'
+    content: 'belfry: simulated servers and labs to test your tools on | Sine Ferro'
 hero:
-  tagline: 'Not released yet. Simulated machines that anyone can start, and labs in which real open source tools work on them, in containers on one computer.'
+  tagline: 'Simulated machines that anyone can start, and labs in which real open source tools work on them, in containers on one computer.'
+  actions:
+    - text: Read the docs
+      link: /belfry/docs/
+    - text: Source on GitHub
+      link: https://github.com/sineferro/belfry
 ---
 
 import ProjectDocs from '#components/ProjectDocs.astro';
 
 <div class="project">
 
-## When it is released
+## Get started
 
 <div>
 
-The machines, the labs and their docs will be public with the first release. You will then start with:
+You need Docker with Compose. This starts a simulated server:
 
 ```sh frame="none"
 git clone https://github.com/sineferro/belfry && cd belfry
 docker compose up -d --wait
 ```
 
-Until then, you can [test a tool against one of tyto's machines](/tyto/docs/guides/test-a-tool/).
+Its BMC answers over Redfish and IPMI. You can turn the server on, read its sensors and break it. Use it to try a tool or a script when
+you do not have the server. [The docs](/belfry/docs/) go on from here.
 
 </div>
 
@@ -34,12 +40,13 @@ Until then, you can [test a tool against one of tyto's machines](/tyto/docs/guid
 
 <div class="project">
 
-## Start a machine
+## Log in to a server with eight GPUs
 
 <div>
 
-One command will start a simulated server. Its BMC answers over Redfish and IPMI, and you can turn it on, read its sensors and
-break it. Use it to try a tool or a script when you do not have the server.
+The lab [gpu](/belfry/docs/labs/gpu/) boots Linux on a simulated server in the shape of an HGX H100. You log in and see eight GPUs. Then
+you overheat one, pull one out or take an NVLink down, and watch it from inside and from the BMC. The GPUs can be looked at, and compute
+nothing.
 
 </div>
 
@@ -55,7 +62,8 @@ A lab is one folder with one tool: the real one, as its own project publishes it
 [parliament](/parliament/) and [tyto](/tyto/) simulate the machines, their BMCs and their network, so you need no server.
 
 A test lets the tool do its work, such as installing the machines, and then checks the result. The lab's README says what the tool does
-when the hardware fails. So a lab also shows how to use the projects together.
+when the hardware fails. So a lab also shows how to use the projects together. There are labs with Ironic, MAAS, Tinkerbell, Warewulf,
+NVIDIA Infra Controller and Open MPI: [see all labs](/belfry/docs/labs/).
 
 </div>
 
@@ -67,8 +75,8 @@ when the hardware fails. So a lab also shows how to use the projects together.
 
 <div>
 
-belfry is a [roost](/roost/) that anyone may use. A machine in it is invented, or made from data that its owner has published
-under a license that allows it. belfry makes no claim about real hardware.
+belfry is a [roost](/roost/) that anyone may use. A machine in it is invented, or made from data that was published or
+shared under a license that allows it. belfry makes no claim about real hardware.
 
 </div>
 

@@ -104,6 +104,7 @@ test('a release leads to its own page, and a project without one to none', () =>
   const from = [{ repo: 'o/out', tag: 'v1' }, { repo: 'o/later', unreleased: true }];
   assert.deepEqual(releaseOf('out', from), { tag: 'v1', href: 'https://github.com/o/out/releases/tag/v1' });
   assert.deepEqual(['later', 'idea'].map((name) => releaseOf(name, from)), [undefined, undefined]);
+  assert.equal(releaseOf('open', [{ repo: 'o/open', tag: 'main' }]).href, 'https://github.com/o/open/tree/main');
 });
 
 test('the styles of the demos leave the marks alone, whose masks a fill would close', () => {

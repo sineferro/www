@@ -40,6 +40,12 @@ test('a project without a release is not released, and a release is of a project
   assert.throws(() => withReleases(sources, new Map([['o/three', pin]])), /o\/three is in releases/);
 });
 
+test('a project that follows a branch has its docs from there, and is no unreleased one', () => {
+  const [open] = withReleases([{ repo: 'o/open', follows: 'main' }], new Map());
+  assert.deepEqual([open.tag, open.commit, open.unreleased], ['main', 'refs/heads/main', undefined]);
+  assert.equal(readProjects().find(({ repo }) => repo === 'sineferro/belfry').tag, 'main');
+});
+
 test('the releases of the site itself can be read, and Dependabot looks where they are', () => {
   assert.equal(readProjects().find(({ repo }) => repo === 'sineferro/tyto').unreleased, undefined);
   assert.match(readFileSync('.github/dependabot.yml', 'utf8'), /directory: \/releases\n/);
