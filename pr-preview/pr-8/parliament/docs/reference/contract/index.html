@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>[Preview of pull request 8] What a layer keeps towards who drives it | Sine Ferro</title><link rel="canonical" href="https://www.sineferro.dev/pr-preview/pr-8/parliament/docs/reference/contract/"/><link rel="sitemap" href="/pr-preview/pr-8/sitemap-index.xml"/><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;983eb9a81fca4ce9b569d9465baa9abb&quot;}"></script><link rel="shortcut icon" href="/pr-preview/pr-8/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="What a layer keeps towards who drives it"/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.sineferro.dev/pr-preview/pr-8/parliament/docs/reference/contract/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:site_name" content="Sine Ferro"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:image" content="https://www.sineferro.dev/social.png"/><meta property="og:image:alt" content="Sine Ferro: Break the hardware you don’t have"/><meta name="robots" content="noindex"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-8/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-8/_astro/common.SImYH8R0.css"><script type="module" src="/pr-preview/pr-8/_astro/page.DAczVPFL.js"></script><style>
+  .not-live { position: fixed; z-index: 1000; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: center; text-align: center; padding: 0.875rem 1rem 0.5rem; background: repeating-linear-gradient(-45deg, #111 0 10px, #ffb000 10px 20px) top / 100% 6px no-repeat #ffb000; color: #111; font: 600 1rem/1.4 system-ui, sans-serif; }
+  .not-live a { color: inherit; }
+  html::after { content: ''; position: fixed; z-index: 999; inset: 0; border: 4px solid #ffb000; pointer-events: none; }
+  body { padding-bottom: 5rem; }</style></head><body data-astro-cid-g5ptsecz><aside class="not-live" aria-label="Preview"><span>Preview of pull request 8. This is not the live site.</span> <a href="https://www.sineferro.dev/">Go to the live site</a></aside><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-8/" class="site-title sl-flex" data-astro-cid-6rvad3va><img class="light:sl-hidden print:hidden" alt src="/pr-preview/pr-8/_astro/mark-dark.Cj_8xD_j.svg" width="50" height="39" data-astro-cid-6rvad3va><img class="dark:sl-hidden print:block" alt src="/pr-preview/pr-8/_astro/mark-light.CaurTnH-.svg" width="50" height="39" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Sine Ferro</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-8/_astro/Search.astro_astro_type_script_index_0_lang.C6bv1X-6.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-8/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0emp0in" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>About parliament</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/concepts/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Concepts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/security/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Security</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/getting-started/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Getting started</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/making-a-site/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Making a site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/your-own-rack/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Your own rack</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/operator/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Running a site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/scenarios/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Scenarios</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/fabric-report/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>What the network of a site is worth</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/routes-report/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>What the routes of a running fabric make of its cables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/lab/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A lab</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/lab-trays/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The trays of a lab</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/lab-site/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A lab of your own site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/lab-groups/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Groups</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/lab-provisioner/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Provisioners and the machines of a lab</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/guides/lab-kvm/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>KVM for the machines of a lab</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Command line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/reference/contract/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>What a layer keeps towards who drives it</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/reference/exit-codes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exit codes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/reference/glossary/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Glossary</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/reference/operator-api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Operator API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/reference/site-file/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The site file</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Design</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/design-decisions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Design decisions</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/architecture/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Architecture</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/implementation-notes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How it works, and why this way</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/stand-ins/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Stand-ins</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/bounds/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bounds</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-8/parliament/docs/development/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Development</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-8/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-is-in-you" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What is in you</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-is-true-now" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What is true now</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-changed-since" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What changed since</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#do-this-at-an-instant" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Do this at an instant</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#which-cable-do-i-pull" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Which cable do I pull</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#save-and-restore" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Save and restore</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#can-this-be-trusted" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Can this be trusted</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-a-layer-lacks" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What a layer lacks</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#flightpath" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>flightpath</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#cuckoo" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>cuckoo</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#no-part-of-it" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>No part of it</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#how-it-is-held" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>How it is held</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-is-not-kept-yet" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What is not kept yet</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-8/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-is-in-you" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What is in you</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-is-true-now" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What is true now</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-changed-since" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What changed since</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#do-this-at-an-instant" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Do this at an instant</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#which-cable-do-i-pull" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>Which cable do I pull</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#save-and-restore" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Save and restore</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#can-this-be-trusted" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Can this be trusted</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-a-layer-lacks" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What a layer lacks</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#flightpath" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>flightpath</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#cuckoo" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>cuckoo</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#no-part-of-it" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>No part of it</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#how-it-is-held" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>How it is held</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-is-not-kept-yet" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What is not kept yet</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-8/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><nav aria-label="Breadcrumbs" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-8/" data-astro-cid-vx4iavld>Sine Ferro</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-8/parliament/" data-astro-cid-vx4iavld>parliament</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-8/parliament/docs/" data-astro-cid-vx4iavld>Docs</a></li><li data-astro-cid-vx4iavld>Reference</li><li aria-current="page" data-astro-cid-vx4iavld>What a layer keeps towards who drives it</li></ol></nav><h1 id="_top" data-astro-cid-bebwqqxs>What a layer keeps towards who drives it</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>A layer is a program that holds the truth about one piece of a simulated world and lets somebody drive it. A test, a person or
+another program may be the driver. Three programs keep this contract, each with one operator API:</p>
+<ul>
+<li><a href="https://github.com/sineferro/tyto">tyto</a>, one enclosure. Its calls are below <code dir="auto">/admin/v1/</code>.</li>
+<li>parliament, a site of enclosures, and <a href="#flightpath">flightpath</a>, the networks between them. Their calls are below <code dir="auto">/v0/</code>.</li>
+</ul>
+<p><a href="#cuckoo">cuckoo</a>, a network card, has an operator API too, and keeps a part of this page.</p>
+<p><strong>tyto’s words are the grammar.</strong> If two of them have the same thing, both have the same call for it, with the same members and
+the same fixed words. So a driver of one finds its way in another. What is on this page holds for each. Where parliament differs
+it says so.</p>
+<p><strong>The rules under it.</strong> A fact has one owner. Others ask it, or hold a copy that may be stale. Causes go down, and observations go
+up. A layer knows the one below it, and never the one above, nor who asks.</p>
+<p><strong>A length of time</strong> is a text with units, as <code dir="auto">20ms</code>, <code dir="auto">30s</code> or <code dir="auto">1m30s</code>, in what is asked, in what is answered and in files. It is
+ASCII, so a microsecond is <code dir="auto">us</code>.</p>
+<p><strong>An instant</strong> is in RFC 3339 with its offset from UTC, and each layer gives it in UTC, with as many decimals of a second as it
+has. So compare instants, and never their texts. What a BMC’s clock shows has the offset that the BMC gives it.</p>
+<p><strong>Spelling.</strong> Members are in camelCase, and fixed words in lower case with dashes. No call has a second name, and an act has no
+<code dir="auto">at</code> of its own: <code dir="auto">schedule/add</code> is the one way to have it done later.</p>
+<p><strong>Words.</strong> A <em>run</em> is one start of the program, until it ends. A <em>driver</em> is whoever calls the layer’s operator API and has its
+token. A <em>change</em> is one thing that happened, with a number. An act is <code dir="auto">POST</code> to a noun and a verb, and its name is that path with
+dashes for slashes.</p>
+<p>In answers a word has one meaning wherever it is:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">act</code>, <code dir="auto">id</code>, <code dir="auto">actId</code></td>
+<td>An act’s name, the number that it was given in a schedule, and that number in a change</td>
+</tr>
+<tr>
+<td><code dir="auto">reason</code></td>
+<td>A fixed word for why something was refused, failed or cannot be read</td>
+</tr>
+<tr>
+<td><code dir="auto">cause</code></td>
+<td>A fixed word for what is behind that: why a node did not start, or one of the causes in the <code dir="auto">why</code> of a link</td>
+</tr>
+<tr>
+<td><code dir="auto">why</code></td>
+<td>A list, of all that keeps something from being as it should: a run valid, a link up</td>
+</tr>
+<tr>
+<td><code dir="auto">error</code></td>
+<td>A text for people, which may be another in the next release</td>
+</tr>
+<tr>
+<td><code dir="auto">at</code>, <code dir="auto">due</code>, <code dir="auto">now</code></td>
+<td>When it was, when it is to be, and the layer’s time as it answered</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is true now</td>
+<td><code dir="auto">status</code>, <code dir="auto">clock</code>. The state of tyto’s machine is <code dir="auto">machine</code></td>
+</tr>
+<tr>
+<td>What it is made of</td>
+<td><code dir="auto">site</code>, in parliament alone: what hangs on what, with the facts and the number of one moment</td>
+</tr>
+<tr>
+<td>What hangs on what, along any way through it</td>
+<td><code dir="auto">graphql</code>, in parliament alone: a question in GraphQL, which only reads. The number of its moment is in <code dir="auto">extensions</code></td>
+</tr>
+<tr>
+<td>What the BMCs’ clocks show</td>
+<td><code dir="auto">controller/clocks</code>. tyto gives a list. parliament gives <code dir="auto">clocks</code>, each with its <code dir="auto">enclosure</code> and how far it is <code dir="auto">ahead</code>, beside its <code dir="auto">now</code></td>
+</tr>
+<tr>
+<td>Can this be trusted</td>
+<td><code dir="auto">status</code>: <code dir="auto">runValidity</code> in tyto, and else <code dir="auto">valid</code>, <code dir="auto">why</code> and <code dir="auto">standIns</code>, with <code dir="auto">accept</code></td>
+</tr>
+<tr>
+<td>What changed since</td>
+<td><code dir="auto">changes?after=</code>, answered with <code dir="auto">changes</code>, <code dir="auto">seq</code> and <code dir="auto">whole</code>. In tyto it is <code dir="auto">machine/changes</code></td>
+</tr>
+<tr>
+<td>Do this</td>
+<td>The act by itself: now</td>
+</tr>
+<tr>
+<td>Do this at an instant</td>
+<td><code dir="auto">schedule/add</code> with <code dir="auto">act</code>, <code dir="auto">body</code> and <code dir="auto">at</code> or <code dir="auto">after</code>. <code dir="auto">schedule</code> and <code dir="auto">schedule/clear</code></td>
+</tr>
+<tr>
+<td>Save and restore</td>
+<td><code dir="auto">snapshot</code>, <code dir="auto">restore</code></td>
+</tr>
+<tr>
+<td>Refused</td>
+<td><code dir="auto">{"reason": "fixed-word"}</code></td>
+</tr>
+<tr>
+<td>What there is</td>
+<td><code dir="auto">openapi.json</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-is-in-you">What is in you</h2><a class="sl-anchor-link" href="#what-is-in-you"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What is in you”</span></a></div>
+<p>A layer names each thing that can be watched, and its state and its changes have the same names. They stay for the length of a
+run, unless a driver moves the layer to something else.</p>
+<p><em>They differ:</em> tyto’s names are the keys that roost has for a machine, as <code dir="auto">host.power</code>, and the act <code dir="auto">level</code> may bring others.
+parliament’s are those of the site file. A key of an enclosure’s own goes through it unread, as the <code dir="auto">enclosure</code> and <code dir="auto">key</code> of an
+event, and <code dir="auto">operator/READ</code> asks the node for more.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-is-true-now">What is true now</h2><a class="sl-anchor-link" href="#what-is-true-now"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What is true now”</span></a></div>
+<p>One read gives the whole state, the layer’s now, and the number of the last change that is in it. The state and the number are of
+one moment, so reading on from that number misses nothing. It is the truth of the layer, whatever a view as Redfish shows of it.
+What the layer cannot read it says it cannot read, and gives no value.</p>
+<p>Each layer has one clock and dates everything by it. It never goes back within a run. It may be made faster or slower, or stand,
+unless something in it cannot. The driver of a site sets its scale, and parliament that of its nodes.</p>
+<p><em>They differ:</em> parliament holds a copy of what is in its enclosures, which is about 0.1 s old. It has a shared fact up to <code dir="auto">lead</code>
+before its instant, so for that long the status is ahead of its <code dir="auto">now</code>. tyto is never ahead. tyto’s clock can jump by
+<code dir="auto">clock/advance</code>, and a site’s cannot.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-changed-since">What changed since</h2><a class="sl-anchor-link" href="#what-changed-since"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What changed since”</span></a></div>
+<p>Changes are numbered upwards. A driver asks for what came after a number, and gets it in the order of the numbers, with the number
+to go on from. Where any of it is no longer kept, or the number is past the last, the answer has <code dir="auto">whole: false</code>, and the state is
+to be read again. No change is left out in silence.</p>
+<p>An act that changes nothing gets no number, and is not told: a feed is turned off that is off already. A restore leaves no gap.
+What it changed is told like anything else, by numbers that go on.</p>
+<p>A new run counts anew, and a number means nothing in another, whatever <code dir="auto">whole</code> says. In parliament the status and the changes have
+the <code dir="auto">run</code>. In tyto the numbers begin anew with each <code dir="auto">life</code> of the machine too.</p>
+<p><em>They differ:</em> parliament’s changes are in the order in which it learnt of them, so <code dir="auto">at</code> may go back, but never for one fact.
+For a number past the last, both say <code dir="auto">whole: false</code>, and <code dir="auto">seq</code> is the last number in parliament and the one that was sent in
+tyto. tyto takes <code dir="auto">after</code> alone, answers at once and gives all that it has. parliament and flightpath take two more: <code dir="auto">max</code>, how
+many to give, which is 1000 where it is left out and 10000 at most, and <code dir="auto">wait</code>, how long to wait for a change if there is none,
+up to <code dir="auto">1m</code>. So ask again until an answer has none.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="do-this-at-an-instant">Do this at an instant</h2><a class="sl-anchor-link" href="#do-this-at-an-instant"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Do this at an instant”</span></a></div>
+<p>An act names what it changes, and is done now or at one instant of the layer’s clock. What is due while the clock stands waits. It
+has one of three ends:</p>
+<table>
+<thead>
+<tr>
+<th>End</th>
+<th>How a driver tells</th>
+<th>What is so then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Done</td>
+<td>It is answered as done, or told so later</td>
+<td>The state has it. A button was pressed, whatever came of that</td>
+</tr>
+<tr>
+<td>Refused</td>
+<td>A status in the 400s, or a word where it is told later</td>
+<td>Nothing changed</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>No answer, a status in the 500s, or <code dir="auto">no-answer</code> or <code dir="auto">missed</code></td>
+<td>It may have been done. Read the state</td>
+</tr>
+</tbody>
+</table>
+<p>The word of a refusal is fixed and never quotes what was sent. The same mistake has the same word and the same status at every
+layer:</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Status</th>
+<th>The mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">bad-body</code></td>
+<td>400</td>
+<td>A body, a query or a value in them is not as the call takes it</td>
+</tr>
+<tr>
+<td><code dir="auto">invalid</code></td>
+<td>400</td>
+<td>There is nothing of that name</td>
+</tr>
+<tr>
+<td><code dir="auto">no-act</code></td>
+<td>400</td>
+<td>There is no such act, it is none that can wait, or a node that is to do it does not have it</td>
+</tr>
+<tr>
+<td><code dir="auto">no-entry</code></td>
+<td>400</td>
+<td>No act was given that number</td>
+</tr>
+<tr>
+<td><code dir="auto">not-pending</code></td>
+<td>409</td>
+<td>The act is under way, was done, failed or was taken back</td>
+</tr>
+<tr>
+<td><code dir="auto">conflict</code></td>
+<td>409</td>
+<td>What is there refuses, as a port with a plug that cannot make room</td>
+</tr>
+<tr>
+<td><code dir="auto">not-snapshot</code></td>
+<td>400</td>
+<td>The file is broken, or no snapshot</td>
+</tr>
+</tbody>
+</table>
+<p>A name that tyto has a list of has a word of its own there, as <code dir="auto">no-controller</code>. These words tyto does not have:</p>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">past</code></td>
+<td>tyto does an act at once whose instant has passed</td>
+</tr>
+<tr>
+<td><code dir="auto">other-version</code>, <code dir="auto">other-site</code>, <code dir="auto">other-name</code>, <code dir="auto">other-accounts</code>, <code dir="auto">other-roost</code>, <code dir="auto">other-networks</code></td>
+<td>In tyto that is <code dir="auto">not-snapshot</code>. The file is sound, and the word says what it wants: <code dir="auto">other-version</code> is of a later release</td>
+</tr>
+<tr>
+<td><code dir="auto">exists</code>, <code dir="auto">no-file</code></td>
+<td>tyto gives a snapshot as an answer, and writes and reads no file. <code dir="auto">no-file</code> is 404: none can be read at that path, or made</td>
+</tr>
+<tr>
+<td><code dir="auto">other-run</code>, <code dir="auto">site-holds</code>, <code dir="auto">held-by-another</code>, <code dir="auto">not-joined</code>, <code dir="auto">not-exited</code>, <code dir="auto">no-snapshot</code>, <code dir="auto">not-restored</code>, <code dir="auto">act-scheduled</code>, <code dir="auto">half-restored</code>, <code dir="auto">site-stands</code></td>
+<td>They are of a run that is accepted, and of what lies between a site and its nodes</td>
+</tr>
+<tr>
+<td><code dir="auto">scale-refused</code></td>
+<td>tyto says why its own clock cannot be moved, as <code dir="auto">host-vm-clock</code>. A site has that word for each node that refuses, in <code dir="auto">enclosures</code></td>
+</tr>
+<tr>
+<td><code dir="auto">network-down</code>, <code dir="auto">not-ended</code>, <code dir="auto">no-fault</code>, <code dir="auto">no-manager</code>, <code dir="auto">no-partition</code>, <code dir="auto">no-switch</code>, <code dir="auto">no-api</code>, <code dir="auto">no-limit</code></td>
+<td>They say what a network is or has, and tyto has none</td>
+</tr>
+<tr>
+<td><code dir="auto">graphql-off</code>, <code dir="auto">bad-question</code>, <code dir="auto">too-deep</code>, <code dir="auto">too-much</code></td>
+<td>They are of a question in GraphQL, which tyto takes none of. <code dir="auto">graphql-off</code> is 404</td>
+</tr>
+<tr>
+<td><code dir="auto">no-route</code>, <code dir="auto">no-method</code>, <code dir="auto">too-large</code>, <code dir="auto">not-written</code>, <code dir="auto">no-answer</code>, <code dir="auto">not-started</code>, <code dir="auto">too-big</code>, <code dir="auto">stopping</code>, <code dir="auto">internal-error</code>, <code dir="auto">broken-answer</code></td>
+<td>tyto answers those statuses without a body. <code dir="auto">internal-error</code> is a fault of the program, and <code dir="auto">broken-answer</code> one after the act was done. <code dir="auto">too-large</code> is what was sent, and <code dir="auto">too-big</code> what a node answered</td>
+</tr>
+</tbody>
+</table>
+<p>One word is another mistake in each: <code dir="auto">too-late</code> is 400 in tyto, for an act over 720 hours ahead, which parliament takes, and 408
+in cuckoo, for a body that takes too long to come, which parliament and flightpath refuse as <code dir="auto">bad-body</code>.</p>
+<p><strong>A repeat</strong> is safe where the act says what shall be so: a feed that is off, a cable that is out, a network or a node that has
+started. <code dir="auto">networks/start</code> and <code dir="auto">enclosures/start</code> do nothing to one that is up, and none starts anew what runs. It is not where the
+act adds or toggles, as a button does, nor for <code dir="auto">networks/period</code>, which begins to measure anew each time. After an unknown end
+read first.</p>
+<p><strong>A later act</strong> has a number from the answer of <code dir="auto">schedule/add</code>. By that number the driver finds out how the act ended, or takes
+it back before, by <code dir="auto">schedule/clear</code>. An act with a wrong name or body is refused when it is added. To take back an act that was
+done or taken back already is refused by another word than to take back one that never was.</p>
+<p><em>They differ:</em></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>tyto</th>
+<th>parliament</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An instant that has passed</td>
+<td>Done now</td>
+<td>Refused, <code dir="auto">past</code></td>
+</tr>
+<tr>
+<td>Two acts of one instant</td>
+<td>In the order given</td>
+<td>In no order. Give the second after the answer to the first</td>
+</tr>
+<tr>
+<td>The end of a later act</td>
+<td>Its entry in <code dir="auto">schedule</code>: <code dir="auto">fired</code> or <code dir="auto">failed</code></td>
+<td>It stays in <code dir="auto">schedule</code> until it is over, and leaves no entry. The changes have its number as <code dir="auto">actId</code>: read them once it is gone. If there is none, it changed nothing</td>
+</tr>
+<tr>
+<td>An instant far ahead</td>
+<td>Refused over 720 hours, <code dir="auto">too-late</code></td>
+<td>Taken</td>
+</tr>
+<tr>
+<td>What can wait</td>
+<td>Every act of the machine</td>
+<td>The acts on facts, on networks and of the nodes</td>
+</tr>
+<tr>
+<td>A node below refused the act</td>
+<td>There is none below</td>
+<td>200, with <code dir="auto">done</code> for each enclosure. If any of them does not have the act, it is 400 <code dir="auto">no-act</code> for all, and none does it. For a shared fact there is a change, <code dir="auto">refused</code> or <code dir="auto">missed</code></td>
+</tr>
+</tbody>
+</table>
+<p>What a layer holds itself it does not let be changed below it. parliament refuses such an act as <code dir="auto">site-holds</code>, and names the call
+to use. What one enclosure holds at another, as a server the reset of what sits in it, or a card the serial number and the part
+number that its server shows, no call of the site changes: such an act is <code dir="auto">held-by-another</code>, and <code dir="auto">heldBy</code> names the one that holds
+it. What is changed behind its back is put right, and told as <code dir="auto">reasserted</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="which-cable-do-i-pull">Which cable do I pull</h3><a class="sl-anchor-link" href="#which-cable-do-i-pull"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Which cable do I pull”</span></a></div>
+<p>There are three calls for it, and each is a fact of its own. None undoes another, so a link is up only where all of them are, and
+each is ended by the call that made it.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Of whom</th>
+<th>What is so then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">facts/path</code></td>
+<td>parliament, or flightpath by itself</td>
+<td>The cable between two ends is out. Both ends lose their link. Take this one wherever the site or the network has the cable</td>
+</tr>
+<tr>
+<td><code dir="auto">machine/cable</code></td>
+<td>tyto, or parliament’s <code dir="auto">operator/machine-cable</code></td>
+<td>The cable is out of one port of one machine, and nobody else hears of it. It is for a port that the site has no cable for: for any other parliament refuses it as <code dir="auto">site-holds</code>, with the call to use</td>
+</tr>
+<tr>
+<td><code dir="auto">port/down</code></td>
+<td>cuckoo</td>
+<td>The card itself has its port down, though the cable is in. It is for a card that is broken, and no layer above is told</td>
+</tr>
+</tbody>
+</table>
+<p>To have a cable lose frames or be slow is <code dir="auto">facts/link</code>, and to have the card do it <code dir="auto">port/lose-frames</code> and <code dir="auto">port/delay-frames</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="save-and-restore">Save and restore</h2><a class="sl-anchor-link" href="#save-and-restore"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Save and restore”</span></a></div>
+<p>A snapshot is the durable state of all that the layer owns, at one instant, or there is none. It holds secrets. A restore makes
+that the state, in the same run or in another that serves the same thing. The clock goes on from where it is, and what was pending
+in the state goes on with the time that it had left. The answer of parliament and of flightpath has the instant as <code dir="auto">at</code>, and the
+newest change then as <code dir="auto">seq</code>. In parliament a later one is in the snapshot too if it is of <code dir="auto">at</code> or before. A snapshot that is
+broken, or of something else, is refused, and nothing changed.</p>
+<p><em>They differ:</em> acts that wait are in a snapshot of parliament and not in one of tyto. A restore of a site may reach only some of
+its nodes. It is <code dir="auto">half-restored</code> then, and takes nothing but another restore. What a snapshot lacks is in the <a href="/pr-preview/pr-8/parliament/docs/guides/operator/#snapshots">guide of
+parliament</a> and in that of tyto.</p>
+<p><strong>The next run</strong>, however the last one ended, goes on from the facts of that in parliament and in flightpath, where it is given
+the same <code dir="auto">--dir</code>, and begins anew with <code dir="auto">--fresh</code>. Why the last run was not valid goes on too, and <code dir="auto">why</code> has what was lost until a
+driver accepts it: <code dir="auto">new-run</code> for what was simulated and began anew, <code dir="auto">dropped</code> for acts that waited, and <code dir="auto">cut-short</code> after a kill.
+The changes tell of it, after one that says <code dir="auto">resumed</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="can-this-be-trusted">Can this be trusted</h2><a class="sl-anchor-link" href="#can-this-be-trusted"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Can this be trusted”</span></a></div>
+<p>A layer says by itself, in fixed words, each reason for which a result of the run means less than it seems, and hides none to look
+better. There are two kinds:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>tyto</th>
+<th>parliament</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assumed of the real one, and no fault</td>
+<td><code dir="auto">source</code>, <code dir="auto">unvalidated</code>, <code dir="auto">uncalibrated</code>, <code dir="auto">divergences</code></td>
+<td><code dir="auto">standIns</code></td>
+</tr>
+<tr>
+<td>Went wrong in this run</td>
+<td><code dir="auto">failures</code>, <code dir="auto">scheduleFailed</code>, <code dir="auto">solCharactersLost</code></td>
+<td><code dir="auto">why</code>, and <code dir="auto">valid</code> is false</td>
+</tr>
+</tbody>
+</table>
+<p>What went wrong in a node is in parliament’s verdict too, as <a href="/pr-preview/pr-8/parliament/docs/guides/operator/#what-went-wrong-in-a-node"><code dir="auto">node-failed</code></a> with
+the enclosure.</p>
+<p>parliament gives a verdict, and tyto a list that its reader judges. The driver may <code dir="auto">accept</code> what is a matter of the state, by the
+<code dir="auto">run</code> and <code dir="auto">seq</code> of the status that it read, so that nothing newer is accepted unseen. What went wrong with time, as <code dir="auto">late</code>, stays
+until the run ends or a restore replaces it. No layer accepts for itself. What a driver did on purpose is no reason against a run,
+nor is an act of its own that was refused: it was told so.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-a-layer-lacks">What a layer lacks</h2><a class="sl-anchor-link" href="#what-a-layer-lacks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What a layer lacks”</span></a></div>
+<p>A layer that cannot do something says so when it is asked, by a fixed word or by not having the route, and never answers as if it
+had been done. Its <code dir="auto">openapi.json</code> has the calls that it has. A lack goes up: one node that cannot stand still makes a site that
+cannot, and parliament says which one it was.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="flightpath">flightpath</h2><a class="sl-anchor-link" href="#flightpath"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “flightpath”</span></a></div>
+<p><a href="https://github.com/sineferro/flightpath">flightpath</a> runs networks, in one of two ways:</p>
+<ul>
+<li><a href="/pr-preview/pr-8/parliament/docs/guides/operator/#networks-inside">Inside parliament</a>. Its networks are parliament’s then: their phases, faults and
+failures are in the state, the changes, the acts and the snapshots above.</li>
+<li>By itself, as <code dir="auto">flightpath serve</code> or the command of one network. It is a layer then: it owns the cables and the power of its
+networks, and keeps this contract with the same twelve tests, which <a href="/pr-preview/pr-8/flightpath/docs/reference/contract/">its own
+page</a> has too. Its calls are parliament’s too,
+with the same names, bodies and words, and a test here holds the two API documents together. A driver of
+cables, power and faults works with both.</li>
+</ul>
+<p>A driver of both passes over members of an answer that it does not know. The API document says of each member that parliament
+always sends and flightpath does not. These things they do differently:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>parliament</th>
+<th>flightpath by itself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A plug is moved to a port that is taken</td>
+<td>The two are swapped, and that takes 2 s</td>
+<td>Refused, <code dir="auto">conflict</code></td>
+</tr>
+<tr>
+<td>A restore was only half done</td>
+<td>It takes nothing but another restore</td>
+<td>It goes on, and that can be accepted</td>
+</tr>
+<tr>
+<td>A restore while a network is not up</td>
+<td>It gets its faults once it is up</td>
+<td>Refused, <code dir="auto">network-down</code>, if the snapshot has faults of it</td>
+</tr>
+<tr>
+<td>A snapshot of something else</td>
+<td><code dir="auto">other-site</code> for another site file, and words of its own for another name, accounts, roost or networks</td>
+<td><code dir="auto">other-site</code> for other networks or cables</td>
+</tr>
+<tr>
+<td>The change <code dir="auto">new-run</code></td>
+<td>Its <code dir="auto">enclosure</code> is the one whose node is another</td>
+<td>Its <code dir="auto">key</code> is the network, as each begins anew</td>
+</tr>
+<tr>
+<td>The change <code dir="auto">refused</code></td>
+<td>A node would not do what the site told it, which is a doubt until the run ends</td>
+<td>A later act on a cable or a feed came to nothing, which is no doubt</td>
+</tr>
+<tr>
+<td>A network that failed</td>
+<td>Starts again after the time that its file gives as <code dir="auto">restart</code>, or by <code dir="auto">networks/start</code></td>
+<td>Stays so until it is started</td>
+</tr>
+<tr>
+<td>A network does not confirm an act</td>
+<td>The act is done, and the network follows later</td>
+<td>After 10 s the answer is <code dir="auto">no-answer</code>, and the act may have been done</td>
+</tr>
+<tr>
+<td>The scale of time</td>
+<td><code dir="auto">clock/scale</code></td>
+<td>Is 1, and there is no such call</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="cuckoo">cuckoo</h2><a class="sl-anchor-link" href="#cuckoo"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “cuckoo”</span></a></div>
+<p><a href="https://github.com/sineferro/cuckoo">cuckoo</a> simulates one network card of a virtual machine. <code dir="auto">cuckoo serve --listen unix:PATH</code>
+gives the card an operator API, whose calls are below <code dir="auto">/v0/</code>. It has the same grammar:</p>
+<ul>
+<li><code dir="auto">status</code> says what is so now, an act is <code dir="auto">POST</code> to a noun and a verb, a refusal is a fixed word, and <code dir="auto">openapi.json</code> has the
+calls.</li>
+<li>It has no changes, no acts at an instant, no clock, no verdict and no snapshot of its own. The card is a part of one machine,
+and QEMU saves the card with the machine.</li>
+<li>It has two statuses that the others do not: 422 <code dir="auto">unsupported</code>, where the body is right and this card cannot do it, and 408
+<code dir="auto">too-late</code>, where the body did not come within 5 s. A refusal has a text for people too, as <code dir="auto">detail</code>.</li>
+<li>It is at a Unix socket, which only its user and root can open. So it asks for no token.</li>
+</ul>
+<p>Parliament and tyto never call it. Who wants to break a card asks the card itself: <a href="/pr-preview/pr-8/cuckoo/docs/guides/control/">its
+guide</a> has the acts.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="no-part-of-it">No part of it</h2><a class="sl-anchor-link" href="#no-part-of-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “No part of it”</span></a></div>
+<ul>
+<li><strong>Views</strong>: Redfish, IPMI and all else that a tool under test speaks. Vendors define them, and they may be stale or wrong, as
+real ones are.</li>
+<li><strong>What a layer does inside</strong>, how it is started, its token, its files and its logs.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-it-is-held">How it is held</h2><a class="sl-anchor-link" href="#how-it-is-held"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How it is held”</span></a></div>
+<p>Parliament and flightpath each have these twelve tests under these names, as <code dir="auto">TestDriven</code>, and they speak to the operator API as a
+driver does. parliament’s are in <code dir="auto">internal/serve</code>, and they run on real nodes too. tyto’s tests are its own, and none has these
+names.</p>
+<ol>
+<li><strong><code dir="auto">state and changes are one</code></strong> The changes after a state, laid over it, give the state as it is read again.</li>
+<li><strong><code dir="auto">a lost change is told</code></strong> A number whose changes are not kept, or that is past the last, gives <code dir="auto">whole: false</code>.</li>
+<li><strong><code dir="auto">a new run is seen</code></strong> However the layer is started again, one answer tells a driver with an old number that it is another
+run.</li>
+<li><strong><code dir="auto">a repeat changes nothing</code></strong> An act that asks for what is so is done, and no change is told.</li>
+<li><strong><code dir="auto">at its instant</code></strong> Acts that wait, given in any order, are each done at their own instant and in the order of these.</li>
+<li><strong><code dir="auto">refused is unchanged</code></strong> A wrong name, value or shape gets a fixed word that quotes nothing, and the state is as before.</li>
+<li><strong><code dir="auto">a later act has an end</code></strong> By the number that it was given, a driver finds that a later act was done, or refused and why.</li>
+<li><strong><code dir="auto">taken back or too late</code></strong> An act that is taken back is never done. One that was done is refused, and not as one that never
+was.</li>
+<li><strong><code dir="auto">a snapshot is an instant</code></strong> After a restore, in this run or a new one, the state and the time left are as saved, now did not
+go back, and the changes tell of all of it.</li>
+<li><strong><code dir="auto">a bad snapshot changes nothing</code></strong> One that is broken and one of something else are refused, and the state is as before.</li>
+<li><strong><code dir="auto">what went wrong is told</code></strong> What nobody asked for is listed, in the layer or below it, and does not go away by itself where
+it cannot be made good.</li>
+<li><strong><code dir="auto">a lack is said</code></strong> What the layer does not have is refused by a fixed word or is no route, and nothing changed.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-is-not-kept-yet">What is not kept yet</h2><a class="sl-anchor-link" href="#what-is-not-kept-yet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What is not kept yet”</span></a></div>
+<ul>
+<li>A tyto that is given the same <code dir="auto">--seed</code> again cannot be told from its last run. So give an attached node none.</li>
+<li>tyto does not say which members of <code dir="auto">runValidity</code> went wrong, nor when. parliament knows the three above by name, and passes over
+any that is new.</li>
+<li>A snapshot of a site is a file on parliament’s own computer. A driver elsewhere can neither fetch it nor give it.</li>
+<li><code dir="auto">powered</code> of an enclosure, and <code dir="auto">failures</code> of a network that fails again for the same reason, are in the status and no change
+tells of them.</li>
+<li>What is drawn from a feed or a bus, and by whom, and why a link is down that stays so, are in the status and the <code dir="auto">site</code>, and no
+change tells of them.</li>
+<li>Nothing follows from a feed or a bus from which more is drawn than it can give. It is told of as <code dir="auto">over</code>, and that is all.</li>
+<li>No layer lets a driver mark an act, so that one given twice counts once.</li>
+</ul>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/parliament/blob/main/docs/reference/contract.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/pr-preview/pr-8/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of parliament, licensed under <a rel="license" href="https://github.com/sineferro/parliament/blob/v0.4.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>
