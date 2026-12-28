@@ -3,6 +3,7 @@ export const labels: Record<string, string> = {
   hero: 'Top of the page',
   title: 'Heading',
   button: 'Button',
+  lab: 'Second button',
   // a scenario
   rehearse: 'Scenario: Rehearse a deploy',
   bmc: 'Scenario: Break a BMC',
