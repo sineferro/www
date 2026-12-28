@@ -615,7 +615,7 @@ written.</li>
 <li><strong>You cannot turn a machine on in the same second in which you forced it off.</strong> Its BMC answers 500. Try again a second later.</li>
 <li><strong>Without <code dir="auto">ethernet: true</code> the machines have no cables.</strong> One bridge joins them all.</li>
 <li><strong>Every machine has a second network card, and no cable leads to it.</strong> An installer may wait for it, for about two minutes at
-each start. <a href="https://github.com/sineferro/belfry/tree/main/labs/ironic#tricks">The lab for Ironic</a> in belfry shows how to end
+each start. <a href="/belfry/docs/labs/ironic/#tricks">The lab for Ironic</a> in belfry shows how to end
 that. A machine has a card for each EthernetInterface of its platform, so in <a href="/parliament/docs/guides/lab-site/">a site of your own</a> a platform with
 one gives it one card. Nobody has tried that yet.</li>
 <li>The switches have no VLANs, LACP or MLAG, and you cannot log in to them. Their BMCs show the power and not the ports.</li>
