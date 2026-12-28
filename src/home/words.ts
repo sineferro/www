@@ -40,7 +40,7 @@ const { rehearse, bmc, firmware: updates, runbook, cabling, find } = home.scenar
 
 export const { hero, engine, search } = home;
 export const deck = home.labels;
-export const states: Record<State, string> = deck.states;
+export const states: Record<State | 'rolling', string> = deck.states;
 
 type Words = Pick<Scenario, 'tab' | 'short' | 'ask' | 'today' | 'link'> & { from: string; beats: Record<string, Pick<Beat, 'act' | 'say' | 'note'>> };
 type Rest = Pick<Scenario, 'id' | 'rest' | 'uses' | 'last' | 'half' | 'labels'> & {

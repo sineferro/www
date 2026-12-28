@@ -7,7 +7,7 @@ const { name } = Astro.props;
 const release = releaseOf(name);
 ---
 
-{release ? <><b>{states.released}</b> <a href={release.href}>{release.tag}</a></> : states[stateOf(name)]}
+{release ? <><b>{release.tag === 'main' ? states.rolling : states.released}</b> <a href={release.href}>{release.tag}</a></> : states[stateOf(name)]}
 
 <style>
   b {

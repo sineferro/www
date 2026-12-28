@@ -14,8 +14,9 @@ import { local, site } from '../lib/site.mjs';
 const sources = site.projects.filter((source) => hasDocs(source, local));
 if (site.alone && sources.length === 0) throw new Error(`${site.title} is not released yet: name its checkout in LOCAL_DOCS`);
 
-async function fetchTree({ repo, commit }) {
-  const dir = path.resolve('.cache', `${repo.replace('/', '-')}-${commit}`);
+async function fetchTree({ repo, commit, follows }) {
+  const dir = path.resolve('.cache', `${repo.replace('/', '-')}-${follows ?? commit}`);
+  if (follows) await rm(dir, { recursive: true, force: true });
   if (existsSync(dir)) return dir;
   const res = await fetch(`https://codeload.github.com/${repo}/tar.gz/${commit}`);
   if (!res.ok) throw new Error(`${repo} at ${commit}: HTTP ${res.status}`);

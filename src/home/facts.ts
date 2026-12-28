@@ -11,7 +11,8 @@ interface Source {
   tag?: string;
 }
 
-// What is still in development has no file in projects/, and what is not released has none in releases/action.yml.
+// What is still in development has no file in projects/, and what is not released has none in releases/action.yml
+// and follows no branch.
 export function stateOf(name: string, from: Source[] = sources): State {
   const source = from.find(({ repo }) => repo.split('/')[1] === name);
   if (!source) return 'developing';
@@ -24,10 +25,10 @@ export const released = (name: string, from?: Source[]) => stateOf(name, from) =
 // A part goes with the programs, as owlet does. Its mark has colours of its own.
 export const isPart = (name: string) => name in catalog.beside;
 
-// The release whose docs are here, and its page.
+// The release whose docs are here, and its page. A project without releases is here at its main.
 export function releaseOf(name: string, from: Source[] = sources): { tag: string; href: string } | undefined {
   const { repo, tag } = from.find(({ repo }) => repo.split('/')[1] === name) ?? {};
-  return tag ? { tag, href: `https://github.com/${repo}/releases/tag/${tag}` } : undefined;
+  return tag ? { tag, href: `https://github.com/${repo}/${tag === 'main' ? 'tree' : 'releases/tag'}/${tag}` } : undefined;
 }
 
 export const tagOf = (name: string, from: Source[] = sources) => from.find(({ repo }) => repo.split('/')[1] === name)?.tag;

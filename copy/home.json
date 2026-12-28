@@ -2,7 +2,7 @@
   "hero": {
     "title": "Break the hardware you don’t have",
     "text": "*Sine ferro* is Latin for *without iron*: these open source tools stand in for the hardware, on a laptop or in CI. Test server, rack and network tools without the servers, racks or network.",
-    "button": "See the projects"
+    "button": "Run a lab"
   },
   "scenarios": {},
   "dial": {
@@ -182,7 +182,7 @@
       "qemu-build": "The QEMU that tyto boots virtual machines with: a pinned, verified build with patches.",
       "belfry": "Simulated machines that anyone can start, and labs in which real open source tools work on them."
     },
-    "begin": "No hardware needed: [test a tool against a simulated machine](/tyto/docs/guides/test-a-tool/), or [make your first roost](/roost/docs/guides/first-roost/)."
+    "begin": "No hardware needed: [run a lab](/belfry/docs/labs/), [test a tool against a simulated machine](/tyto/docs/guides/test-a-tool/), or [make your first roost](/roost/docs/guides/first-roost/)."
   },
   "labels": {
     "tabs": "Scenarios",
@@ -198,6 +198,7 @@
     "developing": "(in development)",
     "states": {
       "released": "Released",
+      "rolling": "Public, at",
       "unreleased": "Not released yet",
       "developing": "In development"
     }
