@@ -166,10 +166,10 @@ what is typed, no more than 4 KiB waits for a guest that does not read it: what 
 is told that it was taken, as a serial port loses what its host has no room for. A power loss or reset drops what the guest
 has not read, so none of it is typed at the next boot. The operator’s <code dir="auto">machine-console-write</code> is refused with 409, and
 <code dir="auto">machine-console</code> has nothing to give, as the guest reads what is typed itself.</p>
-<p>The console is the guest’s first serial port, <code dir="auto">ttyS0</code>, unless the platform’s host states <code dir="auto">consolePort: ttyS1</code> (see
+<p>The console of a PC is the guest’s first serial port, <code dir="auto">ttyS0</code>, unless the platform’s host states <code dir="auto">consolePort: ttyS1</code> (see
 <a href="/roost/docs/reference/roost/#hardwareyaml">hardware.yaml</a>). The guest has both, and the other leads nowhere. An operating system
 has to have its console on that port (<code dir="auto">console=ttyS1</code> on a Linux kernel’s command line), or serial over LAN shows the
-firmware’s text alone.</p>
+firmware’s text alone. <a href="/tyto/docs/guides/host-vm/#an-arm-computer">An Arm computer</a> has it on <code dir="auto">ttyAMA0</code>.</p>
 <p>The POST walks its states by the node’s clock up to the last one before boot complete, and waits there: the boot is
 complete when the guest’s firmware hands over to a boot entry that is a disk, a network or a medium. A firmware that reports
 no bootable entry, or that starts its own shell, leaves the host at the platform’s no-boot state where it names one, until
@@ -201,8 +201,12 @@ made, and its other variables, go with the old file; its disks do not.</p>
 <td>the program: a path, or a name looked up on the path of programs; required. A script may stand in for it if it ends in <code dir="auto">exec</code> of the program: a tyto that is killed takes its own child with it and no process under that, so a script that runs the program as a command would leave it running</td>
 </tr>
 <tr>
+<td><code dir="auto">architecture</code></td>
+<td>the host’s: <code dir="auto">x86-64</code>, which is meant where it is left out, or <code dir="auto">aarch64</code>, <a href="/tyto/docs/guides/host-vm/#an-arm-computer">an Arm computer</a>, whose program is another</td>
+</tr>
+<tr>
 <td><code dir="auto">code</code> and <code dir="auto">vars</code></td>
-<td>the firmware’s code image and its variables’ template, both or neither; by default <code dir="auto">../share/qemu/edk2-x86_64-code.fd</code> and <code dir="auto">../share/qemu/edk2-i386-vars.fd</code> beside the program</td>
+<td>the firmware’s code image and its variables’ template, both or neither; by default <code dir="auto">../share/qemu/edk2-x86_64-code.fd</code> and <code dir="auto">../share/qemu/edk2-i386-vars.fd</code> beside the program, and <code dir="auto">edk2-aarch64-code.fd</code> and <code dir="auto">edk2-aarch64-vars.fd</code> there for <code dir="auto">aarch64</code></td>
 </tr>
 <tr>
 <td><code dir="auto">memory</code></td>
@@ -218,7 +222,7 @@ made, and its other variables, go with the old file; its disks do not.</p>
 </tr>
 <tr>
 <td><code dir="auto">accelerator</code></td>
-<td><code dir="auto">kvm</code> or <code dir="auto">tcg</code>, which is software emulation and slower; left out, the program takes KVM on Linux, or HVF on macOS, where it can, and <code dir="auto">tcg</code> where it cannot. With <code dir="auto">kvm</code> it never falls back: the start is refused where you cannot open <code dir="auto">/dev/kvm</code> for reading and writing</td>
+<td><code dir="auto">kvm</code> or <code dir="auto">tcg</code>, which is software emulation and slower; left out, the program takes KVM on Linux, or HVF on macOS, where it can, and <code dir="auto">tcg</code> where it cannot. With <code dir="auto">kvm</code> it never falls back: the start is refused where you cannot open <code dir="auto">/dev/kvm</code> for reading and writing, or where <code dir="auto">architecture</code> is not the computer’s own</td>
 </tr>
 <tr>
 <td><code dir="auto">directory</code></td>
@@ -304,11 +308,12 @@ a request or an order to be given. A pin is a change of the Redfish answer alone
 <a href="/tyto/docs/guides/emulate/">emulated BMC</a> a tag that a client writes is its firmware’s, and does not reach the guest.</p>
 <p>The guest has one NVMe disk for each Drive of that system’s Storage resources that the served tree holds, in the order
 of the links, each with the drive’s serial number. A drive whose <code dir="auto">Status.State</code> is <code dir="auto">Absent</code> is none, and so is one the
-tree has no resource for. A SimpleStorage resource is not read: it lists devices inline and has no Drive to take a serial
-from. A model with no drives gives the guest no disk. At most 64 are held; a computer with more refuses the start (exit 2),
-and so does one that lists more than 1024 Storage resources, or more than 1024 drives in all of them, empty bays
-included. The disks are read when the node starts: a move to another level, or a firmware update, leaves the guest as it
-was opened.</p>
+tree has no resource for. A SimpleStorage resource is not read: it lists devices inline and has no Drive to take a
+serial from. A model that lists no drives, not even absent ones, gives the guest the disk that <code dir="auto">install</code> in the
+platform’s hardware file names, if that part is a <code dir="auto">disk</code>, with the part’s name as its serial, and without one no disk.
+At most 64 are held; a computer with more refuses the start (exit 2), and so does one that lists more than 1024 Storage
+resources, or more than 1024 drives in all of them, empty bays included. The disks are read when the node starts: a move
+to another level, or a firmware update, leaves the guest as it was opened.</p>
 <p>NVMe serials are at most 20 characters. A longer one is cut to its last 20 characters, and a drive that shows no serial,
 or one that an earlier disk shows, or one that is not printable ASCII, is <code dir="auto">disk</code> and its place in the list (<code dir="auto">disk1</code>
 for the second). The node’s directory holds the disks as <code dir="auto">disk0.raw</code>, <code dir="auto">disk1.raw</code> and so on, by place in the list, a
@@ -402,7 +407,7 @@ from the guest as <code dir="auto">10.0.2.2</code>.</p>
 </tr>
 <tr>
 <td><code dir="auto">model</code></td>
-<td><code dir="auto">virtio</code>, which is meant where it is left out, or <code dir="auto">e1000e</code>, QEMU’s Intel 82574L, whose interface Linux has on the PCI device itself, and whose driver the guest needs. It is at the same PCI address and has the same MAC, and the firmware of QEMU 11.1 boots from it by network and by HTTP as from a virtio card. It shows 1000 Mb/s, and its <code dir="auto">speed</code> can be no other</td>
+<td><code dir="auto">virtio</code>, which is meant where it is left out, or <code dir="auto">e1000e</code>, QEMU’s Intel 82574L, whose interface Linux has on the PCI device itself, and whose driver the guest needs. It is at the same PCI address and has the same MAC, and the firmware of QEMU 11.1 boots from it by network and by HTTP as from a virtio card, but for <a href="/tyto/docs/guides/host-vm/#an-arm-computer">an Arm computer’s</a>. It shows 1000 Mb/s, and its <code dir="auto">speed</code> can be no other</td>
 </tr>
 </tbody>
 </table>
@@ -990,19 +995,21 @@ reset, whose registers the emulator has cleared by then: a set in the 5 s before
 on the machine, AC, buttons, the host, are the node’s own and work as before, and the operator’s reset of the BMC is a reset
 of the emulated machine, which ends the connections the firmware held.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="the-host-of-an-emulated-bmc">The host of an emulated BMC</h3><a class="sl-anchor-link" href="#the-host-of-an-emulated-bmc"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The host of an emulated BMC”</span></a></div>
-<p>A recipe’s <code dir="auto">kcs</code> or <code dir="auto">ssif</code> gives the host’s virtual machine an IPMI interface to the firmware, and its <code dir="auto">console</code> joins a serial
-port of the firmware to the host’s console. The interface of the host follows the firmware: a KCS port for a <code dir="auto">kcs</code> channel, an
-SMBus device for an <code dir="auto">ssif</code>. A request of the host is passed to the firmware one at a time, in the order they come, and its answer
-comes back; one the firmware does not answer in time is answered with a completion code that says so, and the next goes on as
-normal. Over KCS the node plays a Linux host’s driver: it waits up to 5 seconds for the firmware to take or give each byte, and a
-wait that runs out, or a channel in a state the step does not expect, is followed by an abort and the request sent again, until
-the third such failure, the aborts’ own included. What bounds a request is its caller: a request of the host’s guest is answered
-within 3.5 seconds, before the emulator answers the guest with a timeout of its own at 4, so a wait of 5 never runs out for it,
-though a channel astray is still recovered from; the BIOS’s ask has its 10 seconds, room for one recovery; the clear has its 15,
-room for two; and no request takes more than 30 seconds. A request cut short leaves the channel to the next one’s start, which
-aborts what is left of it. Over SMBus a request that gets no answer is sent again after a pause of some seconds, a few times,
-before the host is told it failed. A firmware that refuses to be read over SMBus, as one on the register set that takes writes
-alone does, is refused by name once, in the log, and each request of the host is then answered with an error.</p>
+<p>A recipe’s <code dir="auto">kcs</code> or <code dir="auto">ssif</code> gives the host’s virtual machine an IPMI interface to the firmware, and its <code dir="auto">console</code> joins a
+serial port of the firmware to the host’s console. The interface of the host follows the firmware: a KCS port for a
+<code dir="auto">kcs</code> channel, an SMBus device for an <code dir="auto">ssif</code>, which an Arm computer’s host goes without. A request of the host is passed
+to the firmware one at a time, in the order they come, and its answer comes back; one the firmware does not answer in
+time is answered with a completion code that says so, and the next goes on as normal. Over KCS the node plays a Linux
+host’s driver: it waits up to 5 seconds for the firmware to take or give each byte, and a wait that runs out, or a
+channel in a state the step does not expect, is followed by an abort and the request sent again, until the third such
+failure, the aborts’ own included. What bounds a request is its caller: a request of the host’s guest is answered within
+3.5 seconds, before the emulator answers the guest with a timeout of its own at 4, so a wait of 5 never runs out for it,
+though a channel astray is still recovered from; the BIOS’s ask has its 10 seconds, room for one recovery; the clear has
+its 15, room for two; and no request takes more than 30 seconds. A request cut short leaves the channel to the next
+one’s start, which aborts what is left of it. Over SMBus a request that gets no answer is sent again after a pause of
+some seconds, a few times, before the host is told it failed. A firmware that refuses to be read over SMBus, as one on
+the register set that takes writes alone does, is refused by name once, in the log, and each request of the host is then
+answered with an error.</p>
 <p>When the host’s power comes on, the node plays its BIOS. It asks the firmware for the system’s boot options, takes the
 answer as the host’s boot request (a request that is not valid, or names no device, is none), and clears a request for one
 boot alone in the firmware once the machine has it. The host’s start waits for the answer, for at most 10 seconds: POST does
@@ -1296,4 +1303,4 @@ goes bad. At the start the same is a usage error.</p>
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/tyto/blob/main/docs/guides/serve.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/tyto/docs/guides/test-a-tool/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Test a tool against a node</span></span></a><a href="/tyto/docs/guides/operator/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Drive a node with the operator API</span></span></a></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
 		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
 		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
-	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of tyto, licensed under <a rel="license" href="https://github.com/sineferro/tyto/blob/v0.14.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of tyto, licensed under <a rel="license" href="https://github.com/sineferro/tyto/blob/v0.15.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>
