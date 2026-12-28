@@ -8,7 +8,10 @@ export default {
   titles: { 'README.md': 'belfry docs' },
   sidebar: [
     { label: 'Overview', slug: '' },
-    'examples/server',
+    {
+      label: 'Examples',
+      items: ['examples/server', 'examples/server-with-dpu', 'examples/capture'],
+    },
     {
       label: 'Labs',
       items: [
