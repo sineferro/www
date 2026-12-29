@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>[Preview of pull request 10] The keys of a machine | Sine Ferro</title><link rel="canonical" href="https://www.sineferro.dev/pr-preview/pr-10/roost/docs/reference/keys/"/><link rel="sitemap" href="/pr-preview/pr-10/sitemap-index.xml"/><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;983eb9a81fca4ce9b569d9465baa9abb&quot;}"></script><link rel="shortcut icon" href="/pr-preview/pr-10/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="The keys of a machine"/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.sineferro.dev/pr-preview/pr-10/roost/docs/reference/keys/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:site_name" content="Sine Ferro"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:image" content="https://www.sineferro.dev/social.png"/><meta property="og:image:alt" content="Sine Ferro: Break the hardware you don’t have"/><meta name="robots" content="noindex"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-10/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-10/_astro/common.BeMFdvQt.css"><script type="module" src="/pr-preview/pr-10/_astro/page.DAczVPFL.js"></script><style>
+  .not-live { position: fixed; z-index: 1000; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: center; text-align: center; padding: 0.875rem 1rem 0.5rem; background: repeating-linear-gradient(-45deg, #111 0 10px, #ffb000 10px 20px) top / 100% 6px no-repeat #ffb000; color: #111; font: 600 1rem/1.4 system-ui, sans-serif; }
+  .not-live a { color: inherit; }
+  html::after { content: ''; position: fixed; z-index: 999; inset: 0; border: 4px solid #ffb000; pointer-events: none; }
+  body { padding-bottom: 5rem; }</style></head><body data-astro-cid-g5ptsecz><aside class="not-live" aria-label="Preview"><span>Preview of pull request 10. This is not the live site.</span> <a href="https://www.sineferro.dev/">Go to the live site</a></aside><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-10/" class="site-title sl-flex" data-astro-cid-6rvad3va><img class="light:sl-hidden print:hidden" alt src="/pr-preview/pr-10/_astro/mark-dark.Cj_8xD_j.svg" width="50" height="39" data-astro-cid-6rvad3va><img class="dark:sl-hidden print:block" alt src="/pr-preview/pr-10/_astro/mark-light.CaurTnH-.svg" width="50" height="39" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Sine Ferro</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-10/_astro/Search.astro_astro_type_script_index_0_lang.C9d_kaVS.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-10/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1y7h4lc" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>About roost</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/concepts/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Concepts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/security/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Security</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/compatibility/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Compatibility</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/guides/first-roost/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Your first roost</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/guides/capture/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Capture a BMC</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/guides/record/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Record a client</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/guides/characterize/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Characterize a machine</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/guides/author/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Start a platform tree from a capture</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/guides/old-roost/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A roost from tyto v0.5.1 or earlier</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/capabilities/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Capabilities</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/capture-format/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Capture format</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>CLI reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/config/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/exit-codes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exit codes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/glossary/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Glossary</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/keys/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The keys of a machine</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/roost/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Roost reference</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/sanitize-report/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Sanitize report</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/reference/trace-format/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Trace format</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Design</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/design-decisions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Design decisions</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/architecture/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Architecture</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/data-path/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The data path</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/implementation-notes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How it works, and why this way</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/bounds/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bounds</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-10/roost/docs/development/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Development</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-10/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-classes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The classes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-numbers-of-a-part" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The numbers of a part</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#regions" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Regions</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#faults" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Faults</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#firmware-and-choices" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Firmware and choices</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#inner-keys" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Inner keys</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#facts" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Facts</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-10/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-classes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The classes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-numbers-of-a-part" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The numbers of a part</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#regions" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Regions</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#faults" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Faults</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#firmware-and-choices" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Firmware and choices</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#inner-keys" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Inner keys</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#facts" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Facts</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-10/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><nav aria-label="Breadcrumbs" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-10/" data-astro-cid-vx4iavld>Sine Ferro</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-10/roost/" data-astro-cid-vx4iavld>roost</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-10/roost/docs/" data-astro-cid-vx4iavld>Docs</a></li><li data-astro-cid-vx4iavld>Reference</li><li aria-current="page" data-astro-cid-vx4iavld>The keys of a machine</li></ol></nav><h1 id="_top" data-astro-cid-bebwqqxs>The keys of a machine</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>A key names one piece of a machine’s state, such as <code dir="auto">host.power</code>. A roost writes them as the source of a stated row, in a
+guard and in an <a href="/pr-preview/pr-10/roost/docs/reference/roost/#the-enclosure">enclosure</a>. <a href="https://github.com/sineferro/tyto">tyto</a> tells the state of a node by
+them: to an operator, in a snapshot, and to a program in a guest over its state port.</p>
+<p><strong>What holds.</strong> Within the format <code dir="auto">roost/v1</code> a key that this page documents keeps its form and its meaning, all but the
+<a href="#inner-keys">inner ones</a>. More keys may come, and more words that a key’s value may be, so a reader passes over those that it
+does not know. This is an aim, as <a href="/pr-preview/pr-10/roost/docs/reference/roost/#compatibility">everything of the format</a> is. A roost’s file is no such reader: a
+key that a release does not know is refused there.</p>
+<p>A test, <code dir="auto">TestKeysPage</code> in package <code dir="auto">platform/statekey</code>, holds the tables of keys to the code.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-classes">The classes</h2><a class="sl-anchor-link" href="#the-classes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The classes”</span></a></div>
+<p>A key is at most 4096 bytes. In a form, what stands in <code dir="auto">&lt;</code> and <code dir="auto">&gt;</code> is to be filled in:</p>
+<ul>
+<li><code dir="auto">&lt;owner&gt;</code>, <code dir="auto">&lt;computer&gt;</code> and <code dir="auto">&lt;part&gt;</code> are ids of the platform tree’s <code dir="auto">hardware.yaml</code>: a computer, a component, or for an owner
+also <code dir="auto">node</code>, which is the whole machine. So are <code dir="auto">&lt;firmware&gt;</code> and <code dir="auto">&lt;choice&gt;</code>, names that a component gives its own. Each is
+letters, digits, <code dir="auto">_</code> and <code dir="auto">-</code>, and starts with a letter or a digit.</li>
+<li><code dir="auto">&lt;signal&gt;</code>, <code dir="auto">&lt;setting&gt;</code>, <code dir="auto">&lt;slot&gt;</code> and <code dir="auto">&lt;port&gt;</code> may hold dots and other characters too, so a reader takes all that follows.</li>
+</ul>
+<!-- table: classes -->
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">q:&lt;signal&gt;</code></td>
+<td>a quantity: the reading of a signal, or <a href="#the-numbers-of-a-part">a number of a part</a></td>
+<td><code dir="auto">q:card1.temp0</code></td>
+</tr>
+<tr>
+<td><code dir="auto">i:&lt;signal&gt;</code></td>
+<td>the value that a signal was given from outside the machine; there once one was</td>
+<td><code dir="auto">i:shelf.output</code></td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;part&gt;.&lt;fault&gt;</code></td>
+<td><a href="#faults">a fault</a>; there while it stands</td>
+<td><code dir="auto">f:card1.absent</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;owner&gt;.&lt;region&gt;</code></td>
+<td><a href="#regions">a region</a> of the machine, a computer or a part, or an item of a computer’s boot request</td>
+<td><code dir="auto">host.power</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.&lt;firmware&gt;.active</code></td>
+<td><a href="#firmware-and-choices">a slot</a> of a part’s firmware, or of a choice of it</td>
+<td><code dir="auto">card1.fw.active</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.staged.&lt;setting&gt;</code></td>
+<td>the value of a setting that waits for the computer’s next POST</td>
+<td><code dir="auto">host.staged.BootMode</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.setting.&lt;setting&gt;</code></td>
+<td>the value of a setting that the computer’s firmware has applied</td>
+<td><code dir="auto">host.setting.BootMode</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.media.&lt;slot&gt;</code></td>
+<td>the address of the image in a virtual media slot; there while one is in it</td>
+<td><code dir="auto">host.media.Cd</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.cable.&lt;port&gt;</code></td>
+<td>a network cable that is out of its port; there while it is, with no text</td>
+<td><code dir="auto">host.cable.P1</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.link-down.&lt;port&gt;</code></td>
+<td>a network port whose other end keeps the link down; there while it does, with no text</td>
+<td><code dir="auto">host.link-down.P1</code></td>
+</tr>
+</tbody>
+</table>
+<p>The value of a key is text, a number too: <code dir="auto">40.7</code>. The words below are the machine’s own, and Redfish may spell them otherwise:
+<code dir="auto">on</code> is its <code dir="auto">On</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-numbers-of-a-part">The numbers of a part</h2><a class="sl-anchor-link" href="#the-numbers-of-a-part"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The numbers of a part”</span></a></div>
+<p>What tells a part from others. <a href="/pr-preview/pr-10/roost/docs/reference/roost/#the-identity-of-a-part">The roost reference</a> says how they are bound to a capture, and
+how a port is named.</p>
+<!-- table: numbers -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">q:&lt;part&gt;.serial</code></td>
+<td>its serial number</td>
+</tr>
+<tr>
+<td><code dir="auto">q:&lt;part&gt;.part-number</code></td>
+<td>its part number, which is its model’s</td>
+</tr>
+<tr>
+<td><code dir="auto">q:&lt;part&gt;.uuid</code></td>
+<td>its UUID</td>
+</tr>
+<tr>
+<td><code dir="auto">q:&lt;part&gt;.guid</code></td>
+<td>the GUID of the part itself: the node GUID of a network card, or the one by which a fabric knows a GPU</td>
+</tr>
+<tr>
+<td><code dir="auto">q:&lt;part&gt;.mac.&lt;port&gt;</code></td>
+<td>the MAC address in use of one of its network ports</td>
+</tr>
+<tr>
+<td><code dir="auto">q:&lt;part&gt;.guid.&lt;port&gt;</code></td>
+<td>the GUID of one of its network ports, as InfiniBand has it</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="regions">Regions</h2><a class="sl-anchor-link" href="#regions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Regions”</span></a></div>
+<!-- table: regions -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">node.power</code></td>
+<td>the power of the whole machine: <code dir="auto">ac-off</code>, <code dir="auto">standby</code>, with AC and no computer on, or <code dir="auto">main</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;owner&gt;.power</code></td>
+<td>the power of a computer or a part: <code dir="auto">off</code>, <code dir="auto">powering-on</code>, <code dir="auto">on</code> or <code dir="auto">powering-off</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.health</code></td>
+<td>the health that it shows: <code dir="auto">ok</code>, <code dir="auto">warning</code> or <code dir="auto">critical</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.health-kept</code></td>
+<td>the worst health since it was last cleared, in the same words: <code dir="auto">ok</code>, <code dir="auto">warning</code> or <code dir="auto">critical</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.link-width</code></td>
+<td>the lanes that its link has now, <code dir="auto">0</code> for a link that is down</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.link-set</code></td>
+<td>the lanes that its link is set to train at, whatever fault narrows it</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-progress</code></td>
+<td><code dir="auto">none</code> before the POST, then the state of the boot, one that <code dir="auto">hosts</code> states or Redfish has</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.halted</code></td>
+<td>why a computer that has power runs nothing: the key that keeps it from running, or <code dir="auto">install</code> while an image is being installed on it. Other words may come</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-enabled</code></td>
+<td>how long the boot request stands: <code dir="auto">once</code>, <code dir="auto">continuous</code> or <code dir="auto">disabled</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-target</code></td>
+<td>what the boot request asks for, in the words of Redfish, such as <code dir="auto">Pxe</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-mode</code></td>
+<td>the boot mode that is asked for, in the words of Redfish, such as <code dir="auto">UEFI</code></td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-next</code></td>
+<td>the boot entry that a request for one names</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-order</code></td>
+<td>the order of the boot entries, a JSON array of their names</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="faults">Faults</h2><a class="sl-anchor-link" href="#faults"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Faults”</span></a></div>
+<p>A fault has no text unless its row says so.</p>
+<!-- table: faults -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>The fault</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">f:&lt;part&gt;.absent</code></td>
+<td>the part is out. Its text is the part that it went out with, and empty where it was taken out itself</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;part&gt;.misseat</code></td>
+<td>the part sits badly</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;part&gt;.dark</code></td>
+<td>a flash left the part dead, until it is replaced</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;part&gt;.fallback</code></td>
+<td>a flash was interrupted and left the part on its other image. Its text is <code dir="auto">fallback</code></td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;signal&gt;.hold</code></td>
+<td>the signal is held, at the reading that is its text</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;signal&gt;.offset</code></td>
+<td>the signal reads by so much more, which is its text</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;computer&gt;.post-hang</code></td>
+<td>the POST hangs, at the state that is its text</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;computer&gt;.settings-unconsumed</code></td>
+<td>the POST leaves the staged settings as they are</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;computer&gt;.settings-apply-fails</code></td>
+<td>the next POST that has staged settings fails to apply them, with the message whose id is its text</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;computer&gt;.override-ignored-once</code></td>
+<td>the next boot that has a boot request boots the default device</td>
+</tr>
+<tr>
+<td><code dir="auto">f:&lt;computer&gt;.no-bootable-device</code></td>
+<td>the POST finds nothing to boot</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="firmware-and-choices">Firmware and choices</h2><a class="sl-anchor-link" href="#firmware-and-choices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Firmware and choices”</span></a></div>
+<!-- table: slots -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">&lt;part&gt;.&lt;firmware&gt;.active</code></td>
+<td>the version that runs</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.&lt;firmware&gt;.pending</code></td>
+<td>a version that is written and waits for a reset</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.&lt;choice&gt;.active</code></td>
+<td>the value in effect</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.&lt;choice&gt;.pending</code></td>
+<td>a value that waits for its resets</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.&lt;choice&gt;.passed</code></td>
+<td>how many of those resets have passed; there once one has</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="inner-keys">Inner keys</h2><a class="sl-anchor-link" href="#inner-keys"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Inner keys”</span></a></div>
+<p>A simulator keeps these for itself and may tell them beside the others. Build nothing on one: what it holds, and when, may change
+with any release. A roost’s file that names one is still read.</p>
+<!-- table: inner -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">&lt;part&gt;.&lt;firmware&gt;.applying</code></td>
+<td>the version that a flash is writing</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.firmware-activation</code></td>
+<td>the activation of a part’s firmware</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.supplies</code></td>
+<td>a count that moves as the part gets its own power back</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;part&gt;.renewed</code></td>
+<td>the mark of a part that was replaced; there once it was, with no text</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.resets</code></td>
+<td>a count that moves with each reset and each loss of power</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-progress-since</code></td>
+<td>when the boot progress last changed</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.clock-offset</code></td>
+<td>how far the computer’s clock is ahead</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.os-response</code></td>
+<td>how its operating system answers a graceful request</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-consumed</code></td>
+<td>the target that the last boot took</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-consumed-next</code></td>
+<td>the boot entry that it took with it</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.boot-ignored</code></td>
+<td>the target that the last boot ignored</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.settings-emptied</code></td>
+<td>the part whose new image last emptied the staged settings</td>
+</tr>
+<tr>
+<td><code dir="auto">&lt;computer&gt;.apply-failed</code></td>
+<td>the message that the last apply of settings failed with</td>
+</tr>
+</tbody>
+</table>
+<p>A quantity whose name starts with <code dir="auto">/</code>, as <code dir="auto">q:/redfish/v1/...</code>, is an inner one too: a simulator named it by its place in a
+Redfish body.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="facts">Facts</h2><a class="sl-anchor-link" href="#facts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Facts”</span></a></div>
+<p>A fact is stated of the machine that the roost describes, and is no state of the simulated one. tyto’s state port tells facts
+beside the keys, so what holds of them is tyto’s to say. A roost’s file cannot name one as a key.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">&lt;part&gt;.pci-address</code></td>
+<td>the address of the part’s PCI function in the platform’s <a href="/pr-preview/pr-10/roost/docs/reference/roost/#pcicomputernameyaml">PCI layout</a>, as <code dir="auto">0000:41:00.0</code>: domain, bus, device and function, in lower-case hexadecimal. Of several functions it is the lowest</td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/roost/blob/main/docs/reference/keys.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/pr-preview/pr-10/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of roost, licensed under <a rel="license" href="https://github.com/sineferro/roost/blob/v0.9.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>
