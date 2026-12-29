@@ -37,6 +37,9 @@ you do not have the server. [The docs](/belfry/docs/) go on from here.
 For a tool that manages DPUs there are [two servers with a BlueField-3 each](/belfry/docs/examples/server-with-dpu/). A server and its card
 have a BMC each, and share power, reset, a link and a serial number.
 
+A repair can change the serial numbers and MAC addresses of a server. In the lab [hardware](/belfry/docs/labs/hardware/) you swap a BMC
+and a network card, and see what your inventory makes of it. It starts in seconds.
+
 </div>
 
 </div>
@@ -50,6 +53,23 @@ have a BMC each, and share power, reset, a link and a serial number.
 The lab [gpu](/belfry/docs/labs/gpu/) boots Linux on a simulated server in the shape of an HGX H100. You log in and see eight GPUs. Then
 you overheat one, pull one out or take an NVLink down, and watch it from inside and from the BMC. The GPUs can be looked at, and compute
 nothing.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Push a new system to a BlueField card
+
+<div>
+
+The lab [bluefield](/belfry/docs/labs/bluefield/) boots a simulated server with a simulated BlueField-3 in it. The card has a computer and a
+BMC of its own. You log in to the server, and from there to the card. Then you push a new system to it with `bfb-install`, and see what is
+left when a push is cut off.
+
+The file that you push is [made of open parts](/belfry/docs/bfb/): Debian, and an installer of ours. It is no image of NVIDIA's, and is not
+for a real card.
 
 </div>
 

@@ -87,7 +87,8 @@ mstflint. It has never been compared with a real card, and contains no vendor fi
 - **The card beside QEMU**, `cuckoo`. A PCI device for the usual driver and the firmware tools. The guest needs nothing of ours.
   Use it wherever you can give QEMU a device.
 - **A card with a computer of its own**, a BlueField-3. The computer is a second virtual machine, and [what the server sends goes
-  through it](/cuckoo/docs/guides/bluefield/). Use it for software that runs on such a card, or that has to live with one.
+  through it](/cuckoo/docs/guides/bluefield/). The server can
+  [reset it and push a new system to it](/cuckoo/docs/guides/bluefield/#reach-it-from-the-server) with the usual `rshim` driver and `bfb-install`. Use it for software that runs on such a card, or that has to live with one.
 - **A listed device**, such as a GPU. [The machine lists it](/cuckoo/docs/guides/listed-device/) with its link and serial numbers, but it does nothing
   and no driver works on it. Use it for software that takes stock of a server.
 - **The driver in the guest**, `cuckoo-pib`. A kernel module makes InfiniBand cards that send data over UDP. Use it where you cannot
