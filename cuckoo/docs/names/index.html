@@ -647,6 +647,65 @@
 </tr>
 </tbody>
 </table>
+<p>The function rshim, in the sources of <a href="https://github.com/Mellanox/rshim-user-space">its driver</a> of version 2.2.2:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The registers (<code dir="auto">internal/rshim</code>), which have the driver’s names with <code dir="auto">BF3_RSH_</code></td>
+<td><code dir="auto">src/rshim_regs.h</code></td>
+</tr>
+<tr>
+<td>Where the part number is</td>
+<td><code dir="auto">src/rshim_pcie.c</code> (<code dir="auto">bf3_rshim_pcie_chan_map</code>), <code dir="auto">src/rshim.h</code> (<code dir="auto">RSHIM_YU_BF3_BOOT_RECORD_OPN</code>)</td>
+</tr>
+<tr>
+<td>The key of a reset, and how a stream is pushed and ended</td>
+<td><code dir="auto">src/rshim.c</code> (<code dir="auto">rshim_reset_control</code>, <code dir="auto">rshim_boot_open</code>, <code dir="auto">rshim_boot_release</code>)</td>
+</tr>
+<tr>
+<td>The pace of the uptime, 200 MHz</td>
+<td><code dir="auto">src/rshim_fuse.c</code> (<code dir="auto">BF3_REF_CLK_IN_HZ</code>)</td>
+</tr>
+<tr>
+<td>The mode in the second scratchpad</td>
+<td><code dir="auto">src/rshim_fuse.c</code>, where <code dir="auto">misc</code> is read</td>
+</tr>
+<tr>
+<td>The log’s messages</td>
+<td><code dir="auto">src/rshim_log.c</code></td>
+</tr>
+<tr>
+<td>The words of the log that end <code dir="auto">bfb-install</code>, in either case: <code dir="auto">Rebooting...</code>, <code dir="auto">finished</code>, <code dir="auto">DPU is ready</code>, <code dir="auto">Linux up</code>, <code dir="auto">CRITICAL ERROR</code> and <code dir="auto">In Enhanced NIC mode</code>. If <code dir="auto">mlxconfig</code> is there and says that the card is in that mode, only the last. With <code dir="auto">--runtime</code> only <code dir="auto">Runtime upgrade finished</code></td>
+<td><code dir="auto">bfb-install</code> of its <code dir="auto">scripts</code> (<code dir="auto">wait_for_update_to_finish</code>, <code dir="auto">check_nic_mode</code>)</td>
+</tr>
+<tr>
+<td>Heads of messages, their kinds and their sums (<code dir="auto">internal/tmfifo</code>)</td>
+<td><code dir="auto">src/rshim.h</code> (<code dir="auto">rshim_tmfifo_msg_hdr_t</code>), <code dir="auto">src/rshim.c</code> (<code dir="auto">rshim_fifo_ctrl_checksum</code>)</td>
+</tr>
+<tr>
+<td>The function’s numbers, and the size of its BAR</td>
+<td><code dir="auto">src/rshim_pcie.c</code></td>
+</tr>
+<tr>
+<td>The class <code dir="auto">0801</code>, of a controller of DMA</td>
+<td><code dir="auto">include/linux/pci_ids.h</code> of Linux (<code dir="auto">PCI_CLASS_SYSTEM_DMA</code>)</td>
+</tr>
+<tr>
+<td>The head of an image, its checksum and the images’ numbers (<code dir="auto">internal/bootstream</code>)</td>
+<td><code dir="auto">mlx-mkbfb</code> of <a href="https://github.com/Mellanox/bfscripts">bfscripts</a></td>
+</tr>
+<tr>
+<td>An archive behind an initramfs</td>
+<td><code dir="auto">Documentation/driver-api/early-userspace/buffer-format.rst</code> of Linux</td>
+</tr>
+</tbody>
+</table>
 <p>The numbers of devices, in the examples and the tests:</p>
 <table>
 <thead>
@@ -727,4 +786,4 @@
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/cuckoo/blob/main/docs/names.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/cuckoo/docs/stand-ins/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Stand-ins: what is invented</span></span></a><a href="/cuckoo/docs/next/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>What comes next</span></span></a></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
 		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
 		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
-	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of cuckoo, licensed under <a rel="license" href="https://github.com/sineferro/cuckoo/blob/v0.4.0/LICENSE" data-astro-cid-jo6i4kqk>Apache-2.0</a>, but for the driver pib, which is under GPL-2.0-only OR BSD-2-Clause.</p></div></div></main></div></div></div></div></body></html>
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of cuckoo, licensed under <a rel="license" href="https://github.com/sineferro/cuckoo/blob/v0.5.0/LICENSE" data-astro-cid-jo6i4kqk>Apache-2.0</a>, but for the driver pib, which is under GPL-2.0-only OR BSD-2-Clause.</p></div></div></main></div></div></div></div></body></html>

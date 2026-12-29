@@ -219,6 +219,38 @@ message says what it changes and why. A number that is missing is that of a patc
 <td>A guest forwarding rule can lead to a unix socket, with a connection of its own for each connection of the guest: <code dir="auto">guestfwd=tcp:ADDRESS:PORT-connect:PATH</code>. QEMU starts nothing for it, so it works under <code dir="auto">-sandbox on,spawn=deny</code>, where <code dir="auto">cmd:</code> does not</td>
 </tr>
 <tr>
+<td><code dir="auto">0059</code></td>
+<td>The snoop channels of the Aspeed LPC block: a BMC gets its host’s POST codes from a program outside QEMU, which writes each byte to the property <code dir="auto">snoop0</code> or <code dir="auto">snoop1</code> of the block (<code dir="auto">/machine/soc/lpc</code>) over QMP. The property reads 1 until the firmware has taken the byte; only then may the next one be written</td>
+</tr>
+<tr>
+<td><code dir="auto">0060</code> to <code dir="auto">0063</code></td>
+<td>The eSPI controller of the AST2600, and <code dir="auto">espi-extern</code>: a program outside QEMU plays the host’s end of its link over a socket, with the virtual wires, the bus’s reset and the configuration (<code dir="auto">0060</code>), OOB messages (<code dir="auto">0061</code>) and accesses to the flash of either side (<code dir="auto">0062</code>). In the mode in which the hardware serves the host’s accesses, the host reads the flash behind the first SPI controller (<code dir="auto">0063</code>); that it is this flash is inferred, and writes and erases fail there. The protocol is in the patches’ <code dir="auto">docs/system/devices/espi-extern.rst</code></td>
+</tr>
+<tr>
+<td><code dir="auto">0070</code></td>
+<td>A fix to VFIO devices, <code dir="auto">vfio-user-pci</code> among them: QEMU no longer aborts, now and then, when a reset of the machine takes the last such device out</td>
+</tr>
+<tr>
+<td><code dir="auto">0071</code></td>
+<td>A fix to the <code dir="auto">vfio-user-pci</code> client: QEMU no longer aborts when the server ends with a request unread, which a Unix socket reports as a reset and not as an end of file. The guest runs on, and its accesses to the device fail</td>
+</tr>
+<tr>
+<td><code dir="auto">0072</code></td>
+<td>A fix to the <code dir="auto">vfio-user-pci</code> client: when the connection to the server ends, what waits for a reply fails at once, and so does each later access. In 11.2.0 the machine stands still for <code dir="auto">x-msg-timeout</code>, 5 seconds, once or at every access. A server that ends in order sees QEMU’s end of file at once. A server that sends what cannot be a message is taken for gone</td>
+</tr>
+<tr>
+<td><code dir="auto">0073</code></td>
+<td>A fix to the <code dir="auto">vfio-user-pci</code> client: a reply that comes after <code dir="auto">x-msg-timeout</code>, because the server’s host was busy or slept, is thrown away, and the device works on; the access that waited for it has failed. A server that ends or hangs in the middle of a reply no longer crashes QEMU</td>
+</tr>
+<tr>
+<td><code dir="auto">0074</code></td>
+<td>A fix to the <code dir="auto">vfio-user-pci</code> client: a change of the machine’s memory, such as the firmware makes at a reboot, no longer ends QEMU (“DMA mapping failed, unable to continue”) if the device’s server is gone</td>
+</tr>
+<tr>
+<td><code dir="auto">0075</code></td>
+<td>QEMU no longer aborts as it ends if the server of a <code dir="auto">vfio-user-pci</code> device with <code dir="auto">enable-migration=on</code> is gone: the migration object, to which the device reports that it cannot be stopped, was freed before the devices were stopped</td>
+</tr>
+<tr>
 <td><code dir="auto">slirp/0001</code></td>
 <td>libslirp: in restricted mode (<code dir="auto">-netdev user,restrict=on</code>), the guest can answer a UDP forwarding rule (<code dir="auto">hostfwd=udp:...</code>), to the host peer that last sent to it only; how the guest sees a peer does not depend on the one it answered before</td>
 </tr>
@@ -682,7 +714,7 @@ and <code dir="auto">info registers</code> answers);</li>
 <li>x86_64 OVMF on q35 with a virtio-net NIC, a virtio-rng device, and IPv4 and IPv6
 PXE turned off reaches HTTP boot (<code dir="auto">&gt;&gt;Start HTTP Boot over IPv4</code> on serial);</li>
 <li>QEMU’s own qtests <code dir="auto">aspeed_gpio-test</code> and <code dir="auto">aspeed_lpc-test</code> (arm; the latter is added
-by the KCS patch), <code dir="auto">ipmi-kcs-test</code> (x86_64), <code dir="auto">pcie-placeholder-test</code> (x86_64, added by the
+by the KCS patch and extended by the snoop patch), <code dir="auto">ipmi-kcs-test</code> (x86_64), <code dir="auto">pcie-placeholder-test</code> (x86_64, added by the
 PCIe placeholder patch), <code dir="auto">xio3130-test</code> (x86_64, added by the switch-port link patch),
 <code dir="auto">pcie-sriov-test</code> (x86_64, added by the SR-IOV load patch), <code dir="auto">vfio-user-test</code> (x86_64 on Linux,
 added by the vfio-user patches, with a small server of its own),
@@ -695,8 +727,9 @@ added by the virtual hub patch), <code dir="auto">aspeed-pcie-intx-test</code> (
 complex interrupt patch), <code dir="auto">aspeed-emmc-test</code> (arm, added by the eMMC patch),
 <code dir="auto">aspeed-ftgmac100-test</code> (arm, added by the FTGMAC100 patches), <code dir="auto">aspeed-i2c-extern-test</code> (arm,
 added by the I2C target patch), <code dir="auto">aspeed-i2c-extern-controller-test</code> (arm, added by the I2C
-controller patch), <code dir="auto">aspeed-flash-drive-test</code> (arm, added by the flash drive unit patch) and
-<code dir="auto">aspeed-secondary-start-test</code> (arm, added by the AST2600 start, <code dir="auto">SEV</code> and TLB flush patches);</li>
+controller patch), <code dir="auto">aspeed-flash-drive-test</code> (arm, added by the flash drive unit patch),
+<code dir="auto">aspeed-secondary-start-test</code> (arm, added by the AST2600 start, <code dir="auto">SEV</code> and TLB flush patches) and
+<code dir="auto">aspeed-espi-extern-test</code> (arm, added by the eSPI patches);</li>
 <li><code dir="auto">guestfwd-connect-test</code> (x86_64, added by the patch for <code dir="auto">connect:</code>);</li>
 <li>libslirp’s <code dir="auto">restrictedudptest</code>, <code dir="auto">hostfwdeoftest</code> and <code dir="auto">guestfwdoutsidetest</code>, added by the libslirp
 patches <code dir="auto">slirp/0001</code>, <code dir="auto">slirp/0002</code> and <code dir="auto">slirp/0004</code>; <code dir="auto">slirp/0003</code> adds two cases to the second. They
@@ -915,4 +948,4 @@ fix of its own. 11.2.0 also wakes a core from <code dir="auto">WFE</code> at onc
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/qemu-build/blob/main/README.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/qemu-build/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>About qemu-build</span></span></a></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
 		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
 		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
-	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of qemu-build, licensed under <a rel="license" href="https://github.com/sineferro/qemu-build/blob/11.2.0-sineferro-3/LICENSE" data-astro-cid-jo6i4kqk>GPL-2.0</a>.</p></div></div></main></div></div></div></div></body></html>
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of qemu-build, licensed under <a rel="license" href="https://github.com/sineferro/qemu-build/blob/11.2.0-sineferro-4/LICENSE" data-astro-cid-jo6i4kqk>GPL-2.0</a>.</p></div></div></main></div></div></div></div></body></html>

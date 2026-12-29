@@ -4246,6 +4246,14 @@ is then the file’s only recipe.</p>
 <td>the SMBus interface the host uses in place of a KCS channel, with the keys below. Not with <code dir="auto">kcs</code></td>
 </tr>
 <tr>
+<td><code dir="auto">post-codes</code></td>
+<td><code dir="auto">true</code> where the firmware watches the host’s I/O port 0x80, so that it is given the codes of the host’s POST; left out, it is given none</td>
+</tr>
+<tr>
+<td><code dir="auto">espi</code></td>
+<td>that the controller is wired to the host’s chipset by an eSPI bus, with the keys below; <code dir="auto">{}</code> where there is nothing more to say. Left out, the bus has nothing on it</td>
+</tr>
+<tr>
 <td><code dir="auto">console</code></td>
 <td>the controller’s serial port that the host’s console arrives on, <code dir="auto">ttyS0</code> to <code dir="auto">ttyS15</code>; not the controller’s own console, which its boot arguments name</td>
 </tr>
@@ -4409,7 +4417,7 @@ interfaces. The emulator must have the devices that export a hub.</p>
 </tr>
 <tr>
 <td><code dir="auto">firmware</code></td>
-<td>one of the part’s firmware kinds; no two drives hold the same one</td>
+<td>one of the part’s firmware kinds; no two flashes hold the same one</td>
 </tr>
 <tr>
 <td><code dir="auto">format</code></td>
@@ -4420,9 +4428,10 @@ interfaces. The emulator must have the devices that export a hub.</p>
 <p>A drive with <code dir="auto">holds</code> is a <code dir="auto">flash</code>, not the boot flash, states its <code dir="auto">index</code> and has no <code dir="auto">pieces</code>. It is built to hold the version that the machine has active in that firmware of the part, which a capture or
 bundle must give as 1 to 128 printable characters, or the node does not start. It is the part’s from then on: a reset to
 factory settings leaves it as it is.</p>
-<p>The part takes its image from it when the computer is powered on. When the firmware asserts its power line for a computer
-that is off, and the machine would start it, tyto reads the version on the flash and makes it the active one before the
-computer starts. A flash whose bytes are not those it had when last read empties the settings staged for the host, as erasing
+<p>A computer takes its image from such a flash as it starts. tyto reads the version there and makes it the active one before the
+POST begins: at every power on and reset, whoever caused it, where the recipe gives the host an interface to the firmware by
+<code dir="auto">kcs</code> or <code dir="auto">ssif</code>, and at any rate when the firmware asserts its power line for a computer that is off, and the machine would start
+it. A flash whose bytes are not those it had when last read empties the settings staged for the host, as erasing
 the chip would, even where the version on it is the same; a digest of them is kept beside the flash, so that a write made
 while tyto was not running counts. A flash that holds no image the part would run (erased, or written in part) leaves
 the version as it was, marked as failed. A flash with check bytes has a single wrong bit of a group put right. The firmware’s
@@ -4555,6 +4564,48 @@ within <code dir="auto">size</code>, or has an entry with no name or no <code di
 </tr>
 </tbody>
 </table>
+<!-- keys platform.RecipeESPI -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">temperature</code></td>
+<td>the signal of <code dir="auto">hardware.yaml</code> that the chipset answers with when the firmware asks it for its temperature; left out, the chipset answers that it has no reading</td>
+</tr>
+<tr>
+<td><code dir="auto">flash</code></td>
+<td>the chipset’s own flash, with the keys below, which the firmware reads, writes and erases over the bus; left out, the bus has no flash for it</td>
+</tr>
+</tbody>
+</table>
+<!-- keys platform.RecipeESPIFlash -->
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">size</code></td>
+<td>its size, above 0 and at most 4 GiB; it counts among the flashes, which together have at most 16 GiB</td>
+</tr>
+<tr>
+<td><code dir="auto">holds</code></td>
+<td>the part whose own it is, with the keys of a drive’s <a href="#emulationcontrolleryaml"><code dir="auto">holds</code></a>, and by the same rules</td>
+</tr>
+</tbody>
+</table>
+<p>Of the controllers that QEMU has, the AST2600’s has the bus. A board has the host’s BIOS on one of two flashes. Where it is on
+the chipset’s, <code dir="auto">flash</code> says so. Where it is on a drive of the controller’s, which the host reads over this bus or by wires of its
+own, that drive in <code dir="auto">storage</code> says so by its <code dir="auto">holds</code>. No two flashes hold the same firmware of a part. The processors’
+temperatures have no key: the chipset passes a firmware’s requests for them on in a form that is not published.</p>
 <!-- keys platform.RecipeLink -->
 <table>
 <thead>
@@ -4601,8 +4652,9 @@ firmware, which its emulator forwards too, and only while that firmware answers:
 answer that the firmware does not take within 10 seconds closes the stream. The emulator carries every connection of the
 firmware to that port over one stream, with nothing to tell them apart: a link serves one connection at a time, and
 connections open at once mix their bytes.</p>
-<p>Only the BMC is wired to the host, so only <code dir="auto">bmc.yaml</code> has <code dir="auto">lines</code>, <code dir="auto">kcs</code>, <code dir="auto">ssif</code>, <code dir="auto">console</code> and <code dir="auto">usb</code>: the file of another
-controller that names one of them is refused there. Another controller may have <code dir="auto">i2c</code>, whose parts tyto does not play yet:
+<p>Only the BMC is wired to the host, so only <code dir="auto">bmc.yaml</code> has <code dir="auto">lines</code>, <code dir="auto">kcs</code>, <code dir="auto">ssif</code>, <code dir="auto">post-codes</code>, <code dir="auto">espi</code>, <code dir="auto">console</code> and <code dir="auto">usb</code>: the
+file of another controller that names one of them is refused there. Another controller may have <code dir="auto">i2c</code>, whose parts tyto does not
+play yet:
 <code dir="auto">tyto roost check</code> and a start that emulates it refuse them.</p>
 <!-- keys platform.Line -->
 <table>
@@ -4898,6 +4950,12 @@ firmware one at a time, and the firmware’s answers go back. The node uses the 
 serve guide</a>). The board’s UART for <code dir="auto">console</code> is joined to the host’s console in
 both directions: what the host writes to its serial console is typed at that port, and what the firmware writes to it is typed
 at the host. tyto refuses a recipe whose <code dir="auto">console</code> is the UART that the firmware’s own console is on.</p>
+<p>With <code dir="auto">post-codes</code> the firmware gets a byte for each state of the host’s POST, as a BMC that snoops the host’s port 0x80 does.
+The codes are those that the <a href="/roost/docs/reference/capabilities/#post-code"><code dir="auto">post-code</code></a> capability of the BMC’s set states: <code dir="auto">init</code> through the
+states of POST in turn, and the captured code at the end of the boot. Each is a byte in hexadecimal, with or without <code dir="auto">0x</code>; a
+code that is not is left out. <code dir="auto">off</code> is no code of a boot, and a set without that capability gives the firmware none.
+The key says how the board is wired and what its firmware watches, which <a href="/tyto/docs/guides/emulate/">the emulation guide</a> tells how to
+find out; the emulator must have the port too.</p>
 <p>The <code dir="auto">lines</code> join the firmware’s pins to the node’s machine, for the computer the BMC powers. A line the file does not name is
 never touched. Every line named is set before the firmware runs and again at each reset of the board, whoever made it: the
 outputs to their inactive level, the inputs to what the machine holds then, the buttons released. A line is set again only
@@ -6686,4 +6744,4 @@ served, the one it started on and each a move of bundle took it to, in its statu
 </div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/roost/blob/main/docs/reference/roost.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/roost/docs/reference/keys/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>The keys of a machine</span></span></a><a href="/roost/docs/reference/sanitize-report/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Sanitize report</span></span></a></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
 		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
 		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
-	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of roost, licensed under <a rel="license" href="https://github.com/sineferro/roost/blob/v0.8.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of roost, licensed under <a rel="license" href="https://github.com/sineferro/roost/blob/v0.9.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>
