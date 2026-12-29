@@ -57,7 +57,10 @@ To use it with tyto, see [Run a BMC from its firmware image](/tyto/docs/guides/e
 
 - **PCI Express.** A stand-in for a card, with the IDs, link and serial number that you give it.
 - **BMC boards.** USB devices that a BMC presents to its host, and fixes to the ASPEED chips that BMCs are built on.
-- **Devices from outside.** A program beside QEMU can play an I2C device, and a machine with a vfio-user device can be saved.
+- **What a BMC sees of its host.** The POST codes of its boot, and for the AST2600 the eSPI bus. A program beside QEMU plays the
+  host's end.
+- **Devices from outside.** A program beside QEMU can play an I2C device, and a machine with a vfio-user device can be
+  saved. If the program behind that device ends, the machine runs on without it.
 - **A cloud's metadata address.** [Close it to the guest](/qemu-build/docs/#closing-an-address-to-the-guest), or lead it to a service of yours.
 
 [Every patch](/qemu-build/docs/#what-the-patches-add) is in the docs. This is not a QEMU project, and QEMU's maintainers do not

@@ -2,7 +2,7 @@
 // The answers are those of a run of examples/small-rack. Run it anew before you change a version.
 import type { Step } from './log.ts';
 
-export const ran = { parliament: 'v0.5.0', tyto: 'v0.15.0' };
+export const ran = { parliament: 'v0.6.0', tyto: 'v0.16.0' };
 
 export type Rack = { feeds: [boolean, boolean]; trays: 'on' | 'off' | 'dark' };
 export const start: Rack = { feeds: [true, true], trays: 'on' };
