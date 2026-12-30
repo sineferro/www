@@ -1,0 +1,254 @@
+---
+// One project: the packages and programs of the others that it uses, who uses it, and how its own packages depend on each other.
+import Graph from './Graph.astro';
+import { base, directoryOf, groupsOf, parted, reduced } from '../../lib/graph.mjs';
+import { anchor, called, kinds, packageCount, projects, said, sources, uses } from '../dependencies';
+
+const { name } = Astro.props;
+const project = projects.find((one) => one.name === name)!;
+const own = uses.filter(({ from }) => from === name);
+const imports = own.filter(({ kind }) => kind === 'imports');
+const others = own.filter(({ kind }) => kind !== 'imports');
+const users = uses.filter(({ to }) => to === name);
+
+const { inside, outside } = parted(project.packages);
+const groups = groupsOf(inside);
+const boxes = groups.map(({ name: id, packages, uses }) => {
+  const directory = directoryOf(packages[0]);
+  const box = { id: id || '.', uses: uses.map((one) => one || '.'), href: `#${anchor(directory)}` };
+  if (id === base)
+    return { ...box, title: 'Single packages that use no other', lines: packages, across: true, href: '#each-package' };
+  if (packages.length === 1) return { ...box, title: called(packages[0], name) };
+  return {
+    ...box,
+    title: called(directory, name),
+    lines: packages.map((path) => (path === directory ? '(itself)' : path.slice(directory.length + 1))),
+  };
+});
+const lines = reduced(groups.flatMap((group) => group.uses.map((to) => ({ from: group.name || '.', to: to || '.' }))));
+const usersOf = (path: string) => project.packages.filter(({ imports }) => imports.includes(path)).map((one) => one.path);
+const list = (paths: string[]) => paths.map((path) => called(path, name)).join(', ');
+const dirs = (packages: (typeof imports)[number]['packages']) => [...Map.groupBy(packages, ({ path }) => path.split('/')[0])];
+const listed = [
+  ...[...Map.groupBy(inside, ({ path }) => directoryOf(path))].map(([path, packages]) => ({
+    name: called(path, name),
+    id: anchor(path),
+    packages,
+  })),
+  ...(outside.length > 0 ? [{ name: 'Not in the picture', id: 'apart', packages: outside }] : []),
+];
+const isLibrary = !inside.some(({ main }) => main);
+---
+
+<div class="wide">
+  <p class="lead">
+    This is <a href={`/${name}/`}>{name}</a> {project.tag}. <a href="/dependencies/">All projects</a>
+  </p>
+
+  <h2 id="from-the-others">What it uses of the others</h2>
+  {own.length === 0 && <p>{name} uses none of the other projects.</p>}
+  {imports.length > 0 && <p>A number says how many packages of {name} import that one. Open it to see which.</p>}
+  {imports.map((use) => (
+    <section class="from imports">
+      <h3>
+        <a href={`/dependencies/${use.to}/`}>{use.to}</a>{' '}
+        <small>
+          {use.version}, {packageCount(use.packages.length)}, by <a href={sources(use)[0].href}>go.mod</a>
+        </small>
+      </h3>
+      <div class="dirs not-content">
+        {dirs(use.packages).map(([, packages]) => (
+          <div>
+            {packages.map(({ path, by }) => (
+              <details>
+                <summary>
+                  <code>{called(path, use.to)}</code>{' '}
+                  <span aria-label={`imported by ${packageCount(by.length)}`}>{by.length}</span>
+                </summary>
+                <p>{list(by)}</p>
+              </details>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+  {others.map((use) => (
+    <section class:list={['from', use.kind]}>
+      <h3>
+        <a href={`/dependencies/${use.to}/`}>{use.to}</a> <small>{use.version}</small>
+      </h3>
+      <p>
+        {kinds[use.kind].means} These say so:{' '}
+        {sources(use).map(({ text, href }, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={href}>{text}</a>
+          </>
+        ))}
+        .
+      </p>
+    </section>
+  ))}
+
+  <h2 id="used-by">What uses it</h2>
+  {users.length === 0 ? (
+    <p>None of the other projects uses {name}.</p>
+  ) : (
+    <ul>
+      {users.map((use) => (
+        <li>
+          <a href={`/dependencies/${use.from}/`}>{use.from}</a> {said({ ...use, version: undefined })}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <h2 id="its-packages">Its own packages</h2>
+  {inside.length === 0 ? (
+    <p>{name} has no Go packages.</p>
+  ) : (
+    <>
+      <p>
+        {isLibrary
+          ? `These are the ${packageCount(inside.length)} of the library.`
+          : `Its programs are made of these ${packageCount(inside.length)}.`}{' '}
+        A box is a directory, or a part of one, and stands above all that it uses. A line is left out if others already say as
+        much: that a uses c is not drawn where a uses b and b uses c. Pick a box for all that each of its packages imports.
+      </p>
+      <Graph label={`The packages of ${name}`} boxes={boxes} lines={lines} />
+      <h2 id="each-package">Each package</h2>
+      {outside.length > 0 && (
+        <p>
+          {packageCount(outside.length)} at the <a href="#apart">end</a> {outside.length === 1 ? 'is' : 'are'} for tests, examples
+          or other programs, and not in the picture.
+        </p>
+      )}
+      <div class="each not-content">
+        {listed.map(({ name: directory, id, packages }) => (
+          <section>
+            <h3 id={id}>{directory}</h3>
+            <dl>
+              {packages.map(({ path, imports }) => (
+                <div>
+                  <dt>
+                    <code>{called(path, name)}</code>
+                  </dt>
+                  <dd>{imports.length > 0 ? `imports ${list(imports)}` : 'imports no other'}</dd>
+                  {usersOf(path).length > 0 && <dd>is imported by {list(usersOf(path))}</dd>}
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .wide {
+    max-width: none !important;
+  }
+  .wide > :is(p, ul) {
+    max-width: 45rem;
+  }
+  .from {
+    margin-top: 1.75rem;
+    padding-inline-start: 1.1rem;
+    border-inline-start: 2.5px solid var(--signal-a);
+  }
+  .from.holds {
+    border-inline-start: 6px double var(--signal-b);
+  }
+  .from.starts {
+    border-inline-start: 2.5px dashed var(--sl-color-gray-2);
+  }
+  .from > * {
+    margin-top: 0.4rem !important;
+  }
+  h3 small {
+    font-family: var(--__sl-font);
+    font-size: var(--sl-text-sm);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--sl-color-gray-3);
+  }
+  .dirs {
+    margin-top: 0.9rem !important;
+    columns: 3 17rem;
+    column-gap: 2rem;
+  }
+  .dirs > div {
+    break-inside: avoid;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  summary {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    padding-block: 0.15rem;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.875rem;
+    color: var(--sl-color-white);
+    overflow-wrap: anywhere;
+  }
+  summary span {
+    font-variant-numeric: tabular-nums;
+    color: var(--sl-color-gray-3);
+  }
+  summary:hover code {
+    text-decoration: underline;
+    text-decoration-color: var(--signal-a);
+    text-underline-offset: 0.2em;
+  }
+  summary:focus-visible {
+    outline: 3px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  details p {
+    padding: 0.1rem 0 0.5rem 0.9rem;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--sl-color-gray-2);
+    overflow-wrap: anywhere;
+  }
+  .each {
+    columns: 2 24rem;
+    column-gap: 3rem;
+    margin-top: 1.5rem;
+  }
+  .each h3 {
+    margin-top: 1.25rem;
+    font-size: 1.0625rem;
+    scroll-margin-top: 5rem;
+    break-after: avoid;
+  }
+  .each h3:target {
+    color: var(--sl-color-text-accent);
+  }
+  .each div {
+    margin-top: 0.5rem;
+    break-inside: avoid;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .each code {
+    font-family: var(--__sl-font-mono);
+    color: var(--sl-color-white);
+  }
+  .each dd {
+    margin-inline-start: 0.9rem;
+    color: var(--sl-color-gray-2);
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+// The projects, and which one uses which.
+import Graph from './Graph.astro';
+import { kinds, projects, said, sources, uses } from '../dependencies';
+import { library } from '../home/words';
+
+const boxes = projects.map(({ name, tag }) => ({
+  id: name,
+  title: name,
+  lines: [tag ?? 'not released'],
+  href: `/dependencies/${name}/`,
+  uses: [...new Set(uses.filter(({ from }) => from === name).map(({ to }) => to))],
+  across: library.projects.some((one) => one.name === name),
+}));
+const used = (Object.keys(kinds) as (keyof typeof kinds)[]).filter((kind) => uses.some((use) => use.kind === kind));
+---
+
+<div class="wide">
+  <ul class="key not-content">
+    {used.map((kind) => (
+      <li>
+        <svg viewBox="0 0 56 12" aria-hidden="true">
+          <g class={`way ${kind}`}>
+            {kind === 'holds' && <path class="casing" d="M2 6 H54" />}
+            <path d="M2 6 H54" />
+          </g>
+        </svg>
+        <span>
+          <b>{kinds[kind].name}</b> {kinds[kind].means}
+        </span>
+      </li>
+    ))}
+  </ul>
+  <Graph large label="Which project uses which" boxes={boxes} lines={uses} />
+
+  <h2 id="in-words">In words</h2>
+  <dl>
+    {projects.map(({ name, tag }) => {
+      const own = uses.filter(({ from }) => from === name);
+      return (
+        <div>
+          <dt>
+            <a href={`/dependencies/${name}/`}>{name}</a> {tag}
+          </dt>
+          {own.length === 0 && <dd>uses none of the others</dd>}
+          {own.map((use) => (
+            <dd>
+              {said(use)}, by <a href={sources(use)[0].href}>{use.at[0].replace(/#.*/, '')}</a>
+            </dd>
+          ))}
+        </div>
+      );
+    })}
+  </dl>
+  <h2 id="what-is-not-drawn">What is not drawn</h2>
+  <p>
+    The projects test themselves against each other, in all directions, and those checks are left out. So is what you put together
+    yourself: owlet runs in a machine of tyto, and cuckoo beside one, but neither is built with it.
+  </p>
+</div>
+
+<style>
+  .wide {
+    max-width: none !important;
+  }
+  .wide > :is(dl, p) {
+    max-width: 45rem;
+  }
+  .key {
+    display: grid;
+    gap: 0.6rem 2rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--sl-text-sm);
+  }
+  .key li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .key svg {
+    width: 3.5rem;
+    margin-top: 0.3rem;
+  }
+  .key b {
+    display: block;
+    color: var(--sl-color-white);
+  }
+  @media (min-width: 50rem) {
+    .key {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  dt {
+    margin-top: 1rem;
+    color: var(--sl-color-gray-3);
+  }
+  dt a {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0.2rem 0 0 1.25rem;
+  }
+</style>

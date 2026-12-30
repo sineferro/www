@@ -1,0 +1,244 @@
+---
+// A drawing of boxes that use each other, once for a wide page and once for a phone. Each box is a link, so it works without a
+// script. That only lights what belongs to the box under the pointer or the focus.
+import { draw } from '../../lib/graph.mjs';
+
+interface Box {
+  id: string;
+  title: string;
+  lines?: string[]; // side by side in a box that goes across
+  href: string;
+  uses: string[];
+  across?: boolean;
+}
+interface Props {
+  label: string;
+  boxes: Box[];
+  lines: { from: string; to: string; kind?: string }[];
+  large?: boolean;
+}
+const { label, boxes, lines, large = false } = Astro.props;
+
+const size = large ? { title: 19, line: 13, pad: 16 } : { title: 13, line: 12, pad: 11 };
+const step = size.line * 1.4;
+const wide = (text: string, letter: number) => text.length * letter * 0.605;
+const name = (id: string) => boxes.find((box) => box.id === id)!.title;
+
+const drawings = [
+  { at: 'desk', width: large ? 860 : 1080, gap: large ? 56 : 18, rise: large ? 60 : 46 },
+  { at: 'phone', width: 350, gap: 12, rise: 40 },
+].map(({ at, ...options }) => {
+  const small = at === 'phone' && large;
+  const title = small ? 15 : size.title;
+  const pad = small ? 10 : size.pad;
+  const line = small ? 11 : size.line;
+  const linesOf = ({ lines = [], across }: Box) => {
+    if (!across) return lines;
+    const most = Math.floor((options.width - 2 * pad) / wide(' ', line));
+    return lines.reduce<string[]>((rows, text) => {
+      const longer = [rows.at(-1), text].filter(Boolean).join('   ');
+      return rows.length > 0 && longer.length <= most ? [...rows.slice(0, -1), longer] : [...rows, text];
+    }, []);
+  };
+  const sized = boxes.map((box) => {
+    const words = linesOf(box);
+    const width = Math.min(options.width, 2 * pad + Math.max(wide(box.title, title), ...words.map((text) => wide(text, line))));
+    return { id: box.id, across: box.across, width: Math.ceil(width), height: Math.ceil(2 * pad + title + words.length * step) };
+  });
+  return { at, title, pad, line, linesOf, ...draw(sized, lines, options) };
+});
+const boxOf = (id: string) => boxes.find((box) => box.id === id)!;
+const users = (id: string) => boxes.filter(({ uses }) => uses.includes(id)).map(({ id }) => id);
+---
+
+<dep-graph class="not-content">
+  {drawings.map(({ at, width, height, boxes: drawn, segments, title, pad, line, linesOf }) => (
+    <svg class={at} viewBox={`-2 -2 ${width + 4} ${height + 4}`} role="group" aria-label={label}>
+      <defs>
+        {['imports', 'holds', 'starts'].map((kind) => (
+          <marker
+            id={`${at}-${kind}`}
+            class={kind}
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="10"
+            markerHeight="10"
+            markerUnits="userSpaceOnUse"
+            orient="auto"
+          >
+            <path d="M0 0.5 L10 5 L0 9.5 Z" />
+          </marker>
+        ))}
+      </defs>
+      <g aria-hidden="true">
+        {segments.map(({ d, from, to, kind, end }) => (
+          <g class:list={['way', kind || 'imports']} data-from={from.join(' ')} data-to={to}>
+            {kind === 'holds' && <path class="casing" d={d} />}
+            <path d={d} marker-end={end ? `url(#${at}-${kind || 'imports'})` : undefined} />
+          </g>
+        ))}
+      </g>
+      {drawn.map(({ id, x, y, width, height }) => {
+        const box = boxOf(id);
+        return (
+          <a
+            href={box.href}
+            data-id={id}
+            data-uses={box.uses.join(' ')}
+            data-title={box.title}
+            aria-label={`${box.title}. Uses ${box.uses.map(name).join(', ') || 'none of the others'}.`}
+          >
+            <rect x={x} y={y} width={width} height={height} rx="5" />
+            <text class="title" x={x + pad} y={y + pad + title * 0.8} font-size={title}>
+              {box.title}
+            </text>
+            {linesOf(box).map((text, i) => (
+              <text class="more" x={x + pad} y={y + pad + title + step * (i + 0.85)} font-size={line}>
+                {text}
+              </text>
+            ))}
+          </a>
+        );
+      })}
+    </svg>
+  ))}
+  <p class="said" hidden></p>
+</dep-graph>
+
+<script>
+  customElements.define(
+    'dep-graph',
+    class extends HTMLElement {
+      connectedCallback() {
+        const said = this.querySelector<HTMLElement>('.said')!;
+        said.hidden = false;
+        const none = 'Point at a box, or go to it with the Tab key, to see what it uses and what uses it.';
+        said.textContent = none;
+        for (const svg of this.querySelectorAll('svg')) {
+          const boxes = [...svg.querySelectorAll<SVGAElement>('a[data-id]')];
+          const ways = [...svg.querySelectorAll<SVGGElement>('.way')];
+          const list = (text = '') => text.split(' ').filter(Boolean);
+          const show = (box?: SVGAElement) => {
+            svg.toggleAttribute('data-lit', Boolean(box));
+            const id = box?.dataset.id ?? '';
+            const uses = new Set(list(box?.dataset.uses));
+            const users = boxes.filter((one) => list(one.dataset.uses).includes(id));
+            for (const one of boxes) one.classList.toggle('lit', one === box || uses.has(one.dataset.id!) || users.includes(one));
+            for (const way of ways) way.classList.toggle('lit', way.dataset.to === id || list(way.dataset.from).includes(id));
+            if (!box) return void (said.textContent = none);
+            const names = (some: SVGAElement[]) => some.map((one) => one.dataset.title).join(', ') || 'none of the others';
+            const used = names(boxes.filter((one) => uses.has(one.dataset.id!)));
+            said.textContent = `${box.dataset.title} uses ${used}. It is used by ${names(users)}.`;
+          };
+          for (const box of boxes) {
+            box.addEventListener('pointerenter', () => show(box));
+            box.addEventListener('focus', () => show(box));
+            box.addEventListener('pointerleave', () => show());
+            box.addEventListener('blur', () => show());
+          }
+        }
+      }
+    },
+  );
+</script>
+
+<style>
+  dep-graph {
+    display: block;
+    margin-top: 1.5rem;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .phone {
+    display: none;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+  @media (max-width: 49.99rem) {
+    .phone {
+      display: block;
+    }
+    .desk {
+      display: none;
+    }
+  }
+  rect {
+    fill: var(--sl-color-gray-6);
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 1.5;
+  }
+  .title {
+    font-family: var(--__sl-font-mono);
+    font-weight: 600;
+    fill: var(--sl-color-white);
+  }
+  .more {
+    white-space: pre;
+    font-family: var(--__sl-font-mono);
+    fill: var(--sl-color-gray-2);
+  }
+  a:hover rect {
+    stroke: var(--sl-color-text-accent);
+  }
+  a:focus {
+    outline: none;
+  }
+  a:focus-visible rect {
+    stroke: var(--sl-color-text-accent);
+    stroke-width: 4;
+  }
+  .said {
+    min-height: 4.5em;
+    margin-top: 1rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+  a,
+  .way {
+    transition: opacity 0.15s;
+  }
+  [data-lit] :is(a, .way):not(.lit) {
+    opacity: 0.18;
+  }
+</style>
+<style is:global>
+  /* The lines of a use, in the drawings and in the key to them. */
+  .way path {
+    fill: none;
+    stroke-width: 2;
+  }
+  .way.imports path {
+    stroke: var(--signal-a);
+  }
+  .way.holds path {
+    stroke: var(--sl-color-bg);
+    stroke-width: 2.5;
+  }
+  .way.holds .casing {
+    stroke: var(--signal-b);
+    stroke-width: 6;
+  }
+  .way.starts path {
+    stroke: var(--sl-color-gray-2);
+    stroke-dasharray: 6 5;
+  }
+  marker.imports path {
+    fill: var(--signal-a);
+  }
+  marker.holds path {
+    fill: var(--signal-b);
+  }
+  marker.starts path {
+    fill: var(--sl-color-gray-2);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dep-graph * {
+      transition: none !important;
+    }
+  }
+</style>

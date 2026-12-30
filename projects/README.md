@@ -10,6 +10,17 @@ release:
 LOCAL_DOCS=tyto=../tyto,qemu-build=../qemu-build make
 ```
 
+## Which uses which
+
+The pages in `/dependencies/` are made of the same releases. `lib/dependencies.mjs` reads what a project uses of the others:
+
+- the packages that it imports, from `go.mod` and the import statements outside of tests
+- what its container image has inside, from the `FROM`, `ADD` and `COPY` lines of its Dockerfiles
+- what it starts, from the images and downloads that its YAML and `.env` files name
+
+`.github`, `docs` and `testdata` are left out, as is what a script does. `lib/graph.mjs` groups the packages and draws them. A new
+project is in the drawing once it is in `index.mjs` and has docs.
+
 ## A new release
 
 Dependabot looks once a day, and opens a pull request that changes the line in `releases/action.yml`: the commit, and the tag behind

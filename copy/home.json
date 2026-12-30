@@ -168,7 +168,7 @@
   },
   "catalog": {
     "title": "The projects",
-    "order": "From one machine and its data up to many machines and their network. [Why they are separate](/about/#why-they-are-separate)",
+    "order": "From one machine and its data up to many machines and their network. [Why they are separate](/about/#why-they-are-separate), and [which uses which](/dependencies/)",
     "lines": {
       "tyto": "One simulated server with a mock BMC, which speaks Redfish and IPMI. Your test cuts its power, hangs its BMC or fails its updates.",
       "roost": "The data of a machine, for tyto to serve: captured from a real BMC and from the server’s own system, sanitized and checked.",
