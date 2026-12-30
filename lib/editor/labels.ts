@@ -54,6 +54,7 @@ export const labels: Record<string, string> = {
   order: 'Below the heading',
   lines: 'What each is',
   beside: 'Parts and labs',
+  library: 'The library',
   begin: 'Where to begin',
   // the rest
   labels: 'Small labels',

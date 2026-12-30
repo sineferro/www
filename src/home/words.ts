@@ -222,3 +222,6 @@ export const layers = [
 
 // These are no layers. They go into tyto's machine, or are a part of tyto's, or use them all. So they stand below the picture.
 export const beside = layer(names.beside, 'owlet', 'cuckoo', 'qemu-build', 'belfry');
+
+// Nobody runs this one.
+export const library = layer(names.library, 'libhootl');

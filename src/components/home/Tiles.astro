@@ -1,10 +1,11 @@
 ---
-// The projects: the programs from the bottom layer up, then those in development, and last, under a rule, the parts that go with them.
+// The projects: the programs from the bottom layer up, then those in development, and under a rule the parts that go with them. Last comes
+// what nobody runs: the library.
 import Mark from './Mark.astro';
 import Words from './Words.astro';
 import QemuBuildIcon from '../QemuBuildIcon.astro';
 import Release from '../Release.astro';
-import { released, stateOf } from '../../home/facts';
+import { hasMark, released, stateOf } from '../../home/facts';
 import { catalog } from '../../home/words';
 
 const programs = Object.entries(catalog.lines);
@@ -13,6 +14,7 @@ const groups = [
   { id: 'programs', projects: programs.filter((program) => !developing.includes(program)) },
   { id: 'developing', projects: developing },
   { id: 'beside', projects: Object.entries(catalog.beside) },
+  { id: 'library', projects: Object.entries(catalog.library) },
 ];
 ---
 
@@ -23,8 +25,8 @@ const groups = [
     groups.map(({ id, projects }) => (
       <ul class:list={['tiles', id]}>
         {projects.map(([name, line]) => (
-          <li>
-            {name === 'qemu-build' ? <QemuBuildIcon /> : <Mark name={name} at="tile" grey={!released(name)} />}
+          <li class:list={{ unmarked: !hasMark(name) }}>
+            {name === 'qemu-build' ? <QemuBuildIcon /> : hasMark(name) && <Mark name={name} at="tile" grey={!released(name)} />}
             <div>
               <h3>{id === 'developing' ? name : <a href={`/${name}/`}>{name}</a>}</h3>
               <p>{line}</p>

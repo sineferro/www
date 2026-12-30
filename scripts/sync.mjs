@@ -2,12 +2,13 @@
 // directories LOCAL_DOCS names.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, rename, rm } from 'node:fs/promises';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { apiDocument, apiPage } from '../lib/api.mjs';
 import { withImports } from '../lib/embeds.mjs';
 import { convert, slugOf, titleOf } from '../lib/markdown.mjs';
 import { own, readPages, writePages } from '../lib/pages.mjs';
+import { dependenciesOf, file as dependenciesFile } from '../lib/dependencies.mjs';
 import { hasDocs } from '../lib/projects.mjs';
 import { local, site } from '../lib/site.mjs';
 
@@ -27,6 +28,20 @@ async function fetchTree({ repo, commit, follows }) {
   await rename(partial, dir);
   return dir;
 }
+
+const dependenciesPage = (name) => `---
+title: ${JSON.stringify(`What ${name} is built with`)}
+description: ${JSON.stringify(`The packages and programs of the other projects that ${name} uses, and how its own packages depend on each other.`)}
+template: splash
+editUrl: false
+prev: false
+next: false
+---
+
+import ProjectDependencies from '#components/ProjectDependencies.astro';
+
+<ProjectDependencies name=${JSON.stringify(name)} />
+`;
 
 // A project may have one or a list.
 const apisOf = ({ api = [] }) => [api].flat();
@@ -54,5 +69,11 @@ for (const { source, tree, texts, titles } of read.values()) {
   }
   for (const [file, text] of texts) add(`${slugOf(file) || 'index'}.md`, convert(text, file, source, titles, read));
   console.log(`${source.repo} ${local.get(source.repo) ?? source.tag}: ${pages.size - before} files`);
+}
+if (!site.alone) {
+  const dependencies = await dependenciesOf([...read.values()]);
+  await mkdir(path.dirname(dependenciesFile), { recursive: true });
+  await writeFile(dependenciesFile, JSON.stringify(dependencies));
+  for (const { name } of dependencies.projects) pages.set(`dependencies/${name}.mdx`, dependenciesPage(name));
 }
 await writePages(pages);

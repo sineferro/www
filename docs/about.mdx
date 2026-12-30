@@ -23,6 +23,8 @@ With one machine there could be many. [parliament](/parliament/) gives them the 
 * **Each fact has one owner.** tyto's model knows whether the power is on. Redfish and IPMI are only views of that, and a view can be wrong. So your test can have Redfish say "On" while the machine is off.
 * **You take only what you need.** To test a script against one BMC, tyto is enough. flightpath can run a network by itself, from a file.
 
+A drawing made from their code shows [which project uses which](/dependencies/).
+
 ## Where it is going
 
 A model and a real machine can be compared, and the difference says something either way. If you trust the machine, the model is wrong, and you [correct it](/#capture). If you trust the model, the machine has a fault. The first works today. The second is what augury, now in development, is to do for one machine, and codex for a whole cluster.

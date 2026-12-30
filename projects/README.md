@@ -10,6 +10,17 @@ release:
 LOCAL_DOCS=tyto=../tyto,qemu-build=../qemu-build make
 ```
 
+## Which uses which
+
+The pages in `/dependencies/` are made of the same releases. `lib/dependencies.mjs` reads what a project uses of the others:
+
+- the packages that it imports, from `go.mod` and the import statements outside of tests
+- what its container image has inside, from the `FROM`, `ADD` and `COPY` lines of its Dockerfiles
+- what it starts, from the images and downloads that its YAML and `.env` files name
+
+`.github`, `docs` and `testdata` are left out, as is what a script does. `lib/graph.mjs` groups the packages and draws them. A new
+project is in the drawing once it is in `index.mjs` and has docs.
+
 ## A new release
 
 Dependabot looks once a day, and opens a pull request that changes the line in `releases/action.yml`: the commit, and the tag behind
@@ -26,7 +37,7 @@ it. The file has the form of an action only so that Dependabot reads it, and not
 1. A page, `docs/NAME/index.mdx`, and a file here. If a part of it has another license, `except` says so in the footer of its docs.
 2. Its mark in `src/assets/marks`: `NAME.svg` for its page, `NAME-small.svg` in heavier lines, and `NAME-tiny.svg` for the line on a
    phone. roost and belfry lose their owl as they shrink: `-small` from 72 pixels, `-nest` from 48, `-tiny` from 24, and `-least`,
-   the crescent or the sun, below.
+   the crescent or the sun, below. A project without a mark is shown without one until the files are there.
 3. [Its place on the home page](../copy/README.md#a-new-project).
 
 Before its first release it has no line in `releases/action.yml`. Its docs are then in a build only where `LOCAL_DOCS` names it, and

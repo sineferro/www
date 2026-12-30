@@ -1,4 +1,5 @@
 // What the home page works out for itself, so that a release or another project in a scenario is one edit.
+import { existsSync } from 'node:fs';
 import { readProjects } from '../../lib/projects.mjs';
 import { catalog, type Name } from './words.ts';
 
@@ -24,6 +25,9 @@ export const released = (name: string, from?: Source[]) => stateOf(name, from) =
 
 // A part goes with the programs, as owlet does. Its mark has colours of its own.
 export const isPart = (name: string) => name in catalog.beside;
+
+// A project may have a page before it has a mark. qemu-build has an icon, which is drawn by a component of its own.
+export const hasMark = (name: string) => ['', '-small'].some((size) => existsSync(`src/assets/marks/${name}${size}.svg`));
 
 // The release whose docs are here, and its page. A project without releases is here at its main.
 export function releaseOf(name: string, from: Source[] = sources): { tag: string; href: string } | undefined {

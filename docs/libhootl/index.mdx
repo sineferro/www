@@ -1,0 +1,114 @@
+---
+title: libhootl
+description: Go packages for building simulators of hardware, and for testing software that manages hardware. The sineferro programs are built on them.
+template: splash
+prev: false
+next: false
+head:
+  - tag: title
+    content: 'libhootl: Go packages for hardware simulators | Sine Ferro'
+hero:
+  tagline: 'The Go packages that our programs are built on, for simulators of your own. HOOTL is short for hardware out of the loop.'
+  actions:
+    - text: Read the docs
+      link: /libhootl/docs/
+    - text: Source on GitHub
+      link: https://github.com/sineferro/libhootl
+---
+
+import { Code } from '@astrojs/starlight/components';
+import { tagOf } from '#home/facts';
+
+<div class="project">
+
+## Who it's for
+
+<div>
+
+You write a program in Go that stands in for hardware, or tests of software that manages hardware. This is a library: there is
+nothing to start.
+
+To test a tool against a simulated server, you need no code of ours. Take [tyto](/tyto/), or run [a lab](/belfry/docs/labs/).
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Get started
+
+<div>
+
+You need Go 1.27 and a unix system. Add it to your module:
+
+<Code code={`go get github.com/sineferro/libhootl@${tagOf('libhootl')}`} lang="sh" frame="none" />
+
+A test then moves the clock of the code that it tests, and never sleeps:
+
+```go
+c := clock.NewDriven(start)
+go ring(c, time.Hour) // the code under test
+if err := c.BlockUntil(1, 10*time.Second); err != nil {
+	t.Fatal(err)
+}
+c.Advance(time.Hour)
+```
+
+[Tests of code that waits](/libhootl/docs/guides/tests/) goes on from there. For a whole program, see
+[the simulated lamps of a house](/libhootl/docs/guides/program/).
+
+</div>
+
+</div>
+
+<div class="project">
+
+## What is in it
+
+<div>
+
+- **Time.** A clock that is passed as a value. It can be the real one, one that a test advances, or one that runs faster or slower.
+- **An API for the operator.** Tokens, a fixed word for each refusal, acts that can be scheduled, and an OpenAPI document.
+- **What servers speak.** The rules of Redfish with DMTF's schemas and messages, IPMI over LAN, and HTTP with every header line
+  as it was sent.
+- **Devices for QEMU.** PCI Express cards, I2C parts, and the server's end of a management controller's eSPI bus.
+- **Files, sockets and secrets.** Input with limits, state that is written whole, and credentials kept out of what is written.
+
+[All packages](/libhootl/docs/#documentation) are in the docs.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## What to expect
+
+<div>
+
+- **Take what you need.** No package makes you adopt the others.
+- **It knows no machine.** What a certain server has or gets wrong is data, and the form of that is [roost](/roost/)'s.
+- **It is v0.** A minor version may break the programs that use it, and only the newest release is supported.
+
+</div>
+
+</div>
+
+<div class="project guides">
+
+## [Docs](/libhootl/docs/)
+
+<div>
+
+- [A program and its API](/libhootl/docs/guides/program/)
+- [Devices for a machine in QEMU](/libhootl/docs/guides/devices/)
+- [Tests of code that waits](/libhootl/docs/guides/tests/)
+- [Which package to take](/libhootl/docs/architecture/#which-one-to-take)
+- [Design decisions](/libhootl/docs/design-decisions/)
+- [Bounds](/libhootl/docs/bounds/)
+- [Every package on pkg.go.dev](https://pkg.go.dev/github.com/sineferro/libhootl)
+
+</div>
+
+</div>

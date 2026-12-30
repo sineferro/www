@@ -3,8 +3,8 @@
 import Mark from './home/Mark.astro';
 import QemuBuildIcon from './QemuBuildIcon.astro';
 import Release from './Release.astro';
-import { released, stateOf } from '../home/facts';
-import { beside, layers } from '../home/words';
+import { hasMark, released, stateOf } from '../home/facts';
+import { beside, layers, library } from '../home/words';
 
 const developing = (projects: (typeof layers)[number]['projects']) => projects.every(({ name }) => stateOf(name) === 'developing');
 ---
@@ -28,21 +28,23 @@ const developing = (projects: (typeof layers)[number]['projects']) => projects.e
     ))
   }
 </ul>
-<section class="beside not-content">
-  <h3>{beside.name}</h3>
-  {
-    beside.projects.map(({ name, text }) => (
-      <div>
-        {name === 'qemu-build' ? <QemuBuildIcon /> : <Mark name={name} at="layer" grey={!released(name)} />}
-        <p>
-          <a href={`/${name}/`}>{name}</a>
-          {text}
-          <small><Release name={name} /></small>
-        </p>
-      </div>
-    ))
-  }
-</section>
+{
+  [beside, library].map(({ name, projects }) => (
+    <section class="beside not-content">
+      <h3>{name}</h3>
+      {projects.map(({ name, text }) => (
+        <div class:list={{ unmarked: !hasMark(name) }}>
+          {name === 'qemu-build' ? <QemuBuildIcon /> : hasMark(name) && <Mark name={name} at="layer" grey={!released(name)} />}
+          <p>
+            <a href={`/${name}/`}>{name}</a>
+            {text}
+            <small><Release name={name} /></small>
+          </p>
+        </div>
+      ))}
+    </section>
+  ))
+}
 
 <style>
   ul {
@@ -85,6 +87,9 @@ const developing = (projects: (typeof layers)[number]['projects']) => projects.e
     gap: 0.75rem;
     align-items: start;
   }
+  .unmarked {
+    grid-template-columns: 1fr;
+  }
   p {
     font-size: 0.9375rem;
     line-height: 1.4;
@@ -110,7 +115,7 @@ const developing = (projects: (typeof layers)[number]['projects']) => projects.e
     .beside {
       grid-template-columns: 7.5rem repeat(2, minmax(0, 1fr));
     }
-    .beside h3 {
+    .beside:has(div:nth-of-type(3)) h3 {
       grid-row: span 2;
     }
   }

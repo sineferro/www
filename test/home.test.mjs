@@ -11,10 +11,10 @@ import { card, ran as cardRan } from '../src/demos/card.ts';
 import { ran as fabricRan, report } from '../src/demos/fabric.ts';
 import { gpu, ran as gpuRan } from '../src/demos/gpu.ts';
 import { flip, ran, start, turnOn } from '../src/demos/rack.ts';
-import { depthOf, has, isPart, released, releaseOf, skips, stateOf, tagOf, waiting } from '../src/home/facts.ts';
+import { depthOf, has, hasMark, isPart, released, releaseOf, skips, stateOf, tagOf, waiting } from '../src/home/facts.ts';
 import { Player } from '../src/home/player.ts';
 import projects from '../projects/index.mjs';
-import { beside, capture, catalog, dial, engine, firmware, layers, scenarios, search, settings } from '../src/home/words.ts';
+import { beside, capture, catalog, dial, engine, firmware, layers, library, scenarios, search, settings } from '../src/home/words.ts';
 import { inOrder, names, sections } from '../src/home/sections.ts';
 import copy from '../copy/home.json' with { type: 'json' };
 import { textsOf } from '../lib/editor/marks.mjs';
@@ -495,7 +495,7 @@ test('a light that is lost grows where it stands', () => {
 const besides = beside.projects.map(({ name }) => name);
 
 test('each project with a file in projects/ is on the home page, and belfry is past development', () => {
-  const names = [...Object.keys(catalog.lines), ...Object.keys(catalog.beside)];
+  const names = [...Object.keys(catalog.lines), ...Object.keys(catalog.beside), ...Object.keys(catalog.library)];
   for (const { repo } of projects) assert.ok(names.includes(repo.split('/')[1]), repo);
   assert.equal(stateOf('belfry') === 'developing', false);
 });
@@ -509,6 +509,19 @@ test('the layers have the programs once, those in development on top, and the ti
 test('what goes with the programs is no layer, and the home page and the About page have the same of it', () => {
   assert.deepEqual(besides, Object.keys(catalog.beside));
   assert.deepEqual(besides.filter((name) => name in catalog.lines), []);
+});
+
+test('the library stands apart from the programs and their parts, on the home page and the About page', () => {
+  const names = library.projects.map(({ name }) => name);
+  assert.deepEqual(names, Object.keys(catalog.library));
+  assert.deepEqual(names.filter((name) => name in catalog.lines || besides.includes(name)), []);
+});
+
+test('a project without a mark is shown without one, and only that', () => {
+  assert.deepEqual(['tyto', 'cuckoo', 'qemu-build', 'nobody'].map(hasMark), [true, true, true, false]);
+  for (const name of ['home/Tiles', 'Layers', 'Hero']) {
+    assert.match(readFileSync(new URL(`../src/components/${name}.astro`, import.meta.url), 'utf8'), /hasMark\(/, name);
+  }
 });
 
 test('the home page has the sections that are listed, each once and in that order', () => {

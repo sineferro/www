@@ -1,0 +1,11 @@
+---
+title: Which project uses which
+description: How the Sine Ferro projects depend on each other, drawn from the code of their releases.
+template: splash
+---
+
+import ProjectsGraph from '#components/ProjectsGraph.astro';
+
+Each project stands above those that it uses. The drawing is made from the files of the releases that this site has the docs of, each time the site is built. Pick a project to see which packages it takes from the others, and how its own depend on each other.
+
+<ProjectsGraph />
