@@ -25,8 +25,10 @@ home page. Edit them at http://127.0.0.1:4321/keystatic while `make dev` runs, o
 ## A new project
 
 - its sentence in `catalog.lines` of `home.json`, which makes its tile. The tiles go up through the layers. One that only goes with
-  the programs, as owlet does, is a part and has it in `catalog.beside`
-- its line for the About page in `lines` of `layers.json`, and its place in `layers` or `beside` of `src/home/words.ts`
+  the programs, as owlet does, is a part and has it in `catalog.beside`, and one that
+  nobody runs, as libhootl, in `catalog.library`
+- its line for the About page in `lines` of `layers.json`, and its place in `layers`, `beside` or `library` of
+  `src/home/words.ts`
 
 One that takes part in a scenario also needs:
 

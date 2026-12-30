@@ -5,6 +5,7 @@ description: The releases whose docs the site has
 runs:
   using: composite
   steps:
+    - uses: sineferro/libhootl@9786dbe1d00f0c854fb4116cc787dfee5cd699b7 # v0.1.0
     - uses: sineferro/tyto@e89e1173b0994951f45315b6bf625cc99a9e378a # v0.16.1
     - uses: sineferro/roost@158a103d04dd20edd5a7720aaa91c81ebd24c2ef # v0.9.1
     - uses: sineferro/qemu-build@ff47e548f0bac6932a97587c51a43af0df015bac # 11.2.0-sineferro-5

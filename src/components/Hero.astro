@@ -5,18 +5,18 @@ import RoostMark from './RoostMark.astro';
 import SineFerroMark from './SineFerroMark.astro';
 import TytoMark from './TytoMark.astro';
 import Words from './home/Words.astro';
-import { isPart } from '../home/facts';
+import { hasMark, isPart, stateOf } from '../home/facts';
 import { sections } from '../home/sections';
 import { hero as words } from '../home/words';
 
 const { id, entry } = Astro.locals.starlightRoute;
 const { title, hero } = entry.data;
 const home = id === '';
-const family = ['parliament', 'flightpath', 'owlet', 'cuckoo', 'belfry', 'qemu-build'].includes(id);
-const Mark = { tyto: TytoMark, roost: RoostMark }[id] ?? (family ? ProjectMark : SineFerroMark);
+const Mark = { tyto: TytoMark, roost: RoostMark }[id] ?? (hasMark(id) ? ProjectMark : SineFerroMark);
+const marked = stateOf(id) === 'developing' || Mark !== SineFerroMark;
 ---
 
-<section class:list={['hero', { near: home }]}>
+<section class:list={['hero', { near: home, unmarked: !marked }]}>
   <div>
     {!home && <Breadcrumbs />}
     <h1 id="_top" class:list={{ name: !home, long: title.length > 7 }}>
@@ -35,7 +35,7 @@ const Mark = { tyto: TytoMark, roost: RoostMark }[id] ?? (family ? ProjectMark :
       {hero?.actions.map(({ text, link }) => <a href={link}>{text}</a>)}
     </div>
   </div>
-  <Mark name={id} class={home ? undefined : 'drawn'} />
+  {marked && <Mark name={id} class={home ? undefined : 'drawn'} />}
 </section>
 
 <style>
@@ -53,6 +53,9 @@ const Mark = { tyto: TytoMark, roost: RoostMark }[id] ?? (family ? ProjectMark :
       column-gap: clamp(2rem, 4vw, 4rem);
       grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     }
+  }
+  .hero.unmarked {
+    grid-template-columns: minmax(0, 1fr);
   }
   h1 {
     font-size: clamp(2.5rem, 6vw, 4.25rem);

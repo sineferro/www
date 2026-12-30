@@ -3,7 +3,8 @@
     "design": "Diagnosis and design",
     "many": "Many machines",
     "one": "One machine",
-    "beside": "Parts and labs"
+    "beside": "Parts and labs",
+    "library": "For builders"
   },
   "lines": {
     "codex": "Finds where a real cluster differs from its design",
@@ -15,6 +16,7 @@
     "owlet": "Shows the programs in the machine its state, such as that of its GPUs",
     "cuckoo": "Cards on the machine’s PCI bus, first a network card",
     "qemu-build": "The QEMU that tyto boots virtual machines with",
-    "belfry": "Machines to start from, and labs with real tools"
+    "belfry": "Machines to start from, and labs with real tools",
+    "libhootl": "The Go packages that the programs are built on, for whoever builds a simulator like these"
   }
 }

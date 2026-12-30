@@ -183,6 +183,9 @@
       "qemu-build": "The QEMU that tyto boots virtual machines with: a pinned, verified build with patches.",
       "belfry": "Simulated machines that anyone can start, and labs in which real open source tools work on them."
     },
+    "library": {
+      "libhootl": "The Go packages that our programs are built on: a clock that a test can move, Redfish and IPMI, devices for QEMU. There is nothing to run. It is for whoever builds a simulator like these."
+    },
     "begin": "No hardware needed: [run a lab](/belfry/docs/labs/), [test a tool against a simulated machine](/tyto/docs/guides/test-a-tool/), or [make your first roost](/roost/docs/guides/first-roost/)."
   },
   "labels": {

@@ -30,11 +30,13 @@ test('a title set for the file wins over its heading', () => {
   assert.match(page('# Long name\n', 'README.md'), /title: "R"/);
 });
 
-const banner = '<img src="docs/r.svg" alt="" width="150" align="right">\n\n[![unit tests][tests badge]][tests] [![release][release badge]][releases]\n';
+const mark = '<img src="docs/r.svg" alt="" width="150" align="right">\n';
+const badges = '[![unit tests][tests badge]][tests] [![release][release badge]][releases]\n';
+const banner = `${mark}\n${badges}`;
 const badge = '[tests badge]: https://example.org/unit.svg\n';
 
 test('the mark and the badges at the top of a README are left out', () => {
-  for (const top of [banner, banner.split('\n\n').reverse().join('\n\n'), '[![check](https://example.org/a.svg)](https://example.org/a)\n']) {
+  for (const top of [banner, `${badges}\n${mark}`, '[![check](https://example.org/a.svg)](https://example.org/a)\n']) {
     const out = page(`# Long name\n\n${top}\n${badge}\nText.\n`, 'README.md');
     assert.match(out, /---\n\n\[tests badge\]: https:\/\/example.org\/unit.svg\n\nText\.\n$/, top);
   }
