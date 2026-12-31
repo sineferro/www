@@ -3,6 +3,7 @@
 import Graph from './Graph.astro';
 import { base, directoryOf, groupsOf, parted, reduced } from '../../lib/graph.mjs';
 import { anchor, called, kinds, packageCount, projects, said, sources, uses } from '../dependencies';
+import { library } from '../home/words';
 
 const { name } = Astro.props;
 const project = projects.find((one) => one.name === name)!;
@@ -11,7 +12,8 @@ const imports = own.filter(({ kind }) => kind === 'imports');
 const others = own.filter(({ kind }) => kind !== 'imports');
 const users = uses.filter(({ to }) => to === name);
 
-const { inside, outside } = parted(project.packages);
+const isLibrary = library.projects.some((one) => one.name === name);
+const { inside, outside } = parted(project.packages, isLibrary);
 const groups = groupsOf(inside);
 const boxes = groups.map(({ name: id, packages, uses }) => {
   const directory = directoryOf(packages[0]);
@@ -37,7 +39,6 @@ const listed = [
   })),
   ...(outside.length > 0 ? [{ name: 'Not in the picture', id: 'apart', packages: outside }] : []),
 ];
-const isLibrary = !inside.some(({ main }) => main);
 ---
 
 <div class="wide">

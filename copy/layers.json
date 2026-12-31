@@ -11,12 +11,13 @@
     "augury": "Finds the failing part of one real machine",
     "parliament": "The power, cooling and cables that they share",
     "flightpath": "The network over those cables",
+    "updraft": "What a lost feed or a stopped pump does to them",
     "tyto": "The machine and its BMC",
     "roost": "The data that says which machine it is",
     "owlet": "Shows the programs in the machine its state, such as that of its GPUs",
     "cuckoo": "Cards on the machine’s PCI bus, first a network card",
     "qemu-build": "The QEMU that tyto boots virtual machines with",
     "belfry": "Machines to start from, and labs with real tools",
-    "libhootl": "The Go packages that the programs are built on, for whoever builds a simulator like these"
+    "libhootl": "The Go packages that the programs are built on, and small programs for images of firmware"
   }
 }

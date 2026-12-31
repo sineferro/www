@@ -80,10 +80,16 @@ One command, `roost`, and the Go packages behind it.
 - [Verify the result](/roost/docs/security/#before-you-share-a-capture)
 
   `roost capture verify` scans a sanitized capture for anything that was missed. A report says what was replaced. Read it before you share.
+- [Make a machine up](/roost/docs/guides/fill/)
+
+  `roost capture fill` puts names and numbers of your own into a sanitized capture, so that it reads as that of an invented machine.
 - [Describe the machine](/roost/docs/reference/roost/)
 
   Plain YAML says how its controllers answer, what hardware it has, and which client flows run against it. Its PCI bus comes from what `lspci` lists
   on the server itself.
+- [Say where things are](/roost/docs/guides/layouts/)
+
+  A layout has the place of each part in a machine, of each machine in a rack, and of each rack in a hall.
 - [Check the data](/roost/docs/reference/roost/#roost-check)
 
   `roost check` checks the form of every file, and that the files it refers to are there.
@@ -133,6 +139,8 @@ New to roost? Read the [concepts](/roost/docs/concepts/), then make [your first 
 - [Capture a BMC](/roost/docs/guides/capture/)
 - [Record a client](/roost/docs/guides/record/)
 - [Characterize a machine](/roost/docs/guides/characterize/)
+- [Say where things are](/roost/docs/guides/layouts/)
+- [Make up a machine from a capture](/roost/docs/guides/fill/)
 - [Roost reference](/roost/docs/reference/roost/)
 - [Capabilities](/roost/docs/reference/capabilities/)
 - [CLI reference](/roost/docs/reference/cli/)

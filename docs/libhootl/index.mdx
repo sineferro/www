@@ -1,6 +1,6 @@
 ---
 title: libhootl
-description: Go packages for building simulators of hardware, and for testing software that manages hardware. The sineferro programs are built on them.
+description: Go packages for building simulators of hardware, and for testing software that manages hardware. Beside them are small programs for images of firmware.
 template: splash
 prev: false
 next: false
@@ -26,7 +26,7 @@ import { tagOf } from '#home/facts';
 <div>
 
 You write a program in Go that stands in for hardware, or tests of software that manages hardware. This is a library: there is
-nothing to start.
+nothing to start. If you have an image of firmware to look into, take [the tools](#tools-for-images-of-firmware) beside it.
 
 To test a tool against a simulated server, you need no code of ours. Take [tyto](/tyto/), or run [a lab](/belfry/docs/labs/).
 
@@ -70,12 +70,39 @@ c.Advance(time.Hour)
 
 - **Time.** A clock that is passed as a value. It can be the real one, one that a test advances, or one that runs faster or slower.
 - **An API for the operator.** Tokens, a fixed word for each refusal, acts that can be scheduled, and an OpenAPI document.
-- **What servers speak.** The rules of Redfish with DMTF's schemas and messages, IPMI over LAN, and HTTP with every header line
-  as it was sent.
-- **Devices for QEMU.** PCI Express cards, I2C parts, and the server's end of a management controller's eSPI bus.
-- **Files, sockets and secrets.** Input with limits, state that is written whole, and credentials kept out of what is written.
+- **What servers speak.** The rules of Redfish with DMTF's schemas and messages, IPMI with its sensor and event
+  records and its sessions over LAN, and HTTP with every header line as it was sent.
+- **Devices for QEMU.** PCI Express cards, parts on I2C and SPI, a device whose firmware a controller updates by PLDM, and the
+  server's end of a management controller's eSPI bus.
+- **Files and sockets.** Input with limits, and state that is written whole.
+- **Texts that are fit to share.** Other values in place of the names and numbers that tell a machine, and secrets hidden.
+- **Releases.** A tool that checks a program before it is released, and a GitHub action that runs the program of a release beside
+  the steps of a job.
 
 [All packages](/libhootl/docs/#documentation) are in the docs.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## Tools for images of firmware
+
+<div>
+
+Eleven small programs look into an image of firmware, and most can change it. They need neither root nor a mount, and know no
+certain product. `survey` tells what is where in an image of which you know nothing:
+
+```sh frame="none"
+go install github.com/sineferro/libhootl/tools/survey@latest
+survey list --in flash.img
+```
+
+The others are each for one kind of content: `fdt`, `fit`, `flash`, `imgfs`, `initrd`, `jed`, `kernel`, `pe`, `ubootenv` and `uefi`.
+No program makes or renews a signature. [Their page](/libhootl/docs/tools/) shows how to use each.
+
+They are a module of their own with versions of their own, so your program takes on nothing of theirs with the library.
 
 </div>
 
@@ -104,6 +131,9 @@ c.Advance(time.Hour)
 - [A program and its API](/libhootl/docs/guides/program/)
 - [Devices for a machine in QEMU](/libhootl/docs/guides/devices/)
 - [Tests of code that waits](/libhootl/docs/guides/tests/)
+- [A release of a program](/libhootl/docs/guides/release/)
+- [A program in a workflow of GitHub](/libhootl/docs/guides/run-release/)
+- [Tools for images of firmware](/libhootl/docs/tools/)
 - [Which package to take](/libhootl/docs/architecture/#which-one-to-take)
 - [Design decisions](/libhootl/docs/design-decisions/)
 - [Bounds](/libhootl/docs/bounds/)

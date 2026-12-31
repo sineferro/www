@@ -211,12 +211,12 @@ export const capture = {
   ] as { name: string; from: [Origin, Origin, Origin] }[],
 };
 
-// From the top down, as they are drawn. The two of a layer stand side by side.
+// From the top down, as they are drawn. Two stand side by side.
 const { names, lines } = layersCopy;
 const layer = (name: string, ...projects: (keyof typeof lines)[]) => ({ name, projects: projects.map((name) => ({ name, text: lines[name] })) });
 export const layers = [
   layer(names.design, 'codex', 'augury'),
-  layer(names.many, 'parliament', 'flightpath'),
+  layer(names.many, 'parliament', 'flightpath', 'updraft'),
   layer(names.one, 'tyto', 'roost'),
 ];
 

@@ -7,5 +7,6 @@ import parliament from './parliament.mjs';
 import qemuBuild from './qemu-build.mjs';
 import roost from './roost.mjs';
 import tyto from './tyto.mjs';
+import updraft from './updraft.mjs';
 
-export default [tyto, roost, parliament, flightpath, owlet, cuckoo, belfry, qemuBuild, libhootl];
+export default [tyto, roost, parliament, flightpath, updraft, owlet, cuckoo, belfry, qemuBuild, libhootl];
