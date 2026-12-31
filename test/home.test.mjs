@@ -170,7 +170,7 @@ test('a mark in the lists of projects is grey until the project is released', ()
 
 test('the marks of the parts have colours of their own, and those of the programs do not', () => {
   assert.deepEqual(['owlet', 'cuckoo', 'qemu-build', 'belfry'].filter((name) => !isPart(name)), []);
-  assert.deepEqual(['tyto', 'roost', 'parliament', 'flightpath', 'codex', 'augury'].filter(isPart), []);
+  assert.deepEqual(['tyto', 'roost', 'parliament', 'flightpath', 'updraft', 'codex', 'augury'].filter(isPart), []);
   const marks = new URL('../src/assets/marks/', import.meta.url);
   for (const file of readdirSync(marks)) assert.doesNotMatch(readFileSync(new URL(file, marks), 'utf8'), /stop-color="#/, file);
 });

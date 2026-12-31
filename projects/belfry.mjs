@@ -10,7 +10,7 @@ export default {
     { label: 'Overview', slug: '' },
     {
       label: 'Examples',
-      items: ['examples/server', 'examples/server-with-dpu', 'examples/capture'],
+      items: ['examples/server', 'examples/server-with-dpu', 'examples/capture', 'examples/github-actions'],
     },
     {
       label: 'Labs',

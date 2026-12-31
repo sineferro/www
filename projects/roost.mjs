@@ -17,6 +17,8 @@ export default {
         'guides/record',
         'guides/characterize',
         'guides/author',
+        'guides/layouts',
+        'guides/fill',
         'guides/old-roost',
       ],
     },

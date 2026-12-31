@@ -21,8 +21,11 @@ test('a program is made of what its commands reach, and the rest is apart', () =
 });
 
 test('a library is all of its packages but for its commands', () => {
-  const { inside, outside } = parted(packages({ clock: [], 'examples/lamp': ['clock'], files: [] }, ['examples/lamp']));
-  assert.deepEqual([paths(inside), paths(outside)], [['clock', 'files'], ['examples/lamp']]);
+  const { inside, outside } = parted(
+    packages({ clock: [], 'cmd/release': ['cli'], cli: [], 'examples/lamp': ['clock'] }, ['cmd/release', 'examples/lamp']),
+    true,
+  );
+  assert.deepEqual([paths(inside), paths(outside)], [['clock', 'cli'], ['cmd/release', 'examples/lamp']]);
 });
 
 test('packages are grouped by directory, each of internal/ by itself, with what the groups use', () => {

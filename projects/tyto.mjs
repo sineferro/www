@@ -40,6 +40,7 @@ export default {
         'guides/emulate',
         'guides/scenarios',
         'guides/run-scenarios',
+        'guides/github-action',
         'guides/characterize',
         'guides/compare',
         'guides/add-a-capability',

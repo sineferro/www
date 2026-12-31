@@ -1,0 +1,121 @@
+---
+title: updraft
+description: Works out the power and heat of racks and rooms, from a file that describes them. It says what fails and in which order.
+template: splash
+prev: false
+next: false
+head:
+  - tag: title
+    content: 'updraft: the power and heat of racks and rooms | Sine Ferro'
+hero:
+  tagline: 'Works out the power and heat of racks and rooms. You describe them in a file, and what goes wrong in another. updraft says which breaker opens, what goes dark, and what gets warm.'
+  actions:
+    - text: Read the docs
+      link: /updraft/docs/
+    - text: Source on GitHub
+      link: https://github.com/sineferro/updraft
+---
+
+import { Code } from '@astrojs/starlight/components';
+import { tagOf } from '#home/facts';
+
+<div class="project">
+
+## Get started
+
+<div>
+
+You need Go 1.27, git, and a unix system. This checks the hall that comes with the code, and takes one of its feeds away:
+
+<Code code={`git clone --depth 1 --branch ${tagOf('updraft')} https://github.com/sineferro/updraft
+cd updraft
+go build -o updraft .
+./updraft check examples/hall.yaml
+./updraft run examples/hall.yaml examples/lost-feed.yaml`} lang="sh" frame="none" />
+
+The answer of the last command begins so:
+
+```text frame="none"
+AT       WHAT            OF
+10s      > feed/off      a
+1m17.4s  breaker/opened  b
+1m17.4s  device/dark     liquid/t1, liquid/t2, liquid/t3 and 197 more
+```
+
+Feed `a` was switched off. Feed `b` had to carry all, and its breaker opened. The hall is invented, and so are most of its numbers.
+[A first plant](/updraft/docs/guide/) goes on from here, and loses an air handler, the pumps and more.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## What it works out
+
+<div>
+
+- **Power.** Feeds, breakers by their trip curves, supplies, PDUs, UPSs with batteries, transfer switches and generators, and
+  programs that cap machines.
+- **Air.** Open and contained aisles, air handlers, and cooled rear doors.
+- **Coolant.** Loops with pumps, manifolds, and chillers.
+- **The inside of a machine.** What its parts and fans draw, and how warm they get.
+
+[When an air handler is lost](/updraft/docs/containment-and-doors/) shows what containment and doors change.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## What not to take from it
+
+<div>
+
+- **How long is left.** Its times for warming air were off by many times against published measurements of rooms. Take from it what
+  fails, and in which order.
+- **The design of a real room.** It is a small model with few numbers, and does not simulate how air flows.
+- **More than you put in.** If your numbers are invented, so are the answers. `updraft check` lists each number that you left out.
+
+It has not been compared with a room or a machine of ours. [Stand-ins](/updraft/docs/stand-ins/) lists what it assumes.
+
+</div>
+
+</div>
+
+<div class="project">
+
+## By itself, or in a simulator
+
+<div>
+
+updraft can run by itself, from its files. It is also a Go library without a clock or a network, so that a program can step it.
+[tyto](/tyto/) does so for the heat inside a simulated machine, and [parliament](/parliament/) for a whole site.
+
+If you have only the power and cooling of a room, use updraft. If your software watches the machines in it, use parliament.
+
+</div>
+
+</div>
+
+<div class="project guides">
+
+## [Docs](/updraft/docs/)
+
+<div>
+
+New to updraft? Begin with [a first plant](/updraft/docs/guide/).
+
+- [When an air handler is lost](/updraft/docs/containment-and-doors/)
+- [The plant file](/updraft/docs/reference/plant-file/)
+- [The scenario file](/updraft/docs/reference/scenario-file/)
+- [CLI reference](/updraft/docs/reference/cli/)
+- [The equations for power](/updraft/docs/math/power/)
+- [The equations for a room](/updraft/docs/math/room/)
+- [What it assumes](/updraft/docs/stand-ins/)
+- [Design](/updraft/docs/design/)
+
+</div>
+
+</div>
