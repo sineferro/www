@@ -1,6 +1,6 @@
 ---
 title: updraft
-description: Works out the power and heat of racks and rooms, from a file that describes them. It says what fails and in which order.
+description: Works out the power and heat of racks and rooms, from files that describe them. It says what fails and in which order.
 template: splash
 prev: false
 next: false
@@ -8,7 +8,7 @@ head:
   - tag: title
     content: 'updraft: the power and heat of racks and rooms | Sine Ferro'
 hero:
-  tagline: 'Works out the power and heat of racks and rooms. You describe them in a file, and what goes wrong in another. updraft says which breaker opens, what goes dark, and what gets warm.'
+  tagline: 'Works out the power and heat of racks and rooms. You describe them in the files of a roost, and what goes wrong in a scenario. updraft says which breaker opens, what goes dark, and what gets warm.'
   actions:
     - text: Read the docs
       link: /updraft/docs/
@@ -25,13 +25,13 @@ import { tagOf } from '#home/facts';
 
 <div>
 
-You need Go 1.27, git, and a unix system. This checks the hall that comes with the code, and takes one of its feeds away:
+You need Go 1.27, git, and a unix system. (A release also has [programs and an image](/updraft/docs/#install).) This checks the hall that comes with the code, and takes one of its feeds away:
 
 <Code code={`git clone --depth 1 --branch ${tagOf('updraft')} https://github.com/sineferro/updraft
 cd updraft
 go build -o updraft .
-./updraft check examples/hall.yaml
-./updraft run examples/hall.yaml examples/lost-feed.yaml`} lang="sh" frame="none" />
+./updraft check --roost examples/roost hall
+./updraft run --roost examples/roost hall examples/scenarios/lost-feed.yaml`} lang="sh" frame="none" />
 
 The answer of the last command begins so:
 
@@ -90,8 +90,8 @@ It has not been compared with a room or a machine of ours. [Stand-ins](/updraft/
 
 <div>
 
-updraft can run by itself, from its files. It is also a Go library without a clock or a network, so that a program can step it.
-[tyto](/tyto/) does so for the heat inside a simulated machine, and [parliament](/parliament/) for a whole site.
+updraft can run by itself, from those files, and [as a service](/updraft/docs/guide/#run-it-as-a-service) that answers over HTTP. Its model is also a Go library without a
+clock or a network, so that a program can step it. [tyto](/tyto/) does so for the heat inside a simulated machine, and [parliament](/parliament/) for a whole site.
 
 If you have only the power and cooling of a room, use updraft. If your software watches the machines in it, use parliament.
 
@@ -108,9 +108,10 @@ If you have only the power and cooling of a room, use updraft. If your software 
 New to updraft? Begin with [a first plant](/updraft/docs/guide/).
 
 - [When an air handler is lost](/updraft/docs/containment-and-doors/)
-- [The plant file](/updraft/docs/reference/plant-file/)
+- [A plant of your own](/updraft/docs/guides/plant/)
 - [The scenario file](/updraft/docs/reference/scenario-file/)
 - [CLI reference](/updraft/docs/reference/cli/)
+- [Operator API](/updraft/docs/reference/operator-api/)
 - [The equations for power](/updraft/docs/math/power/)
 - [The equations for a room](/updraft/docs/math/room/)
 - [What it assumes](/updraft/docs/stand-ins/)
