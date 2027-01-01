@@ -31,8 +31,12 @@ BASE=/pr-preview/pr-1 npm run preview
 Each works with `make` and as a repository variable in CI.
 
 - `SITE=https://example.org` builds for another address
-- `CF_ANALYTICS` is a Cloudflare Web Analytics token, to count page views and load times. Without it the pages load nothing from
-  elsewhere. Previews count too, under `/pr-preview/`
+- `CF_ANALYTICS` is a Cloudflare Web Analytics token, to count page views and load times. Previews count too, under
+  `/pr-preview/`
+- `SENTRY_DSN` is the DSN of a Sentry project, to get the errors of the pages, and the load times of one visit in ten. Previews report
+  as the environment `preview`, and every visit to them. `sentry.client.config.ts` has the settings
+
+Without the last two the pages load nothing from elsewhere.
 
 ## The docs of one project alone
 
