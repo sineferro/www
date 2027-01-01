@@ -1,0 +1,1031 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>[Preview of pull request 15] Bounds | Sine Ferro</title><link rel="canonical" href="https://www.sineferro.dev/pr-preview/pr-15/parliament/docs/bounds/"/><link rel="sitemap" href="/pr-preview/pr-15/sitemap-index.xml"/><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;983eb9a81fca4ce9b569d9465baa9abb&quot;}"></script><link rel="shortcut icon" href="/pr-preview/pr-15/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Bounds"/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.sineferro.dev/pr-preview/pr-15/parliament/docs/bounds/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:site_name" content="Sine Ferro"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:image" content="https://www.sineferro.dev/social.png"/><meta property="og:image:alt" content="Sine Ferro: Break the hardware you don’t have"/><meta name="robots" content="noindex"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-15/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-15/_astro/common.C7vg7Kxv.css"><script type="module" src="/pr-preview/pr-15/_astro/page.B2f-9oQg.js"></script><script>globalThis.SENTRY_RELEASE={id:"b20a7051d31f7bc0089c3848a5aca3f8794ea1cc"};</script><style>
+  .not-live { position: fixed; z-index: 1000; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: center; text-align: center; padding: 0.875rem 1rem 0.5rem; background: repeating-linear-gradient(-45deg, #111 0 10px, #ffb000 10px 20px) top / 100% 6px no-repeat #ffb000; color: #111; font: 600 1rem/1.4 system-ui, sans-serif; }
+  .not-live a { color: inherit; }
+  html::after { content: ''; position: fixed; z-index: 999; inset: 0; border: 4px solid #ffb000; pointer-events: none; }
+  body { padding-bottom: 5rem; }</style></head><body data-astro-cid-g5ptsecz><aside class="not-live" aria-label="Preview"><span>Preview of pull request 15. This is not the live site.</span> <a href="https://www.sineferro.dev/">Go to the live site</a></aside><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-15/" class="site-title sl-flex" data-astro-cid-6rvad3va><img class="light:sl-hidden print:hidden" alt src="/pr-preview/pr-15/_astro/mark-dark.Cj_8xD_j.svg" width="50" height="39" data-astro-cid-6rvad3va><img class="dark:sl-hidden print:block" alt src="/pr-preview/pr-15/_astro/mark-light.CaurTnH-.svg" width="50" height="39" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Sine Ferro</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-15/_astro/Search.astro_astro_type_script_index_0_lang.CCEeFaCv.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-15/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1g49x8s" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>About parliament</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/concepts/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Concepts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/security/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Security</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/getting-started/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Getting started</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/making-a-site/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Making a site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/your-own-rack/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Your own rack</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/operator/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Running a site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/parts/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A site in parts</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/flightpath-beside/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A flightpath beside the site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/power-and-heat/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Power and heat of a site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/updraft-beside/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>An updraft beside the site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/scenarios/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Scenarios</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/github-action/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Test in a GitHub workflow</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/fabric-report/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>What the network of a site is worth</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/routes-report/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>What the routes of a running fabric make of its cables</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/lab/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A lab</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/lab-trays/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The trays of a lab</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/lab-site/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A lab of your own site</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/lab-groups/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Groups</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/lab-provisioner/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Provisioners and the machines of a lab</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/guides/lab-kvm/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>KVM for the machines of a lab</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Command line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/reference/contract/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>What a layer keeps towards who drives it</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/reference/exit-codes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exit codes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/reference/glossary/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Glossary</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/reference/operator-api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Operator API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/reference/simulators-file/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The file of simulators</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/reference/site-file/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The site file</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Design</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/design-decisions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Design decisions</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/architecture/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Architecture</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/implementation-notes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How it works, and why this way</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/stand-ins/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Stand-ins</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/bounds/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Bounds</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-15/parliament/docs/development/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Development</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-15/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-model" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The model</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#files-that-people-write" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Files that people write</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#files-that-parliament-writes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Files that parliament writes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#nodes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Nodes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#bmcs" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>BMCs</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#clients" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Clients</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-a-run-keeps" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What a run keeps</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-plant" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The plant</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#networks-inside" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Networks inside</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#parts-of-a-site" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Parts of a site</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#work-side-by-side" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Work side by side</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#a-scenarios-own-waits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>A scenario’s own waits</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-15/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-model" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The model</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#files-that-people-write" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Files that people write</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#files-that-parliament-writes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Files that parliament writes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#nodes" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Nodes</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#bmcs" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>BMCs</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#clients" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Clients</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#what-a-run-keeps" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>What a run keeps</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-plant" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The plant</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#networks-inside" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Networks inside</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#parts-of-a-site" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Parts of a site</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#work-side-by-side" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Work side by side</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#a-scenarios-own-waits" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>A scenario’s own waits</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-15/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><nav aria-label="Breadcrumbs" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-15/" data-astro-cid-vx4iavld>Sine Ferro</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-15/parliament/" data-astro-cid-vx4iavld>parliament</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-15/parliament/docs/" data-astro-cid-vx4iavld>Docs</a></li><li aria-current="page" data-astro-cid-vx4iavld>Bounds</li></ol></nav><h1 id="_top" data-astro-cid-bebwqqxs>Bounds</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>What parliament reads comes from files, from nodes and BMCs that may be broken, and from clients. This page lists the limits it
+holds them to, and the limits on its own work. A value is named by its constant, <code dir="auto">package.name</code>. One with a small letter is in the
+sources of that package. <code dir="auto">gqlguard</code>, <code dir="auto">operator</code> and <code dir="auto">secret</code> are packages of <a href="https://github.com/sineferro/libhootl">libhootl</a>,
+and <code dir="auto">nodeapi</code> is one of <a href="https://github.com/sineferro/tyto">tyto</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-model">The model</h2><a class="sl-anchor-link" href="#the-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The model”</span></a></div>
+<p>What sends the input may malfunction, and is not an attacker: see <a href="/pr-preview/pr-15/parliament/docs/security/#threat-model">the threat model</a>. A new limit gets
+its line here. Times are of the real clock, whatever the scale of the site, but where the table says site time.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="files-that-people-write">Files that people write</h2><a class="sl-anchor-link" href="#files-that-people-write"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Files that people write”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A site file</td>
+<td>4 MiB</td>
+<td><code dir="auto">site.maxBytes</code></td>
+<td>Refused, by its place in the file, as is each in this table</td>
+</tr>
+<tr>
+<td>The enclosures that one parliament runs, and the times that what a file repeats is there</td>
+<td>4096</td>
+<td><code dir="auto">site.MaxEnclosures</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The enclosures of a site <a href="/pr-preview/pr-15/parliament/docs/guides/parts/">in parts</a></td>
+<td>131072</td>
+<td><code dir="auto">site.MaxOfParts</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Its links, and the texts of one range</td>
+<td>131072</td>
+<td><code dir="auto">site.MaxLinks</code></td>
+<td></td>
+</tr>
+<tr>
+<td>All texts that its ranges stand for, and each source again for each enclosure that takes from it</td>
+<td>1048576</td>
+<td><code dir="auto">site.maxNames</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The text that its repeats come to, written out</td>
+<td>32 MiB</td>
+<td><code dir="auto">site.maxRepeated</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The scale of a site</td>
+<td>0, or 0.001 to 60</td>
+<td><code dir="auto">site.MinScale</code>, <code dir="auto">site.MaxScale</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The level of a switch, the rails, the planes and the number of a port in a network</td>
+<td>16, 64, 8 and 254</td>
+<td><code dir="auto">site.maxLevel</code>, <code dir="auto">site.maxRails</code>, <code dir="auto">site.MaxPlanes</code>, <code dir="auto">site.maxNumber</code></td>
+<td></td>
+</tr>
+<tr>
+<td>A scenario</td>
+<td>1 MiB, 1000 steps, ranges of 4096</td>
+<td><code dir="auto">scenario.MaxBytes</code>, <code dir="auto">scenario.MaxSteps</code>, <code dir="auto">scenario.MaxRange</code></td>
+<td></td>
+</tr>
+<tr>
+<td>A file of simulators</td>
+<td>1 MiB</td>
+<td><code dir="auto">fabrics.maxFile</code></td>
+<td></td>
+</tr>
+<tr>
+<td>A plant of the roost</td>
+<td>64 KiB</td>
+<td>that of roost’s <code dir="auto">format/plantfile</code></td>
+<td></td>
+</tr>
+<tr>
+<td>A lab file</td>
+<td>1 MiB</td>
+<td><code dir="auto">lab.maxBytes</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The machines of a lab, the ports of each and its slots</td>
+<td>999, 10 and 8</td>
+<td><code dir="auto">lab.maxMachines</code>, <code dir="auto">lab.maxPorts</code>, <code dir="auto">lab.maxSlots</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The virtual functions of a slot, and all functions of a machine that has any</td>
+<td>127 and 128</td>
+<td><code dir="auto">lab.maxVirtual</code>, <code dir="auto">lab.maxOfAll</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The accounts, and the tokens of the attached nodes</td>
+<td>16 MiB each</td>
+<td><code dir="auto">serve.maxSecret</code></td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>The key of the API’s certificate</td>
+<td>1 MiB</td>
+<td><code dir="auto">maxKey</code> of libhootl’s <code dir="auto">tlsfiles</code></td>
+<td>Refused at the start. Later the last good one stays</td>
+</tr>
+<tr>
+<td>The lines of OpenSM’s options and log, for <code dir="auto">parliament routes</code></td>
+<td>1 GiB</td>
+<td><code dir="auto">network.maxLog</code></td>
+<td>Refused</td>
+</tr>
+</tbody>
+</table>
+<p>The platforms of a roost are read by roost, whose own limits hold. The other files of <code dir="auto">parliament routes</code> and the network of
+<code dir="auto">parliament make</code> are read by flightpath, whose <a href="/pr-preview/pr-15/flightpath/docs/bounds/">own page</a> has
+their limits. These files of the user’s are read whole and have no limit: the certificates and the status that
+<code dir="auto">parliament report --status</code> takes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="files-that-parliament-writes">Files that parliament writes</h2><a class="sl-anchor-link" href="#files-that-parliament-writes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Files that parliament writes”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A snapshot</td>
+<td>48 MiB for each enclosure and as much for the site</td>
+<td><code dir="auto">snapshot.maxPerNode</code></td>
+<td>Refused, <code dir="auto">not-snapshot</code>, and nothing changes</td>
+</tr>
+<tr>
+<td><code dir="auto">kept</code> in the run directory</td>
+<td>None: parliament alone writes it, and reads it whole at its start</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>The log of a node</td>
+<td>1 MiB, with one before it</td>
+<td><code dir="auto">fleet.maxLog</code></td>
+<td>The older one goes, or what it had where that cannot be put aside</td>
+</tr>
+<tr>
+<td>A line that a node prints</td>
+<td>200 bytes</td>
+<td><code dir="auto">fleet.maxLine</code></td>
+<td>It is cut</td>
+</tr>
+<tr>
+<td>The path of a node’s socket</td>
+<td>103 bytes</td>
+<td><code dir="auto">fleet.maxSocket</code></td>
+<td>The run directory is refused as too long</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="nodes">Nodes</h2><a class="sl-anchor-link" href="#nodes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Nodes”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An answer of a node</td>
+<td>16 MiB</td>
+<td><code dir="auto">nodeapi.MaxAnswer</code></td>
+<td>It counts as no answer. A read that a driver asked for is <code dir="auto">too-big</code></td>
+</tr>
+<tr>
+<td>The serial numbers that a card was given and was not read to have yet</td>
+<td>1024</td>
+<td><code dir="auto">reconcile.maxGiven</code></td>
+<td>The oldest are forgotten, so the server may be told of the wrong one of a new card and a new number</td>
+</tr>
+<tr>
+<td>A request to a node that sets no limit of its own</td>
+<td>That of tyto’s client</td>
+<td><a href="/pr-preview/pr-15/tyto/docs/bounds/#the-operator-api">Its bounds</a></td>
+<td>No answer</td>
+</tr>
+<tr>
+<td>A request of the site’s time to a node, and an act once it is due</td>
+<td>2 s</td>
+<td><code dir="auto">timing.patience</code></td>
+<td><code dir="auto">missed</code></td>
+</tr>
+<tr>
+<td>All that joins a node to the site’s time, or checks its clock</td>
+<td>10 s</td>
+<td><code dir="auto">timing.settling</code></td>
+<td>No answer</td>
+</tr>
+<tr>
+<td>A request by which the site reads a node or puts it right</td>
+<td>1.67 s</td>
+<td><code dir="auto">reconcile.DefaultPace</code>, <code dir="auto">reconcile.minTries</code></td>
+<td>No answer</td>
+</tr>
+<tr>
+<td>A question that a node at rest holds until something happens</td>
+<td>1 s, within the 1.67 s of the request; less for a node that takes long to answer, and none above 0.83 s</td>
+<td><code dir="auto">reconcile.DefaultPace</code>, <code dir="auto">reconcile.hold</code></td>
+<td>It is read ten times a second instead</td>
+</tr>
+<tr>
+<td>A request for a snapshot or a restore</td>
+<td>5 s</td>
+<td><code dir="auto">snapshot.patience</code></td>
+<td><code dir="auto">no-answer</code></td>
+</tr>
+<tr>
+<td>How long a node has for its part of a restore before its clock is moved on by a minute</td>
+<td>1 s, and 4 s after that</td>
+<td><code dir="auto">snapshot.nudgeWait</code>, <code dir="auto">snapshot.patience</code></td>
+<td>It is moved again</td>
+</tr>
+<tr>
+<td>How often the nodes take a snapshot for none to be late, and how much earlier they are told of the second, which doubles with each after that</td>
+<td>4, and 250 ms</td>
+<td><code dir="auto">snapshot.takes</code>, <code dir="auto">snapshot.moreLead</code></td>
+<td><code dir="auto">no-snapshot</code>, with <code dir="auto">late</code></td>
+</tr>
+<tr>
+<td>How often a node is given its part of one restore</td>
+<td>3</td>
+<td><code dir="auto">snapshot.gives</code></td>
+<td><code dir="auto">moved</code></td>
+</tr>
+<tr>
+<td>The links that one request sets</td>
+<td>256, and 16 KiB</td>
+<td><code dir="auto">nodeapi.MaxLinks</code>, <code dir="auto">nodeapi.MaxLinksBody</code></td>
+<td>More requests</td>
+</tr>
+<tr>
+<td>The changes of a node that are read without a pause</td>
+<td>4 pages of at most 4096</td>
+<td><code dir="auto">reconcile.mostPages</code>, <code dir="auto">nodeapi.MaxChanges</code></td>
+<td>A <code dir="auto">gap</code>: its machine is read whole, at each read until its changes come to an end</td>
+</tr>
+<tr>
+<td>How long a node may not answer</td>
+<td><code dir="auto">--lost-after</code>, 5 s by default and 2 s to 5 min, since its last answer, and three requests in a row. Each has a third of that time. A node at rest holds a question for a fifth of it, so one that stands still is found after four fifths to all of it</td>
+<td><code dir="auto">serve.LeastLostAfter</code>, <code dir="auto">serve.MostLostAfter</code>, <code dir="auto">reconcile.minTries</code></td>
+<td>It is <code dir="auto">lost</code>: at once, or up to 10 s later where a look at its clock was under way, which has <code dir="auto">timing.settling</code></td>
+</tr>
+<tr>
+<td>Refusals in a row, by which a node that had joined is lost without that time</td>
+<td>3, over 0.2 s at the least. Only a closed port and a unix socket that is gone or that nobody listens at count</td>
+<td><code dir="auto">reconcile.minTries</code></td>
+<td>It is <code dir="auto">lost</code>, about half a second after its process ended</td>
+</tr>
+<tr>
+<td>How late an act may be</td>
+<td>100 ms</td>
+<td><code dir="auto">timing.grace</code></td>
+<td><code dir="auto">late</code></td>
+</tr>
+<tr>
+<td>The lead of an act</td>
+<td>100 to 250 ms, and up to 1 s for many acts to one node</td>
+<td><code dir="auto">timing.minLead</code>, <code dir="auto">timing.maxLead</code>, <code dir="auto">timing.maxSend</code></td>
+<td>A node that is slower is <code dir="auto">late</code></td>
+</tr>
+<tr>
+<td>What saves add to that lead with <code dir="auto">--dir</code>: twice the longest of the last 8</td>
+<td>1 s</td>
+<td><code dir="auto">reconcile.maxSaving</code>, <code dir="auto">reconcile.lastSaves</code></td>
+<td>The nodes are told late, and it is <code dir="auto">late</code>. So is the act of the first save that is much slower than those before it</td>
+</tr>
+<tr>
+<td>Repairs of a key of a node but its share of a load, as where somebody else changes it too</td>
+<td>10 within 10 s</td>
+<td><code dir="auto">reconcile.contestedRepairs</code>, <code dir="auto">reconcile.contestedWithin</code>, <code dir="auto">reconcile.contestedPause</code></td>
+<td><code dir="auto">contested</code>, and then at most one repair a second</td>
+</tr>
+<tr>
+<td>Groups of links that are halved after one read</td>
+<td>16</td>
+<td><code dir="auto">reconcile.mostHalved</code></td>
+<td>The next read goes on</td>
+</tr>
+<tr>
+<td>The load that a node says it draws</td>
+<td>1 GW</td>
+<td><code dir="auto">facts.maxLoad</code></td>
+<td>It counts as <code dir="auto">unread</code></td>
+</tr>
+<tr>
+<td>What a node writes of its addresses and login as it starts</td>
+<td>1 MiB</td>
+<td><code dir="auto">fleet.maxRecord</code></td>
+<td><code dir="auto">no-record</code></td>
+</tr>
+<tr>
+<td>The start of a node</td>
+<td>2 min</td>
+<td><code dir="auto">fleet.startDeadline</code></td>
+<td><code dir="auto">not-ready</code></td>
+</tr>
+<tr>
+<td><code dir="auto">tyto --version</code>, for the roost that it has</td>
+<td>10 s and 4 KiB</td>
+<td><code dir="auto">fleet.versionLimit</code>, <code dir="auto">fleet.maxVersion</code></td>
+<td><code dir="auto">check</code> ends with 2, and a start goes on without a word of it</td>
+</tr>
+<tr>
+<td>The end of a node after SIGTERM</td>
+<td>10 s</td>
+<td><code dir="auto">fleet.stopGrace</code></td>
+<td>SIGKILL</td>
+</tr>
+<tr>
+<td>The wait for nodes that a killed parliament left in the run directory</td>
+<td>5 s</td>
+<td><code dir="auto">fleet.leftGrace</code></td>
+<td>The start is refused</td>
+</tr>
+<tr>
+<td>The wait before an inventory that could not be written is tried again</td>
+<td>1 s</td>
+<td><code dir="auto">fleet.rewriteEvery</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The wait before a node is started again</td>
+<td>1 s</td>
+<td><code dir="auto">serve.restartPause</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The wait between two looks at the file of tokens, while a node refuses its own</td>
+<td>1 s</td>
+<td><code dir="auto">serve.tokensPause</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The wait before <code dir="auto">kept</code> is tried again after it could not be written</td>
+<td>1 s</td>
+<td><code dir="auto">reconcile.keepAgain</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="bmcs">BMCs</h2><a class="sl-anchor-link" href="#bmcs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “BMCs”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All that one BMC is asked for its clocks</td>
+<td>5 s</td>
+<td><code dir="auto">api.clockLimit</code></td>
+<td><code dir="auto">no-answer</code></td>
+</tr>
+<tr>
+<td>Its node, for whether a BMC that gave no answer is out</td>
+<td>5 s more, for all its addresses</td>
+<td><code dir="auto">api.clockLimit</code></td>
+<td><code dir="auto">no-answer</code></td>
+</tr>
+<tr>
+<td>An answer to that</td>
+<td>1 MiB</td>
+<td><code dir="auto">api.maxAnswer</code></td>
+<td><code dir="auto">no-clock</code></td>
+</tr>
+<tr>
+<td>A request of a scenario to a BMC</td>
+<td>10 s</td>
+<td><code dir="auto">scenario.bmcTime</code></td>
+<td>No answer</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="clients">Clients</h2><a class="sl-anchor-link" href="#clients"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Clients”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connections to the operator API</td>
+<td>64</td>
+<td><code dir="auto">defaultClients</code> of <code dir="auto">httpserver</code></td>
+<td>The next one waits until one closes</td>
+</tr>
+<tr>
+<td>Those that wait for <code dir="auto">changes</code></td>
+<td>Half of these</td>
+<td><code dir="auto">MayWait</code> of <code dir="auto">httpserver</code></td>
+<td>Refused, <code dir="auto">busy</code></td>
+</tr>
+<tr>
+<td>The header of a request, and before it the TLS handshake</td>
+<td>10 s each, and 64 KiB</td>
+<td><code dir="auto">headerIn</code> and <code dir="auto">maxHeader</code> of <code dir="auto">httpserver</code></td>
+<td>The connection is closed</td>
+</tr>
+<tr>
+<td>A client that reads nothing of its answer</td>
+<td>1 min</td>
+<td><code dir="auto">stuckFor</code> of <code dir="auto">httpserver</code></td>
+<td>The connection is closed</td>
+</tr>
+<tr>
+<td>A connection between two requests</td>
+<td>30 s</td>
+<td><code dir="auto">idleFor</code> of <code dir="auto">httpserver</code></td>
+<td>The connection is closed</td>
+</tr>
+<tr>
+<td>The events of one answer</td>
+<td>10000</td>
+<td><code dir="auto">max</code> of <code dir="auto">changes</code></td>
+<td>Refused, <code dir="auto">bad-body</code></td>
+</tr>
+<tr>
+<td>The body of a request</td>
+<td>64 KiB, and 30 s. 1 MiB for <code dir="auto">operator/ACT</code>, as the numbers of a large machine take</td>
+<td><code dir="auto">usualBody</code> and <code dir="auto">bodyIn</code> of <code dir="auto">operator</code>, <code dir="auto">api.maxOperated</code></td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>A question in GraphQL, as a text</td>
+<td>That of the body of a request, 64 KiB</td>
+<td><code dir="auto">usualBody</code> of <code dir="auto">operator</code></td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>Fields within fields of a question</td>
+<td>16, one more than clients need to read the schema</td>
+<td><code dir="auto">gqlguard.MaxDepth</code></td>
+<td>Refused, <code dir="auto">too-deep</code>, without a part of an answer</td>
+</tr>
+<tr>
+<td>The parts of the site that a question visits, each as often as it comes by it</td>
+<td>30000. Each text of a list, as of <code dir="auto">unread</code>, is one, and so is each cable that <code dir="auto">links(network:)</code> leaves out. With each 16 colons in the question, by which fields can have other names, a visit counts for one more, and with each 64 bytes of its names beyond the first 20 of each</td>
+<td><code dir="auto">gqlguard.MaxVisits</code>; <code dir="auto">freeNames</code>, <code dir="auto">freeLetters</code> and <code dir="auto">usualName</code> of <code dir="auto">gqlguard</code></td>
+<td>Refused, <code dir="auto">too-much</code>, as soon as it has counted so many</td>
+</tr>
+<tr>
+<td>An answer to a question</td>
+<td>8 MiB, by 16 bytes for each field and those of its texts</td>
+<td><code dir="auto">graph.maxAnswer</code></td>
+<td>Refused, <code dir="auto">too-much</code>, as soon as it has counted so many</td>
+</tr>
+<tr>
+<td>The fields of a question, with its fragments written out</td>
+<td>1000</td>
+<td><code dir="auto">gqlguard.MaxFields</code></td>
+<td>Refused, <code dir="auto">too-much</code></td>
+</tr>
+<tr>
+<td>The operations and fragments of a question</td>
+<td>16 in all</td>
+<td><code dir="auto">gqlguard.MaxDefinitions</code></td>
+<td>Refused, <code dir="auto">too-much</code>, before anything else is looked at</td>
+</tr>
+<tr>
+<td>What a question has to be checked for</td>
+<td>1000 uses of variables, spreads of fragments and lists, those of types too, counted once for each operation and fragment. 30000 where they are counted once for each value in the variables and, but for the lists, for each text of the question</td>
+<td><code dir="auto">dear</code> in <code dir="auto">gqlguard</code></td>
+<td>Refused, <code dir="auto">too-much</code>, before it is checked</td>
+</tr>
+<tr>
+<td>A name in a question</td>
+<td>255 bytes</td>
+<td><code dir="auto">maxName</code> of <code dir="auto">gqlguard</code></td>
+<td>Refused, <code dir="auto">too-much</code></td>
+</tr>
+<tr>
+<td>The mistakes of a question that are told</td>
+<td>10</td>
+<td><code dir="auto">maxTold</code> of <code dir="auto">gqlguard</code></td>
+<td>The others are left out</td>
+</tr>
+<tr>
+<td>Requests under way when the site ends</td>
+<td>2 s</td>
+<td><code dir="auto">grace</code> of <code dir="auto">endpoint</code></td>
+<td>They are cut off</td>
+</tr>
+<tr>
+<td>A token, and the file of the API’s</td>
+<td>At least 16 characters, and 64 KiB</td>
+<td><code dir="auto">secret.MinToken</code>, <code dir="auto">secret.MaxFile</code></td>
+<td>Refused at the start</td>
+</tr>
+<tr>
+<td>The tokens that may only read, and their file</td>
+<td>64, and 64 KiB</td>
+<td><code dir="auto">secret.MaxTokens</code>, <code dir="auto">secret.MaxFile</code></td>
+<td>Refused at the start. Later the last good ones stay</td>
+</tr>
+<tr>
+<td>The delay of a cable</td>
+<td>3600 s</td>
+<td><code dir="auto">facts.MaxDelay</code></td>
+<td>Refused</td>
+</tr>
+</tbody>
+</table>
+<p>On a site of 1200 enclosures and 2800 links the dearest questions known that are answered took a tenth of a second and some 20
+MB each. The GraphQL library checks a question against the schema before most of these limits count, and goes on when the client
+leaves. So what would be dear there is refused before. The dearest known that is checked, made for it, took 0.4 s and some 45 MB.</p>
+<p>A question that asks each part for all its own fields once comes to its visits first: 30000 cables, each with its ends, path,
+width, loss and delay, count as some 6 MB. The size of an answer is for one that asks for the same again under other names.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-a-run-keeps">What a run keeps</h2><a class="sl-anchor-link" href="#what-a-run-keeps"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What a run keeps”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Events</td>
+<td>100000 to 2000000, by the size of the site</td>
+<td><code dir="auto">serve.minKept</code>, <code dir="auto">serve.maxKept</code>, <code dir="auto">serve.keptCycles</code></td>
+<td>The oldest go, and a reader is told <code dir="auto">whole: false</code></td>
+</tr>
+<tr>
+<td>The scales that a site had, and the readings of a node’s clock</td>
+<td>1024</td>
+<td><code dir="auto">timing.maxHistory</code></td>
+<td>The oldest go</td>
+</tr>
+<tr>
+<td>The instants for which a node was last given acts</td>
+<td>100</td>
+<td><code dir="auto">timing.keptAsked</code></td>
+<td>The oldest go</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-plant">The plant</h2><a class="sl-anchor-link" href="#the-plant"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The plant”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A step of the plant, in site time</td>
+<td>1 s, or 100 ms of the real clock if that is more</td>
+<td><code dir="auto">plant.stepTime</code></td>
+<td></td>
+</tr>
+<tr>
+<td>How late a step may come</td>
+<td>3 steps</td>
+<td><code dir="auto">plant.lateSteps</code></td>
+<td><code dir="auto">plant-late</code>, until it is no longer so</td>
+</tr>
+<tr>
+<td>What one step makes up for</td>
+<td>60 steps</td>
+<td><code dir="auto">plant.mostSteps</code></td>
+<td>The rest is left out</td>
+</tr>
+<tr>
+<td>The watts and the l/min that a machine says</td>
+<td>1 GW, and 60 000 at 1 kPa</td>
+<td><code dir="auto">plant.mostWatts</code>, that of updraft’s <code dir="auto">device</code></td>
+<td>It counts as this much</td>
+</tr>
+</tbody>
+</table>
+<p>These are of <a href="/pr-preview/pr-15/parliament/docs/guides/updraft-beside/">an updraft beside the site</a> alone, in real time but for two:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The devices of its plant, as a snapshot of updraft has some 900 bytes for each and 16 MiB at most. A plant in the process has no such limit</td>
+<td>16384</td>
+<td><code dir="auto">plant.mostBeside</code></td>
+<td><code dir="auto">check</code> and <code dir="auto">serve</code> end with 2, before anything starts</td>
+</tr>
+<tr>
+<td>A step or an act, with all that is asked of updraft for it. It is more than the 10 s for which a pod of updraft that hangs holds it up, twice the <code dir="auto">--pod-timeout</code> of 5 s</td>
+<td>15 s</td>
+<td><code dir="auto">plant.answering</code></td>
+<td>Nothing is known of the plant, until updraft answers again</td>
+</tr>
+<tr>
+<td>What goes on in the plant, for who asks</td>
+<td>1 s</td>
+<td><code dir="auto">plant.showing</code></td>
+<td>It is shown as it was last seen</td>
+</tr>
+<tr>
+<td>The plant, as updraft takes it</td>
+<td>1 min</td>
+<td><code dir="auto">plant.loading</code></td>
+<td>The same</td>
+</tr>
+<tr>
+<td>The time without a step in which updraft hears nothing</td>
+<td>3 s</td>
+<td><code dir="auto">plant.beating</code></td>
+<td>It is asked whether it is there</td>
+</tr>
+<tr>
+<td>The time between two of its snapshots by which it is taken back</td>
+<td>30 s</td>
+<td><code dir="auto">plant.keeping</code></td>
+<td>The next one is asked for</td>
+</tr>
+<tr>
+<td>What comes of an act, in site time</td>
+<td>30 s</td>
+<td><code dir="auto">plant.awaiting</code></td>
+<td>The site takes over what updraft has, as if nobody had asked for another</td>
+</tr>
+<tr>
+<td>The questions to updraft at the same time</td>
+<td>32</td>
+<td><code dir="auto">plant.atOnce</code></td>
+<td>The others wait</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="networks-inside">Networks inside</h2><a class="sl-anchor-link" href="#networks-inside"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Networks inside”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An act on a network, with the wait for those on the same network before it</td>
+<td>10 s from its instant on</td>
+<td><code dir="auto">reconcile.faultLimit</code></td>
+<td><code dir="auto">no-answer</code>. It may have been done</td>
+</tr>
+<tr>
+<td>A question to what runs the networks, or a line of time</td>
+<td>5 s</td>
+<td><code dir="auto">fabrics.answering</code></td>
+<td>Nothing is known of the networks, until it answers again</td>
+</tr>
+<tr>
+<td>The facts, as networks follow them one by one</td>
+<td>1 min</td>
+<td><code dir="auto">fabrics.settling</code></td>
+<td>The same. A hang is found by the lines, every 3 s</td>
+</tr>
+<tr>
+<td>The start of a network</td>
+<td>1 min</td>
+<td><code dir="auto">fabrics.starting</code></td>
+<td>It is asked for again</td>
+</tr>
+<tr>
+<td>The pause after a start that was refused</td>
+<td>1 s</td>
+<td><code dir="auto">fabrics.pausing</code></td>
+<td>It is asked for again</td>
+</tr>
+<tr>
+<td>What the networks and the plant give for a snapshot, as the site’s acts wait for it</td>
+<td>5 s</td>
+<td><code dir="auto">reconcile.saving</code></td>
+<td>The snapshot is given up, as <code dir="auto">network-unknown</code> or <code dir="auto">plant-unknown</code>, and the site goes on</td>
+</tr>
+<tr>
+<td>All that a snapshot or a restore waits for what runs the networks and the plant, and for the parts of a site. Nodes are read and told meanwhile</td>
+<td>10 s, of which the line above is a part</td>
+<td><code dir="auto">snapshot.waiting</code></td>
+<td>A snapshot is given up, and a restore is refused, as <code dir="auto">network-unknown</code> or <code dir="auto">plant-unknown</code>. Where the nodes are the snapshot’s already, it is <code dir="auto">networks-not-restored</code>. The site’s time goes on</td>
+</tr>
+<tr>
+<td>What a flightpath and an updraft have to be there as a site begins <code dir="auto">--from</code> a snapshot</td>
+<td>30 s</td>
+<td><code dir="auto">beside.Arriving</code></td>
+<td>The program ends, as <code dir="auto">network-unknown</code> or <code dir="auto">plant-unknown</code></td>
+</tr>
+<tr>
+<td>What the networks have to be held, so that a hold that comes late is ended</td>
+<td>30 s</td>
+<td><code dir="auto">fabrics.holds</code></td>
+<td>The snapshot is given up long before</td>
+</tr>
+<tr>
+<td>The pause before a flightpath or an updraft that was lost is asked again</td>
+<td>1 s</td>
+<td><code dir="auto">beside.again</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The file of its CA</td>
+<td>1 MiB</td>
+<td><code dir="auto">beside.maxCA</code></td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>The events of the networks in the process that were not looked at yet</td>
+<td>10000</td>
+<td><code dir="auto">fabrics.keptEvents</code></td>
+<td>The oldest go, and what is another than before is told</td>
+</tr>
+<tr>
+<td>The end of a network</td>
+<td>30 s</td>
+<td><code dir="auto">fabrics.closing</code></td>
+<td>It cannot be started again yet</td>
+</tr>
+<tr>
+<td>The faults of a snapshot, for a network that is up</td>
+<td>1 min</td>
+<td><code dir="auto">fabrics.giveUp</code></td>
+<td>A <code dir="auto">network-refused</code> event that says why</td>
+</tr>
+<tr>
+<td>A round of these faults, and the wait of a restore for them</td>
+<td>5 s</td>
+<td><code dir="auto">fabrics.refailIn</code></td>
+<td>The next round, and the site goes on</td>
+</tr>
+<tr>
+<td>The limit of a cable</td>
+<td>1MB/s to 100GB/s</td>
+<td><code dir="auto">infiniband.minLimit</code> and <code dir="auto">infiniband.maxLimit</code> of flightpath</td>
+<td>Refused, by its place in the file</td>
+</tr>
+<tr>
+<td>A change of a network that is being written as a snapshot is taken</td>
+<td>1 s</td>
+<td><code dir="auto">fabrics.holding</code></td>
+<td>The network is saved without it</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="parts-of-a-site">Parts of a site</h2><a class="sl-anchor-link" href="#parts-of-a-site"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Parts of a site”</span></a></div>
+<p>These are of <a href="/pr-preview/pr-15/parliament/docs/guides/parts/">a site in parts</a> alone, in real time. A site that is not cut has none of them.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What a site says to a part at once, and what a part answers</td>
+<td>64 MiB</td>
+<td><code dir="auto">api.maxWord</code>, <code dir="auto">parts.MaxAnswer</code></td>
+<td>Refused, and the part is <code dir="auto">unknown</code></td>
+</tr>
+<tr>
+<td>A question to a part that waits until something happens</td>
+<td>1 s</td>
+<td><code dir="auto">parts.held</code></td>
+<td>It answers with nothing new, and is asked again</td>
+</tr>
+<tr>
+<td>How long a part may not answer</td>
+<td><code dir="auto">--lost-after</code>, or three requests in a row</td>
+<td><code dir="auto">parts.losing</code></td>
+<td>It is <code dir="auto">unknown</code></td>
+</tr>
+<tr>
+<td>An act on the shared facts, a change of the scale or a start of a node, while a part hangs</td>
+<td>Until it is <code dir="auto">unknown</code>, as above, once. The machines of other parts are told in time, but for what follows in a pause</td>
+<td><code dir="auto">parts.losing</code></td>
+<td>It goes on without the part. A start is refused as <code dir="auto">part-unknown</code></td>
+</tr>
+<tr>
+<td>How long a part hears nothing of its site before it takes another</td>
+<td>3 s</td>
+<td><code dir="auto">parts.silent</code></td>
+<td>The other is refused until then, as <code dir="auto">other-parent</code></td>
+</tr>
+<tr>
+<td>How far the clock of a part’s computer may be off the site’s</td>
+<td>25 ms, half of what a word has to come to it</td>
+<td><code dir="auto">parts.apart</code>, <code dir="auto">parts.trip</code></td>
+<td>The run is in doubt, as <code dir="auto">part-clock</code></td>
+</tr>
+<tr>
+<td>How far the time of a part may be off the site’s as it is back</td>
+<td>25 ms</td>
+<td><code dir="auto">timing.apart</code></td>
+<td><code dir="auto">missed</code> for each of its machines</td>
+</tr>
+<tr>
+<td>What a part keeps of what it read that the site has not heard, and how much of that, and of the events, is in one answer</td>
+<td>20000, and 5000</td>
+<td><code dir="auto">reconcile.keptLearnt</code>, <code dir="auto">reconcile.mostSaid</code></td>
+<td>It says how everything is now, without the events</td>
+</tr>
+<tr>
+<td>A change of the scale, or an act of a node, in a part</td>
+<td>30 s, and no longer than until it is <code dir="auto">unknown</code></td>
+<td><code dir="auto">parts.longest</code></td>
+<td>It counts as no answer</td>
+</tr>
+<tr>
+<td>How long a site that begins waits for a part of which nothing is heard</td>
+<td>30 s</td>
+<td><code dir="auto">beside.Arriving</code></td>
+<td>It goes on without it. <code dir="auto">--from</code> a snapshot it ends, as <code dir="auto">not-joined</code></td>
+</tr>
+<tr>
+<td>A snapshot in a part, from when it was asked</td>
+<td>5 s more than what the nodes are told ahead</td>
+<td><code dir="auto">reconcile.saving</code></td>
+<td><code dir="auto">no-snapshot</code>, with <code dir="auto">no-answer</code> for its enclosures</td>
+</tr>
+<tr>
+<td>How long all parts have to hold for a restore, and to become the snapshot</td>
+<td>What is left of 10 s in all</td>
+<td><code dir="auto">snapshot.waiting</code></td>
+<td>The site is not restored, or half restored</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="work-side-by-side">Work side by side</h2><a class="sl-anchor-link" href="#work-side-by-side"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Work side by side”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nodes that are starting</td>
+<td><code dir="auto">--parallel</code>, by default the number of processors</td>
+<td></td>
+</tr>
+<tr>
+<td>Nodes that are asked for a snapshot</td>
+<td>32</td>
+<td><code dir="auto">snapshot.atOnce</code></td>
+</tr>
+<tr>
+<td>Acts that are being sent to one node</td>
+<td>8</td>
+<td><code dir="auto">timing.atOnce</code></td>
+</tr>
+<tr>
+<td>Connections to one node that stay open for the next requests</td>
+<td>As many as tyto’s client keeps</td>
+<td><a href="/pr-preview/pr-15/tyto/docs/bounds/#the-operator-api">Its bounds</a></td>
+</tr>
+<tr>
+<td>Requests of a scenario</td>
+<td>256, and 8 for acts of one instant</td>
+<td><code dir="auto">scenario.atOnce</code>, <code dir="auto">scenario.atOneInstant</code></td>
+</tr>
+</tbody>
+</table>
+<p>These have no limit but the size of the site, which is up to 4096 nodes for one parliament:</p>
+<ul>
+<li>A change of the scale, and an act that a driver gives to nodes, go to every node of theirs at once. The answers of such an act
+are held together, each of 16 MiB at most.</li>
+<li>A look at the <a href="/pr-preview/pr-15/parliament/docs/guides/operator/#the-bmcs-clocks">clocks of the BMCs</a> goes to every BMC at once.</li>
+<li>A change of the scale waits for the slowest node that answers at all: five looks at its clock in a row, twice where the site
+stood, and each may take the 2 s of <code dir="auto">timing.patience</code>. For a node that takes almost as long each time that is about 30 s, and
+55 s to end a pause, and acts wait meanwhile, while the nodes are read as ever. One that
+does not answer holds it up for a single request.</li>
+<li>A restore waits until nothing is under way, a change of the scale among that, and no limit of its own ends the wait.</li>
+</ul>
+<p>The acts that wait have no limit in number either. Each new one costs more the more there are, as <code dir="auto">--dir</code> has all of them saved
+again.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="a-scenarios-own-waits">A scenario’s own waits</h2><a class="sl-anchor-link" href="#a-scenarios-own-waits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A scenario’s own waits”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Limit</th>
+<th>Constant</th>
+<th>Past it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A request to parliament</td>
+<td>30 s</td>
+<td><code dir="auto">scenario.parliamentTime</code></td>
+<td>The step fails</td>
+</tr>
+<tr>
+<td>An answer of parliament, and of a BMC</td>
+<td>64 MiB, and 16 MiB</td>
+<td><code dir="auto">scenario.maxAnswer</code>, <code dir="auto">scenario.maxBMCAnswer</code></td>
+<td>The step fails, as too big</td>
+</tr>
+<tr>
+<td>A snapshot or a restore</td>
+<td>5 min</td>
+<td><code dir="auto">scenario.snapshotTime</code></td>
+<td>The step fails</td>
+</tr>
+<tr>
+<td>From the instant of several acts until all are over</td>
+<td>30 s</td>
+<td><code dir="auto">scenario.actTime</code></td>
+<td>The step fails</td>
+</tr>
+<tr>
+<td>Until the instant of several acts</td>
+<td>500 ms, and four times that whenever parliament does not take them in time</td>
+<td><code dir="auto">scenario.sendAhead</code></td>
+<td>A later one is tried</td>
+</tr>
+<tr>
+<td>Two looks at something that is waited for</td>
+<td>250 ms</td>
+<td><code dir="auto">scenario.pollEvery</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/parliament/blob/main/docs/bounds.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/pr-preview/pr-15/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of parliament, licensed under <a rel="license" href="https://github.com/sineferro/parliament/blob/v0.8.0/LICENSE" data-astro-cid-jo6i4kqk>BSD-3-Clause</a>.</p></div></div></main></div></div></div></div></body></html>
