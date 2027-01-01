@@ -33,11 +33,13 @@ jobs:
         env:
           SITE: ${{ vars.SITE }}
           CF_ANALYTICS: ${{ vars.CF_ANALYTICS }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
       - if: github.event_name == 'pull_request'
         run: npm run build:preview
         env:
           SITE: ${{ vars.SITE }}
           CF_ANALYTICS: ${{ vars.CF_ANALYTICS }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
           BASE: /pr-preview/pr-${{ github.event.number }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

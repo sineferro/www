@@ -17,6 +17,7 @@ ENTRYPOINT ["npm", "run", "dev", "--"]
 FROM deps AS build
 ARG SITE
 ARG CF_ANALYTICS
+ARG SENTRY_DSN
 COPY . .
 RUN npm test && npm run check && npm run build
 

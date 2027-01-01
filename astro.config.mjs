@@ -1,5 +1,6 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
+import sentry from '@sentry/astro';
 import starlight from '@astrojs/starlight';
 import linksValidator from 'starlight-links-validator';
 import words from './copy/home.json' with { type: 'json' };
@@ -22,11 +23,22 @@ const analytics = {
   },
 };
 
+// Sentry gets the errors and load times of the pages, and sentry.client.config.ts says what it is sent. The DSN is public too.
+// The site is static, so there is no server to watch.
+const errors = sentry({
+  enabled: { client: true, server: false },
+  // An upload needs a token that can write to Sentry, which the build does not have. So it warns that it makes no release.
+  sourcemaps: { upload: false, injectDebugIds: false },
+  telemetry: false,
+});
+
 export default defineConfig({
   site: site.address,
   base,
   redirects: redirectsOf(site),
+  env: { schema: { SENTRY_DSN: envField.string({ context: 'client', access: 'public', optional: true }) } },
   integrations: [
+    ...(process.env.SENTRY_DSN ? [errors] : []),
     ...(site.alone ? [] : [followOwn(), editor()]),
     starlight({
       title: site.title,

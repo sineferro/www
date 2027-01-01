@@ -12,8 +12,10 @@ IMAGE       ?= sineferro.dev
 SITE        ?=
 # CF_ANALYTICS=<token> has the built pages report to Cloudflare Web Analytics.
 CF_ANALYTICS ?=
-export SITE CF_ANALYTICS
-SITEARGS     = --build-arg SITE='$(SITE)' --build-arg CF_ANALYTICS='$(CF_ANALYTICS)'
+# SENTRY_DSN=<dsn> has the built pages report their errors to Sentry.
+SENTRY_DSN  ?=
+export SITE CF_ANALYTICS SENTRY_DSN
+SITEARGS     = --build-arg SITE='$(SITE)' --build-arg CF_ANALYTICS='$(CF_ANALYTICS)' --build-arg SENTRY_DSN='$(SENTRY_DSN)'
 # On Linux the servers share the host's network and listen on loopback, because firewalld can refuse rootless nerdctl a
 # bridge. Elsewhere containers run in a VM, so the port is published instead.
 ifeq ($(shell uname -s),Linux)
