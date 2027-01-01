@@ -23,12 +23,13 @@ const analytics = {
   },
 };
 
-// Sentry gets the errors and load times of the pages, and sentry.client.config.ts says what it is sent. The DSN is public too.
+// Sentry gets the errors of the pages, and sentry.client.config.ts says what it is sent. The DSN is public too.
 // The site is static, so there is no server to watch.
 const errors = sentry({
   enabled: { client: true, server: false },
   // An upload needs a token that can write to Sentry, which the build does not have. So it warns that it makes no release.
   sourcemaps: { upload: false, injectDebugIds: false },
+  bundleSizeOptimizations: { excludeTracing: true },
   telemetry: false,
 });
 
