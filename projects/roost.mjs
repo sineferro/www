@@ -18,6 +18,7 @@ export default {
         'guides/characterize',
         'guides/author',
         'guides/layouts',
+        'guides/plants',
         'guides/fill',
         'guides/old-roost',
       ],
