@@ -63,8 +63,10 @@ late, the run says so.
 
 - **Power.** Cut a feed or break a busbar. A server [on two feeds](/parliament/docs/reference/site-file/#a-machine-with-several-feeds) runs on with one.
 - **Cooling.** Lose a cooling loop, or make a rack leak.
-- **What follows.** With [a plant file](/parliament/docs/guides/power-and-heat/), [updraft](/updraft/) works out which breaker opens
-  and how warm the air and the coolant get, and the machines feel it. It shows what fails and in which order, not how soon.
+- **What follows.** With [a plant](/parliament/docs/guides/power-and-heat/), [updraft](/updraft/) works out which breaker opens
+  and how warm the air and the coolant get, and the machines feel it. updraft is built in, or [runs beside the
+  site](/parliament/docs/guides/updraft-beside/). It shows what fails and in which order, not how soon.
+- **Size.** A large site can [run in parts](/parliament/docs/guides/parts/), each in a program of its own.
 - **Cables.** Pull one, put it in the wrong port, or make it lose packets.
 - **Questions.** [Ask in GraphQL](/parliament/docs/guides/operator/#questions-in-graphql) what hangs on what, from a GPU to its server, its power
   feed and its cables.
@@ -101,7 +103,8 @@ Your test talks to parliament, to cut the power or pull a cable.
 
 <div>
 
-parliament knows the cables. [flightpath](/flightpath/), which is built into it, runs the networks over them. For a site that is
+parliament knows the cables. [flightpath](/flightpath/), which is built into it or [runs beside
+it](/parliament/docs/guides/flightpath-beside/), runs the networks over them. For a site that is
 planned or simulated, `parliament report` gives the radix, the blocking factor and the worst-case throughput. It also says whether
 the network is rail-optimized, and what is cabled wrong.
 
