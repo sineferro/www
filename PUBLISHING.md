@@ -33,10 +33,8 @@ Each works with `make` and as a repository variable in CI.
 - `SITE=https://example.org` builds for another address
 - `CF_ANALYTICS` is a Cloudflare Web Analytics token, to count page views and load times. Previews count too, under
   `/pr-preview/`
-- `SENTRY_DSN` is the DSN of a Sentry project, to get the errors of the pages, each with a replay of the minute before it, and the
-  load times and a whole replay of one visit in ten. Previews report as the environment `preview`, and every visit to them.
-  `sentry.client.config.ts` has the settings. Chrome and Edge also profile the visits whose load times are sent, if the page comes
-  with the header `Document-Policy: js-profiling`. GitHub Pages cannot send it, so a response header rule in Cloudflare has to
+- `SENTRY_DSN` is the DSN of a Sentry project, to get the errors of the pages, and nothing else. Previews report as the environment
+  `preview`. `sentry.client.config.ts` has the settings
 
 Without the last two the pages load nothing from elsewhere.
 
