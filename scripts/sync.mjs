@@ -1,10 +1,11 @@
 // Writes the pages of the site: its own from docs/, and the projects' docs, at the commits of releases/action.yml or from the
-// directories LOCAL_DOCS names.
+// directories LOCAL_DOCS names. It fetches what the pages of dependencies/ and flamegraphs/ are drawn from.
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { apiDocument, apiPage } from '../lib/api.mjs';
+import { timedOf } from '../lib/artifacts.mjs';
 import { withImports } from '../lib/embeds.mjs';
 import { convert, slugOf, titleOf } from '../lib/markdown.mjs';
 import { own, readPages, writePages } from '../lib/pages.mjs';
@@ -71,6 +72,8 @@ for (const { source, tree, texts, titles } of read.values()) {
   console.log(`${source.repo} ${local.get(source.repo) ?? source.tag}: ${pages.size - before} files`);
 }
 if (!site.alone) {
+  // The token is read here and goes to GitHub alone.
+  await timedOf(site.projects, { token: process.env.GITHUB_TOKEN, api: process.env.GITHUB_API_URL });
   const dependencies = await dependenciesOf([...read.values()]);
   await mkdir(path.dirname(dependenciesFile), { recursive: true });
   await writeFile(dependenciesFile, JSON.stringify(dependencies));

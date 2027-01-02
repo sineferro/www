@@ -1,0 +1,11 @@
+---
+title: Where CI spends its time
+description: Flame graphs of the tests of the Sine Ferro projects, from the data that their CI keeps.
+template: splash
+---
+
+import Flamegraphs from '#components/Flamegraphs.astro';
+
+These are the tests of the releases that this site has the docs of: how long they took, and where their CPU time went. A bar stands on the one above it, and is as wide as its share of the time. Point at a bar for its name and time. Pick one to zoom in.
+
+<Flamegraphs />

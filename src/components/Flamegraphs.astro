@@ -1,0 +1,196 @@
+---
+// The time and the CPU time of each project's tests, as lib/flame.mjs draws them from what scripts/sync.mjs fetched.
+import { readFileSync } from 'node:fs';
+import { index } from '../../lib/artifacts.mjs';
+import { page } from '../../lib/flame.mjs';
+
+const html = page(JSON.parse(readFileSync(index, 'utf8')));
+---
+
+<div class="flames" data-pagefind-ignore set:html={html} />
+
+<script>
+  import { zoomed } from '../../lib/zoom.mjs';
+
+  for (const graph of document.querySelectorAll<HTMLElement>('.flames .flame')) {
+    const bars = [...graph.querySelectorAll<HTMLElement>('.bar')];
+    const places = bars.map((bar) => {
+      const [left, width] = bar.dataset.at!.split(',').map(Number);
+      return { left, width, row: Number(bar.dataset.row) };
+    });
+    let focused = 0;
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.textContent = 'Show all';
+    all.disabled = true;
+    graph.parentElement!.before(all);
+
+    const focus = (to: number) => {
+      bars[focused].tabIndex = -1;
+      focused = to;
+      bars[to].tabIndex = 0;
+      bars[to].focus();
+    };
+    const zoom = (picked: number) => {
+      zoomed(places, places[picked]).forEach((place, i) => {
+        bars[i].hidden = place === null;
+        if (!place) return;
+        bars[i].style.left = `${place.left}%`;
+        bars[i].style.width = `${place.width}%`;
+      });
+      all.disabled = picked === 0;
+    };
+    // The nearest bar of the row that is shown, from one on in one direction.
+    const beside = (from: number, row: number, step: number) => {
+      for (let i = from + step; i >= 0 && i < bars.length; i += step) {
+        if (places[i].row === row && !bars[i].hidden) return i;
+      }
+      return from;
+    };
+    const under = (from: number) => {
+      for (let i = from - 1; i >= 0; i -= 1) if (places[i].row === places[from].row - 1) return i;
+      return from;
+    };
+    // The bars are in the order of the tree, so a child of one is right after it.
+    const on = (from: number) => {
+      const next = from + 1;
+      return places[next]?.row === places[from].row + 1 && !bars[next].hidden ? next : from;
+    };
+
+    graph.setAttribute('role', 'group');
+    graph.setAttribute(
+      'aria-label',
+      `${graph.getAttribute('aria-label')} Arrow keys move between bars, Enter zooms in, Escape shows all.`,
+    );
+    bars.forEach((bar, i) => {
+      bar.tabIndex = i === 0 ? 0 : -1;
+      bar.setAttribute('role', 'button');
+      bar.setAttribute('aria-label', bar.title);
+    });
+    all.addEventListener('click', () => zoom(0));
+    graph.addEventListener('click', (event) => {
+      const picked = bars.indexOf((event.target as HTMLElement).closest<HTMLElement>('.bar')!);
+      if (picked < 0) return;
+      focus(picked);
+      zoom(picked);
+    });
+    graph.addEventListener('keydown', (event) => {
+      const row = places[focused].row;
+      const act = {
+        Enter: () => zoom(focused),
+        ' ': () => zoom(focused),
+        Escape: () => zoom(0),
+        ArrowLeft: () => focus(beside(focused, row, -1)),
+        ArrowRight: () => focus(beside(focused, row, 1)),
+        ArrowUp: () => focus(under(focused)),
+        ArrowDown: () => focus(on(focused)),
+      }[event.key];
+      if (!act) return;
+      event.preventDefault();
+      act();
+    });
+  }
+</script>
+
+<style is:global>
+  .flames {
+    max-width: none !important;
+  }
+  .flames p,
+  .flames ul {
+    max-width: 45rem;
+  }
+  .flames section {
+    margin-top: 3rem;
+  }
+  .flames h2 small {
+    font-family: var(--__sl-font);
+    font-size: var(--sl-text-sm);
+    font-weight: 400;
+    color: var(--sl-color-gray-3);
+  }
+  .flames .scroll {
+    overflow-x: auto;
+    margin-top: 0.75rem;
+  }
+  .flames .flame {
+    --row: 1.35rem;
+    position: relative;
+    min-width: 44rem;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.75rem;
+    line-height: var(--row);
+  }
+  .flames .bar {
+    --tone: var(--signal-a);
+    position: absolute;
+    height: calc(var(--row) - 1px);
+    overflow: hidden;
+    box-sizing: border-box;
+    border-inline-end: 1px solid var(--sl-color-black);
+    background: color-mix(in srgb, var(--tone) 30%, var(--sl-color-black));
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  .flames .bar span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-inline: 0.2rem;
+  }
+  .flames .bar[hidden] {
+    display: none;
+  }
+  .flames .bar:is(:hover, :focus-visible) {
+    outline: 2px solid var(--sl-color-white);
+    outline-offset: -2px;
+  }
+  .flames :is(.package, .shade-1) {
+    --tone: var(--signal-b);
+  }
+  .flames :is(.test, .subtest, .shade-2) {
+    --tone: var(--signal-c);
+  }
+  .flames .bar:is(.rest, .all, .run, .workflow) {
+    --tone: var(--sl-color-gray-3);
+  }
+  .flames button {
+    margin-top: 0.75rem;
+    padding: 0.2rem 0.75rem;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-white);
+    background: transparent;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.25rem;
+    cursor: pointer;
+  }
+  .flames button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .flames .left {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .flames table {
+    display: table;
+    width: 100%;
+    margin-top: 1.25rem;
+    font-size: var(--sl-text-sm);
+    overflow-wrap: anywhere;
+  }
+  .flames caption {
+    text-align: start;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .flames tbody th {
+    font-weight: 400;
+    text-align: start;
+  }
+  .flames td {
+    white-space: nowrap;
+  }
+</style>
