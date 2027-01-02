@@ -7,7 +7,7 @@ export default {
   titles: { 'README.md': 'libhootl docs' },
   sidebar: [
     { label: 'Overview', slug: '' },
-    { label: 'Guides', items: ['guides/program', 'guides/devices', 'guides/tests', 'guides/release', 'guides/run-release'] },
+    { label: 'Guides', items: ['guides/program', 'guides/watching', 'guides/devices', 'guides/tests', 'guides/timings', 'guides/profile', 'guides/release', 'guides/run-release'] },
     { label: 'Tools for firmware images', slug: 'tools' },
     { label: 'Design', items: ['architecture', 'design-decisions', 'implementation-notes', 'bounds'] },
   ],

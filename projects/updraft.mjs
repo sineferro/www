@@ -12,6 +12,12 @@ export default {
       token: '$(cat token)',
     },
     {
+      title: 'Edge API',
+      spec: 'docs/reference/edge-api.json',
+      address: 'http://127.0.0.1:9700',
+      token: '$(cat token)',
+    },
+    {
       title: 'Pod API',
       spec: 'docs/reference/pod-api.json',
       address: 'http://localhost',
@@ -23,7 +29,16 @@ export default {
     { label: 'Overview', slug: '' },
     {
       label: 'Guides',
-      items: ['guide', 'guides/plant', 'containment-and-doors', 'guides/pods', 'guides/container'],
+      items: [
+        'guide',
+        'guides/plant',
+        'guides/air',
+        'guides/aisles',
+        'containment-and-doors',
+        'guides/links',
+        'guides/pods',
+        'guides/container',
+      ],
     },
     {
       label: 'Mathematics',

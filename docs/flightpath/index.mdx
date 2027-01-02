@@ -60,7 +60,8 @@ Linux, [ibsim and OpenSM](/flightpath/docs/guides/infiniband/).
 - **NVLink.** The NVLink domain of a rack and its partitions, managed over a part of the NMX-&#8288;C interface.
 - **InfiniBand.** Simulated by ibsim and run by a real subnet manager, OpenSM. You manage partitions over a part of UFM's REST API.
 - **Ethernet.** flightpath plays the switches, and the machines' own traffic goes through them. A large one can run
-  [in a process for each pod](/flightpath/docs/guides/split/).
+  [in a process for each pod](/flightpath/docs/guides/split/). A switch or a host can be
+  [an operating system of its maker in QEMU](/flightpath/docs/guides/devices/), from an image that you bring.
 
 Pull a cable or make a part of a network fail, and see what your software does. InfiniBand's cables can have
 [a speed limit](/flightpath/docs/guides/infiniband/#limit-the-cables), so you can compare two runs of one job on your computer. None of these networks has been compared with

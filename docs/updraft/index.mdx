@@ -57,7 +57,9 @@ Feed `a` was switched off. Feed `b` had to carry all, and its breaker opened. Th
 
 - **Power.** Feeds, breakers by their trip curves, supplies, PDUs, UPSs with batteries, transfer switches and generators, and
   programs that cap machines.
-- **Air.** Open and contained aisles, air handlers, and cooled rear doors.
+- **Air.** Open and contained aisles, air handlers, and cooled rear doors. Air is in a few layers by height, flows by pressure from
+  place to place, and [can push a containment open](/updraft/docs/guides/aisles/).
+- **How long cooling takes.** Coils, fans and chillers need time, and fans follow a curve.
 - **Coolant.** Loops with pumps, manifolds, and chillers.
 - **The inside of a machine.** What its parts and fans draw, and how warm they get.
 
@@ -75,7 +77,8 @@ Feed `a` was switched off. Feed `b` had to carry all, and its breaker opened. Th
 
 - **How long is left.** Its times for warming air were off by many times against published measurements of rooms. Take from it what
   fails, and in which order.
-- **The design of a real room.** It is a small model with few numbers, and does not simulate how air flows.
+- **The design of a real room.** It is a small model with few numbers. Air goes from block to block, such as an aisle or a layer of a rack,
+  and what it does within one is not worked out.
 - **More than you put in.** If your numbers are invented, so are the answers. `updraft check` lists each number that you left out.
 
 It has not been compared with a room or a machine of ours. [Stand-ins](/updraft/docs/stand-ins/) lists what it assumes.
@@ -93,6 +96,10 @@ It has not been compared with a room or a machine of ours. [Stand-ins](/updraft/
 updraft can run by itself, from those files, and [as a service](/updraft/docs/guide/#run-it-as-a-service) that answers over HTTP. Its model is also a Go library without a
 clock or a network, so that a program can step it. [tyto](/tyto/) does so for the heat inside a simulated machine, and [parliament](/parliament/) for a whole site.
 
+A plant can also drive [running machines by itself](/updraft/docs/guides/links/): with `--link` the load of a simulated server in tyto
+warms the aisle, and the air of the aisle warms the server. Its PDUs answer over Redfish and SNMP, so your software can switch an
+outlet, and the server on it loses that feed.
+
 If you have only the power and cooling of a room, use updraft. If your software watches the machines in it, use parliament.
 
 </div>
@@ -109,6 +116,8 @@ New to updraft? Begin with [a first plant](/updraft/docs/guide/).
 
 - [When an air handler is lost](/updraft/docs/containment-and-doors/)
 - [A plant of your own](/updraft/docs/guides/plant/)
+- [How air goes round](/updraft/docs/guides/air/)
+- [Machines in other programs, and PDUs](/updraft/docs/guides/links/)
 - [The scenario file](/updraft/docs/reference/scenario-file/)
 - [CLI reference](/updraft/docs/reference/cli/)
 - [Operator API](/updraft/docs/reference/operator-api/)

@@ -29,6 +29,7 @@ export default {
         'guides/fabric-report',
         'guides/ethernet',
         'guides/split',
+        'guides/devices',
         'guides/infiniband',
         'guides/nvlink',
         'guides/embed',
