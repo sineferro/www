@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>[Preview of pull request 19] Caps, limits with a time, and batteries: the equations, line by line | Sine Ferro</title><link rel="canonical" href="https://www.sineferro.dev/pr-preview/pr-19/updraft/docs/math/limits/"/><link rel="sitemap" href="/pr-preview/pr-19/sitemap-index.xml"/><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;983eb9a81fca4ce9b569d9465baa9abb&quot;}"></script><link rel="shortcut icon" href="/pr-preview/pr-19/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Caps, limits with a time, and batteries: the equations, line by line"/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.sineferro.dev/pr-preview/pr-19/updraft/docs/math/limits/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:site_name" content="Sine Ferro"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:image" content="https://www.sineferro.dev/social.png"/><meta property="og:image:alt" content="Sine Ferro: Break the hardware you don’t have"/><meta name="robots" content="noindex"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-19/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-19/_astro/common.BeZSMyLx.css"><script type="module" src="/pr-preview/pr-19/_astro/page.OzqVFOqI.js"></script><script>globalThis.SENTRY_RELEASE={id:"84bfa44090d897bde3e2a41d800709cf76c33ec1"};</script><style>
+  .not-live { position: fixed; z-index: 1000; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: center; text-align: center; padding: 0.875rem 1rem 0.5rem; background: repeating-linear-gradient(-45deg, #111 0 10px, #ffb000 10px 20px) top / 100% 6px no-repeat #ffb000; color: #111; font: 600 1rem/1.4 system-ui, sans-serif; }
+  .not-live a { color: inherit; }
+  html::after { content: ''; position: fixed; z-index: 999; inset: 0; border: 4px solid #ffb000; pointer-events: none; }
+  body { padding-bottom: 5rem; }</style></head><body data-astro-cid-g5ptsecz><aside class="not-live" aria-label="Preview"><span>Preview of pull request 19. This is not the live site.</span> <a href="https://www.sineferro.dev/">Go to the live site</a></aside><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-19/" class="site-title sl-flex" data-astro-cid-6rvad3va><img class="light:sl-hidden print:hidden" alt src="/pr-preview/pr-19/_astro/mark-dark.Cj_8xD_j.svg" width="50" height="39" data-astro-cid-6rvad3va><img class="dark:sl-hidden print:block" alt src="/pr-preview/pr-19/_astro/mark-light.CaurTnH-.svg" width="50" height="39" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Sine Ferro</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-19/_astro/Search.astro_astro_type_script_index_0_lang.hjuZUiCq.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-19/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1e7tx72" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>About updraft</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A first plant</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/guides/plant/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A plant of your own</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/containment-and-doors/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>When an air handler is lost: what containment and doors do</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/guides/pods/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A plant in several processes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/guides/container/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Updraft in a container</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Mathematics</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/power/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Power: the equations, line by line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/limits/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Caps, limits with a time, and batteries: the equations, line by line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/inside/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Inside a device: the equations, line by line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/room/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Rooms, aisles and cooled doors: the equations, line by line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/loop/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Loops of coolant and exchangers: the equations, line by line</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/bounds/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The limits of updraft serve</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Command line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/exit-codes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exit codes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/operator-api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Operator API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/pod-api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Pod API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/scenario-file/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The scenario file</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Design</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/design/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Updraft: design</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/stand-ins/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Stand-ins</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-19/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-mean-over-a-time" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The mean over a time</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#a-group-of-devices-under-a-limit" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>A group of devices under a limit</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#c1-one-cut-and-a-wait" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>C1. One cut, and a wait</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#c2-letting-go" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>C2. Letting go</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limits-with-a-time" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits with a time</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#o1-a-supply-a-shelf-a-ups" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>O1. A supply, a shelf, a UPS</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#when-the-mains-fail" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>When the mains fail</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#b1-a-supply-by-itself" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>B1. A supply by itself</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#b2-a-battery-that-empties" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>B2. A battery that empties</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#b3-a-battery-that-is-charged" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>B3. A battery that is charged</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#b4-a-ups" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>B4. A UPS</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#all-of-it-together-a-lost-feed" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>All of it together: a lost feed</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#sources" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sources</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-19/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#the-mean-over-a-time" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>The mean over a time</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#a-group-of-devices-under-a-limit" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>A group of devices under a limit</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#c1-one-cut-and-a-wait" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>C1. One cut, and a wait</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#c2-letting-go" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>C2. Letting go</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#limits-with-a-time" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Limits with a time</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#o1-a-supply-a-shelf-a-ups" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>O1. A supply, a shelf, a UPS</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#when-the-mains-fail" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>When the mains fail</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#b1-a-supply-by-itself" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>B1. A supply by itself</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#b2-a-battery-that-empties" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>B2. A battery that empties</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#b3-a-battery-that-is-charged" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>B3. A battery that is charged</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#b4-a-ups" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>B4. A UPS</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#all-of-it-together-a-lost-feed" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>All of it together: a lost feed</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#sources" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Sources</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-19/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><nav aria-label="Breadcrumbs" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-19/" data-astro-cid-vx4iavld>Sine Ferro</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-19/updraft/" data-astro-cid-vx4iavld>updraft</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-19/updraft/docs/" data-astro-cid-vx4iavld>Docs</a></li><li data-astro-cid-vx4iavld>Math</li><li aria-current="page" data-astro-cid-vx4iavld>Caps, limits with a time, and batteries: the equations, line by line</li></ol></nav><h1 id="_top" data-astro-cid-bebwqqxs>Caps, limits with a time, and batteries: the equations, line by line</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>What keeps a feed from its breaker, and what goes on once the mains fail. Each equation that the code has for it, with its units,
+where it comes from, where it holds, and the function that has it. What we worked out is marked <strong>ours</strong>. Where no test is named
+with such a number, nothing in this repository works it out again. <strong>Measured</strong>, <strong>stated</strong> by a maker or a specification and
+<strong>preprint</strong> say what a source is. A number that nobody measured is <strong>invented</strong>. Numbers in brackets are <a href="#sources">sources</a>. The
+breaker itself and the tree of feeds are in <a href="/pr-preview/pr-19/updraft/docs/math/power/">power</a>, and what the model assumes because nobody has shown it in <a href="/pr-preview/pr-19/updraft/docs/stand-ins/">the
+stand-ins</a>.</p>
+<p>Watts are W, times s. Loads are parts of a rating or a limit and have no unit.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-mean-over-a-time">The mean over a time</h2><a class="sl-anchor-link" href="#the-mean-over-a-time"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The mean over a time”</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/pr-preview/pr-19/_astro/ec.w36nc.css"><script type="module" src="/pr-preview/pr-19/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">A(w) = (1 / w) x the integral of the draw over the last w seconds</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="A(w) = (1 / w) x the integral of the draw over the last w seconds"><div></div></button></div></figure></div>
+<p><code dir="auto">internal/window</code>. It is kept as the spans of the steps and not as a running sum, so it does not drift, and the draw may come in
+steps of any length. While a draw holds, A goes in straight lines, so the instant at which it passes a level is known exactly
+(<code dir="auto">Window.PassesIn</code>). What was before the first span is taken to have been as in it (ours).</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="a-group-of-devices-under-a-limit">A group of devices under a limit</h2><a class="sl-anchor-link" href="#a-group-of-devices-under-a-limit"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “A group of devices under a limit”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="c1-one-cut-and-a-wait">C1. One cut, and a wait</h3><a class="sl-anchor-link" href="#c1-one-cut-and-a-wait"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “C1. One cut, and a wait”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">when A &gt; X_cut L:      cap_i = min(A_i, cap_i) - g_i (A - X_target L) / (sum of g),   but not below floor_i</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">in force d later, and no other cut before w more have passed</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="when A > X_cut L:      cap_i = min(A_i, cap_i) - g_i (A - X_target L) / (sum of g),   but not below floor_iin force d later, and no other cut before w more have passed"><div></div></button></div></figure></div>
+<p><code dir="auto">Loop.cut</code> and <code dir="auto">Loop.Step</code> in <code dir="auto">capping/capping.go</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Is</th>
+<th>Unit</th>
+<th>In <code dir="auto">Spec</code> or <code dir="auto">Member</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td>the limit</td>
+<td>W</td>
+<td><code dir="auto">Limit</code></td>
+</tr>
+<tr>
+<td>A, A_i</td>
+<td>mean draw of all that hangs on the limit, and of device i, both over the last w</td>
+<td>W</td>
+<td>the inputs <code dir="auto">total</code> and <code dir="auto">drawn</code></td>
+</tr>
+<tr>
+<td>w</td>
+<td>what the mean is taken over</td>
+<td>s</td>
+<td><code dir="auto">Window</code></td>
+</tr>
+<tr>
+<td>d</td>
+<td>from a decision until the devices draw less: message, decision, command and the device’s own settling</td>
+<td>s</td>
+<td><code dir="auto">Delay</code></td>
+</tr>
+<tr>
+<td>X_cut, X_target</td>
+<td>where it cuts, and to where</td>
+<td>1</td>
+<td><code dir="auto">Cut</code>, <code dir="auto">Target</code></td>
+</tr>
+<tr>
+<td>g_i, floor_i</td>
+<td>the device’s part of a cut, 0 for one that is only counted, and below what it is never capped</td>
+<td>1, W</td>
+<td><code dir="auto">Weight</code>, <code dir="auto">Floor</code></td>
+</tr>
+</tbody>
+</table>
+<p>What a device at its floor cannot give, the others give by their weights. If all are at their floors, <code dir="auto">State.Short</code> has the watts
+that are missing, and the loop looks again after w.</p>
+<ul>
+<li><strong>From:</strong> the form is that of two programs in use. One cuts when the draw is above 99 % of a breaker’s limit, by the
+difference to a target of 95 %, down to a lowest cap for each device, goes on with others where that is not enough, and lets
+go below a third level [1, pages 6 and 7]. The other takes readings of each second, averages them <strong>over 7 s</strong>, a time that
+was chosen for breakers, acts at 97 % of the limit, and works out the caps from the mean draws of the devices [2, page 10 and
+algorithm 1] (preprint). That a cut is shared by weights, and the wait in this form, are ours.</li>
+<li><strong>Why the wait:</strong> a loop that cuts again before it has seen its first cut goes far below its target. With w = 7 s and d = 1 s,
+four devices that go from 0.622 to 1.262 of the limit end at 0.37 of it without the wait, and at 0.95 with it (ours; tests).
+The first program reads every 3 s as a cap takes 2 s to settle, and its upper level reads every 9 s for the same reason
+[1, pages 5 to 7].</li>
+<li><strong>Why from the mean and not from the draw of the instant:</strong> when A passes X_cut after a sudden rise, the draw is far above A.
+D_i - g_i (A - X_target L) is then a cut of X_cut - X_target only, and the rest has to wait for the next one: 0.95 is there
+after 12.8 s and not after 4.8 s (ours). From the means the caps add up to the target at once.</li>
+<li><strong>How long it takes:</strong> from a steady part a of the limit to b, the cut is decided after w (X_cut - a) / (b - a), and holds d
+later. From 0.622 to 1.262 with 7 s that is 3.8 s + d. The code gives that at the instant, or within one step if the caller
+does not cut its steps there, and settles at the same draw, for steps of 0.1 to 5 s (tests).</li>
+<li><strong>A device that draws more than its cap</strong> is cut from its cap, so the next cut goes further. Without that it would stay above.</li>
+<li><strong>What speaks against it:</strong> we found no published draw of a feed under such a loop that is fine enough to compare with. On a
+load that swings, a cap takes the tops alone, and the mean falls further than was asked for: 1.3 and 0.7 of the limit by
+turns, capped to 0.95, have a mean of 0.825. Within d + w after a cut the loop is blind, and what rises then and has no cap is
+not seen.</li>
+<li><strong>Left out:</strong> groups by priority, which both programs have; a loop above another loop; and devices that go to a safe cap by
+themselves when they hear nothing [2, page 11].</li>
+</ul>
+<p><strong>The delay decides.</strong> What was seen or stated of each part of it:</p>
+<table>
+<thead>
+<tr>
+<th>Who acts</th>
+<th>Time</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a cap of the processor, by the server</td>
+<td>2 s to settle</td>
+<td>[1, page 5], measured</td>
+</tr>
+<tr>
+<td>readings, by a program for a whole hall</td>
+<td>under 1 s in the median, rarely 4.5 s; and under 1 s to apply</td>
+<td>[2, page 11], preprint</td>
+</tr>
+<tr>
+<td>a program above the servers, through the node manager of each</td>
+<td>a round each 8 s; a server is within its cap in 6 s, and all within 5 % after two rounds</td>
+<td>[3, pages 8 and 9], measured</td>
+</tr>
+<tr>
+<td>from outside of the server, to the GPUs</td>
+<td>2 s to read; 5 s for the brake, 40 s for a cap</td>
+<td>[4, table 1], preprint: what its study assumes</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="c2-letting-go">C2. Letting go</h3><a class="sl-anchor-link" href="#c2-letting-go"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “C2. Letting go”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">when A &lt; X_release L for t_hold:   cap_i goes up by X_raise L g_i / (sum of g over those that have a cap)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="when A < X_release L for t_hold:   cap_i goes up by X_raise L g_i / (sum of g over those that have a cap)"><div></div></button></div></figure></div>
+<p><code dir="auto">Loop.raise</code>. A cap that reaches the most that its device draws (<code dir="auto">Most</code>) is gone. The step waits d + w as a cut does.</p>
+<ul>
+<li><strong>From:</strong> a third level against swinging is in [1, page 6]; 5 % below the level of the cut is what [4, page 8] took. Program
+[1] lets go once the draw is below that level, and does not say in how many steps; [2] after a time, some 6 min in its example
+[page 11]. <strong>Small steps are ours.</strong></li>
+<li><strong>It does not swing:</strong> <code dir="auto">New</code> takes X_raise only below X_cut - X_release. So one step, from below X_release, never comes to X_cut
+unless the load itself changes. The capped draw at X_target is above X_release, so under a load that stays nothing is let go
+(tests).</li>
+<li><code dir="auto">Hold</code> and <code dir="auto">Raise</code> have no source. 30 s and 0.05, as in the tests, are invented.</li>
+<li>The time below X_release is counted by whole steps, so a step up may be early or late by one step.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="limits-with-a-time">Limits with a time</h2><a class="sl-anchor-link" href="#limits-with-a-time"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Limits with a time”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="o1-a-supply-a-shelf-a-ups">O1. A supply, a shelf, a UPS</h3><a class="sl-anchor-link" href="#o1-a-supply-a-shelf-a-ups"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “O1. A supply, a shelf, a UPS”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">off when A(t_i) &gt; X_i for any i;   on again after t_retry, so many times or always</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="off when A(t_i) > X_i for any i;   on again after t_retry, so many times or always"><div></div></button></div></figure></div>
+<p><code dir="auto">Limit</code> in <code dir="auto">overload/overload.go</code>. A is the mean of the load and not of its square: this is a counter in a controller, and no
+heated body as <a href="/pr-preview/pr-19/updraft/docs/math/power/">a breaker</a> is. t_i is <code dir="auto">Rule.Seconds</code>, X_i is <code dir="auto">Rule.Load</code>.</p>
+<ul>
+<li><strong>Stated:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Off above</th>
+<th>Comes back</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rack supply, 12 kW</td>
+<td>mean of 1.15 for 10 s, 1.20 for 0.1 s</td>
+<td>once after 5 s, then stays off; counted anew after 30 min</td>
+<td>[5, page 19]</td>
+</tr>
+<tr>
+<td>rack supply, 3 kW</td>
+<td>mean of 3.45 kW for 10 s, 3.6 kW for 0.1 s</td>
+<td>every 5 s</td>
+<td>[6, page 20]</td>
+</tr>
+<tr>
+<td>UPS on the mains</td>
+<td>1.25 for 10 min, 1.5 for 1 min; 1.1 for ever, if that is enabled</td>
+<td>not said</td>
+<td>[7, page 33]</td>
+</tr>
+<tr>
+<td>UPS on its battery</td>
+<td>1.25 for 1 min</td>
+<td>not said</td>
+<td>[7, page 33]</td>
+</tr>
+</tbody>
+</table>
+<p>The limits of [5] are the least that a supply has to have. [6, page 20] also gives a limit for pulses that repeat, at 150 %, and
+one where the current is held, at 155 %. Neither is modeled.</p>
+<ul>
+<li><strong>How we read “average power is more than X for t”:</strong> the mean over the last t. So a load that steps up from below is off
+before t is over: from 0.6 to 1.18 after 9.5 s and not 10. It may also mean a short average that stays above X for t. The two
+differ by the load before, and by loads that swing: 1.6 and 0.9 by turns, 2 s each, never stay above 1.15 for 10 s, and by our
+reading go off after 8.3 s.</li>
+<li><strong>After a retry</strong> the mean begins from 0 (ours).</li>
+<li><strong>A swing within a step is not seen.</strong> The rule for 0.1 s needs steps as short as the halves of the swing.</li>
+<li><strong>It may act before the breaker does.</strong> See the lost feed below.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="when-the-mains-fail">When the mains fail</h2><a class="sl-anchor-link" href="#when-the-mains-fail"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “When the mains fail”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="b1-a-supply-by-itself">B1. A supply by itself</h3><a class="sl-anchor-link" href="#b1-a-supply-by-itself"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “B1. A supply by itself”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">t = t_1 / x</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="t = t_1 / x"><div></div></button></div></figure></div>
+<p><code dir="auto">HoldUp</code> in <code dir="auto">backup/backup.go</code>. t_1 is the time at the rating, in s, and x the load.</p>
+<ul>
+<li><strong>From:</strong> a store of energy and a load of constant watts. The table of [5, page 16] is this very line, from 20 ms at the
+rating to 13.33 ms at 1.5 of it (stated, as the least that is allowed). Below the rating it is ours.</li>
+<li><strong>Use:</strong> a gap that is longer is darkness. Batteries on a rack’s bar are told after 4 to 5 ms and are up within 5 ms more
+[8, page 10], so in at most 10 ms: within the hold-up at 1.5 too.</li>
+<li><strong>Left out:</strong> that a gap leaves a supply with less for the next one. No time of transfer is in the model, as it is the kind’s
+own.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="b2-a-battery-that-empties">B2. A battery that empties</h3><a class="sl-anchor-link" href="#b2-a-battery-that-empties"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “B2. A battery that empties”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">du / dt = x^q / t_1,     dark at u = 1</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="du / dt = x^q / t_1,     dark at u = 1"><div></div></button></div></figure></div>
+<p><code dir="auto">UPS.lasts</code>. u is the part that is used, x the load, t_1 the time at the rating in s (<code dir="auto">Battery.Full</code>), q the exponent
+(<code dir="auto">Exponent</code>).</p>
+<ul>
+<li><strong>From:</strong> a full battery at a steady load lasts t_1 x^-q, a power law. It is a fit. That the parts of a
+changing load add up is ours.</li>
+<li><strong>Compared with</strong> a maker’s table [7, page 55] (stated). For 3, 10 and 28 strings of batteries, t_1 and q are taken from the
+times at 20 and 50 kW. At 30 and 40 kW the times are then within 3 % (test). Over all 106 times for 480 V, by watts a string,
+one line with q = 1.243 is within -3 and +13 % (ours). q goes from 1.37 for the shortest times to 1.19 for the longest.</li>
+<li><strong>Range:</strong> 5 min to 5 h there. No table for the short times of a rack’s batteries was found.</li>
+<li><strong>At no load</strong> it lasts for ever here, and does not in truth.</li>
+<li><strong>Left out:</strong> age, cold, and rest between two loads.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="b3-a-battery-that-is-charged">B3. A battery that is charged</h3><a class="sl-anchor-link" href="#b3-a-battery-that-is-charged"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “B3. A battery that is charged”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">du / dt = -1 / T                 while u &gt; k</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">du / dt = -u / (k T)             below</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">draws P_c T (-du / dt) on top of what the load takes</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="du / dt = -1 / T                 while u > kdu / dt = -u / (k T)             belowdraws P_c T (-du / dt) on top of what the load takes"><div></div></button></div></figure></div>
+<p><code dir="auto">Charger.after</code> and <code dir="auto">UPS.Step</code>. P_c is <code dir="auto">Watts</code>, T is <code dir="auto">Seconds</code>, what filling all of it at P_c would take. k is <code dir="auto">Knee</code>, or what was
+used in the outage if that is less.</p>
+<ul>
+<li><strong>From:</strong> constant current and then constant voltage. The first part is at constant power in [9, page 10], and the second
+falls as e^(-0.18 t) with t in minutes. The form in u is ours.</li>
+<li><strong>The numbers of that battery:</strong> 20 min at full power after a full discharge, and the decay, give T = 25.6 min and k = 0.217.
+For a whole rack P_c is up to 1.9 kW, with losses, where the load is at most 12.6 kW.</li>
+<li><strong>It is the first charger of that paper</strong>, which begins at full current after any outage. The one that they put in its place
+begins at 2 A of 5 below a discharge of 50 %, and rises in a line above [9, section III-B]. That one is not modeled.</li>
+<li><strong>Compared with</strong> the figure 4 of [9], by our reading (measured). With the numbers from the full discharge alone, full power
+lasts 11.3 min after a discharge of 66 % and 5.7 min after 44 %, where 11.8 and 6.3 were measured. <strong>Misses:</strong> after 22 % it
+is 0.1 min for 1.4, and 10 min after a discharge of 11 % it draws 7 W where some 20 were measured, so short discharges are
+over too soon. The paper finds that the time at constant voltage differs by less than 4 min from one depth to another [9, page
+4], where the k T here shrinks with the depth.</li>
+<li><strong>Why it matters:</strong> charging begins at full power however short the outage was, as was measured there of
+that first charger. After an outage all
+racks do so at once, and that has brought breakers to their limits [9, pages 3 and 4].</li>
+<li><strong>Left out:</strong> a charger that takes less when the load is high. One UPS charges at 80 % of its rating up to a load of 0.4 and
+at 20 % at full load [7, page 33], and how it goes between is not said.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="b4-a-ups">B4. A UPS</h3><a class="sl-anchor-link" href="#b4-a-ups"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “B4. A UPS”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">on the mains:      draws = given + R (a + b x + c x^2) + charging,     limits of the mains</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">on its battery:    draws nothing,                                      limits of the battery</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">for t_x after it turns to the other:    gives nothing</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="on the mains:      draws = given + R (a + b x + c x^2) + charging,     limits of the mainson its battery:    draws nothing,                                      limits of the batteryfor t_x after it turns to the other:    gives nothing"><div></div></button></div></figure></div>
+<p><code dir="auto">UPS.Step</code> in <code dir="auto">backup/backup.go</code>; <code dir="auto">Tree.Step</code> in <code dir="auto">feeds/feeds.go</code> has it among the feeds, also one behind another. t_x is
+<code dir="auto">Transfer</code>, in s. The loss is P3 of <a href="/pr-preview/pr-19/updraft/docs/math/power/">power</a>. A UPS that goes over a limit is <strong>dark</strong>. A real one may go to its bypass
+instead, as [7, page 33] has limits for that too. To turn to a generator takes 10 to 20 s in all [9, page 1], see P6 of
+<a href="/pr-preview/pr-19/updraft/docs/math/power/">power</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="all-of-it-together-a-lost-feed">All of it together: a lost feed</h2><a class="sl-anchor-link" href="#all-of-it-together-a-lost-feed"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “All of it together: a lost feed”</span></a></div>
+<p><code dir="auto">TestALostFeed</code> in <code dir="auto">capping/story_test.go</code>. Four devices on two feeds, each with a breaker of 25 kW by the curve of
+<a href="/pr-preview/pr-19/updraft/docs/math/power/">power</a>, part E1. One feed is lost, and the other goes from 0.622 to 1.262 of its rating.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>The caps hold after</th>
+<th>Ends</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no cap</td>
+<td>-</td>
+<td>the breaker opens after 83 s by the early reading, 512 s by the late one, and all is dark</td>
+</tr>
+<tr>
+<td>w = 7 s, d = 16 s</td>
+<td>19.8 s</td>
+<td>at 0.92 of the rating, for ever</td>
+</tr>
+<tr>
+<td>d = 42 s, as from outside of the servers</td>
+<td>45.8 s</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>d = 90 s</td>
+<td>too late</td>
+<td>dark after 83 s</td>
+</tr>
+<tr>
+<td>d = 16 s, supplies of 2.1 kW and not 2.7</td>
+<td>too late</td>
+<td>the <strong>supplies</strong> go off after 9.5 s by their limit of 1.15 for 10 s</td>
+</tr>
+<tr>
+<td>d = 3 s, the same supplies</td>
+<td>6.8 s</td>
+<td>at 0.92</td>
+</tr>
+</tbody>
+</table>
+<p>It ends at 0.92 and not at 0.95, as the parts give up what the cords had too much, and the supplies then lose less too. All of
+this is worked out by the model, of an invented rack. It has been compared with calculation by hand, and with no real one.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sources">Sources</h2><a class="sl-anchor-link" href="#sources"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sources”</span></a></div>
+<p>Each was opened in the parts named, in December 2026. This repository has no copies.</p>
+<ol>
+<li>Q. Wu, Q. Deng, L. Ganesh, C.-H. Hsu, Y. Jin, S. Kumar, B. Li, J. Meza, Y. J. Song. <em>Dynamo: Facebook’s Data Center-Wide Power
+Management System</em>. ISCA 2016, 469-480. <a href="https://doi.org/10.1109/ISCA.2016.48">doi:10.1109/ISCA.2016.48</a>. Pages 5 to 7 of the
+PDF, figures 9 and 10.</li>
+<li>E. K. Ardestani, L. Piga, J. Stojkovic, P. Balaji, M. Ozdal, M. Jimenez Fernandez, M. Dimovska, L. Tadic, H. Shen and others.
+<em>Provisioning to Runtime Optimization of a 100 MW-Scale AI Cluster</em>. arXiv:2605.24461v3, 2026, preprint. Pages 10 and 11.</li>
+<li>Y. Li, C. R. Lefurgy, K. Rajamani, M. S. Allen-Ware, G. J. Silva, D. D. Heimsoth, S. Ghose, O. Mutlu. <em>A Scalable
+Priority-Aware Approach to Managing Data Center Server Power</em>. HPCA 2019, 701-714.
+<a href="https://doi.org/10.1109/HPCA.2019.00067">doi:10.1109/HPCA.2019.00067</a>. Pages 7 to 9 of the PDF.</li>
+<li>P. Patel, E. Choukse, C. Zhang, I. Goiri, B. Warrier, N. Mahalingam, R. Bianchini. <em>POLCA: Power Oversubscription in LLM Cloud
+Providers</em>. arXiv:2308.12908v1, 2023, preprint. Pages 6 and 8.</li>
+<li>Open Compute Project. <em>Open Rack V3 HPR V2 12kW PSU</em>, revision 1.0.0, June 2026. Pages 16, 19, 33 and 34.
+<a href="https://www.opencompute.org">https://www.opencompute.org</a></li>
+<li>Advanced Energy. <em>Open Rack V3 Power System</em>, technical reference note, release 1.3. Page 20.</li>
+<li>Schneider Electric. <em>Galaxy VS, UPS with Internal Batteries, Technical Specifications</em>, 990-91318H, 5/2025. Pages 33 and 55.
+<a href="https://www.productinfo.schneider-electric.com">https://www.productinfo.schneider-electric.com</a></li>
+<li>Open Compute Project. <em>Open Rack V3 HPR V2 72kW Power Shelf</em>, revision 1.0.0, June 2026. Page 10. <a href="https://www.opencompute.org">https://www.opencompute.org</a></li>
+<li>S. Malla, Q. Deng, Z. Ebrahimzadeh, J. Gasperetti, S. Jain, P. Kondety, T. Ortiz, D. Vieira. <em>Coordinated Priority-aware
+Charging of Distributed Batteries in Oversubscribed Data Centers</em>. MICRO 2020, 839-851.
+<a href="https://doi.org/10.1109/MICRO50266.2020.00073">doi:10.1109/MICRO50266.2020.00073</a>. Pages 1, 3 to 5 and 10 of the PDF; figure
+4 was read by eye, to about 0.3 min and 10 W.</li>
+</ol>
+<p><strong>Not opened:</strong> IEC 62040-3, the standard for a UPS and its transfer, which is sold. Nothing here is taken from it.</p>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/updraft/blob/main/docs/math/limits.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/pr-preview/pr-19/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of updraft, licensed under <a rel="license" href="https://github.com/sineferro/updraft/blob/v0.2.0/LICENSE" data-astro-cid-jo6i4kqk>Apache-2.0</a>.</p></div></div></main></div></div></div></div></body></html>

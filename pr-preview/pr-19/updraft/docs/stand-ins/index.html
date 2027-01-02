@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>[Preview of pull request 19] Stand-ins | Sine Ferro</title><link rel="canonical" href="https://www.sineferro.dev/pr-preview/pr-19/updraft/docs/stand-ins/"/><link rel="sitemap" href="/pr-preview/pr-19/sitemap-index.xml"/><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;983eb9a81fca4ce9b569d9465baa9abb&quot;}"></script><link rel="shortcut icon" href="/pr-preview/pr-19/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Stand-ins"/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.sineferro.dev/pr-preview/pr-19/updraft/docs/stand-ins/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:site_name" content="Sine Ferro"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Open source tools to test server, rack and network software without the hardware. They start with a mock BMC that speaks Redfish and IPMI."/><meta property="og:image" content="https://www.sineferro.dev/social.png"/><meta property="og:image:alt" content="Sine Ferro: Break the hardware you don’t have"/><meta name="robots" content="noindex"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/pr-preview/pr-19/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/pr-preview/pr-19/_astro/common.BeZSMyLx.css"><script type="module" src="/pr-preview/pr-19/_astro/page.OzqVFOqI.js"></script><script>globalThis.SENTRY_RELEASE={id:"84bfa44090d897bde3e2a41d800709cf76c33ec1"};</script><style>
+  .not-live { position: fixed; z-index: 1000; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: center; text-align: center; padding: 0.875rem 1rem 0.5rem; background: repeating-linear-gradient(-45deg, #111 0 10px, #ffb000 10px 20px) top / 100% 6px no-repeat #ffb000; color: #111; font: 600 1rem/1.4 system-ui, sans-serif; }
+  .not-live a { color: inherit; }
+  html::after { content: ''; position: fixed; z-index: 999; inset: 0; border: 4px solid #ffb000; pointer-events: none; }
+  body { padding-bottom: 5rem; }</style></head><body data-astro-cid-g5ptsecz><aside class="not-live" aria-label="Preview"><span>Preview of pull request 19. This is not the live site.</span> <a href="https://www.sineferro.dev/">Go to the live site</a></aside><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/pr-preview/pr-19/" class="site-title sl-flex" data-astro-cid-6rvad3va><img class="light:sl-hidden print:hidden" alt src="/pr-preview/pr-19/_astro/mark-dark.Cj_8xD_j.svg" width="50" height="39" data-astro-cid-6rvad3va><img class="dark:sl-hidden print:block" alt src="/pr-preview/pr-19/_astro/mark-light.CaurTnH-.svg" width="50" height="39" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Sine Ferro</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/pr-preview/pr-19/_astro/Search.astro_astro_type_script_index_0_lang.hjuZUiCq.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-19/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="1e7tx72" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>About updraft</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Overview</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Guides</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/guide/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A first plant</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/guides/plant/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A plant of your own</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/containment-and-doors/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>When an air handler is lost: what containment and doors do</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/guides/pods/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>A plant in several processes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/guides/container/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Updraft in a container</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Mathematics</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/power/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Power: the equations, line by line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/limits/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Caps, limits with a time, and batteries: the equations, line by line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/inside/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Inside a device: the equations, line by line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/room/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Rooms, aisles and cooled doors: the equations, line by line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/math/loop/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Loops of coolant and exchangers: the equations, line by line</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Reference</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/bounds/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The limits of updraft serve</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/cli/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Command line</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/exit-codes/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Exit codes</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/operator-api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Operator API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/pod-api/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Pod API</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/reference/scenario-file/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>The scenario file</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Design</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/design/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Updraft: design</span></a></li><li data-astro-cid-rmhv4bp6><a href="/pr-preview/pr-19/updraft/docs/stand-ins/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Stand-ins</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><nav aria-label="Site" data-astro-cid-o2gh7vpa><a href="/pr-preview/pr-19/about/" data-astro-cid-o2gh7vpa>About</a></nav><a href="https://github.com/sineferro" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/pr-preview/pr-19/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li></ul></nav></starlight-toc><script type="module" src="/pr-preview/pr-19/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><nav aria-label="Breadcrumbs" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-19/" data-astro-cid-vx4iavld>Sine Ferro</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-19/updraft/" data-astro-cid-vx4iavld>updraft</a></li><li data-astro-cid-vx4iavld><a href="/pr-preview/pr-19/updraft/docs/" data-astro-cid-vx4iavld>Docs</a></li><li aria-current="page" data-astro-cid-vx4iavld>Stand-ins</li></ol></nav><h1 id="_top" data-astro-cid-bebwqqxs>Stand-ins</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>Nothing in updraft has been compared with a real room or device by us. Where the real thing does more than the model, or nobody
+has shown what it does, updraft assumes something. This page lists that for what is built. The equations of
+<a href="/pr-preview/pr-19/updraft/docs/math/power/">power</a>, <a href="/pr-preview/pr-19/updraft/docs/math/limits/">caps, limits and batteries</a>, <a href="/pr-preview/pr-19/updraft/docs/math/inside/">the heat inside a device</a>,
+<a href="/pr-preview/pr-19/updraft/docs/math/room/">rooms</a> and <a href="/pr-preview/pr-19/updraft/docs/math/loop/">loops</a> have what others measured, and how far off it is.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What updraft does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>From what load a trip curve was tested</td>
+<td>Two readings, <code dir="auto">Early</code> and <code dir="auto">Late</code>, and both are told. A real breaker may open before the one or after the other</td>
+</tr>
+<tr>
+<td>What a breaker is</td>
+<td>One heated body. No magnetic part that opens at once, no electronic trip, no spread between units of a kind</td>
+</tr>
+<tr>
+<td>What heats a breaker</td>
+<td>Watts as a part of its rating, or of each line the current, if some feed names a line. The power factor is 1</td>
+</tr>
+<tr>
+<td>What a load on lines is</td>
+<td>Steady voltages 120 degrees apart. No harmonics, and nothing is told of the neutral</td>
+</tr>
+<tr>
+<td>What a transformer does to lines</td>
+<td>It passes them on. Before one between a delta and a star the worst line has 0.58 of what is said for loads on one line, and 1.15 times that for loads between two: its breaker then opens too late here, or never</td>
+</tr>
+<tr>
+<td>How a breaker warms if its lines are not alike</td>
+<td>Each pole alone, by the curve of all. A real one with cold poles beside a hot one may open later</td>
+</tr>
+<tr>
+<td>What a feed loses if its lines are not alike</td>
+<td>As if they were, by the sum of the watts</td>
+</tr>
+<tr>
+<td>What a UPS does to lines</td>
+<td>It draws from all three alike, whatever is on those that it makes</td>
+</tr>
+<tr>
+<td>By what programs cap</td>
+<td>The watts of all lines together. A line can so open a breaker that is below its cap</td>
+</tr>
+<tr>
+<td>How well one body has to fit a curve</td>
+<td>It misses the worst point by a factor of at most 2, or the curve is refused. Invented</td>
+</tr>
+<tr>
+<td>What a feed or a supply does above its rating</td>
+<td>It goes on. Only a breaker opens, and what has <code dir="auto">limits</code></td>
+</tr>
+<tr>
+<td>When something goes dark</td>
+<td>At the end of the step in which its breaker opens. A step can be cut at that instant</td>
+</tr>
+<tr>
+<td>How supplies share</td>
+<td>At once, by their ratings and the shares of the feeds. None drifts</td>
+</tr>
+<tr>
+<td>What a supply loses with nearly no load</td>
+<td>What the curve says that was fitted above a tenth of the load, which is too much</td>
+</tr>
+<tr>
+<td>How a cap acts</td>
+<td>At once, on the clock, and as exactly as it is set</td>
+</tr>
+<tr>
+<td>How the draw follows the clock</td>
+<td>By a power of 2, unless a part has its own exponent. 1.5 to 2.5 follow from two sources, by the work</td>
+</tr>
+<tr>
+<td>Leakage</td>
+<td>None, unless a part has a number for it. Then a straight line</td>
+</tr>
+<tr>
+<td>What a load does within a step</td>
+<td>It is steady, or a swing whose amplitude and variance are given. Two swings know nothing of each other. No measurement of a feed that is fast enough to check this was found</td>
+</tr>
+<tr>
+<td>How many temperatures a part has</td>
+<td>One, and a sensor above it by its watts. No short time of its own for a chip</td>
+</tr>
+<tr>
+<td>What a plate or a heat sink gives to the air with no flow</td>
+<td>One number, <code dir="auto">ToAir</code>, to the air around the device and not to the air inside it. Known for one processor, and invented for all else</td>
+</tr>
+<tr>
+<td>How the exchange with the air follows the flow</td>
+<td>By a power of 0.33. The tables of makers do not tell 0.33 from 0.8</td>
+</tr>
+<tr>
+<td>How the exchange with a coolant follows the flow</td>
+<td>Not at all, unless a stream has an exponent. Below 1 l/min that is off by up to 18 %</td>
+</tr>
+<tr>
+<td>How air mixes on its way through a device</td>
+<td>By one number between two stages, from 0 to 1. Nobody has published one</td>
+</tr>
+<tr>
+<td>How much air passes the parts</td>
+<td>What <code dir="auto">Share</code> says. Without it all of it does, and rear parts get too little of the front ones’ heat</td>
+</tr>
+<tr>
+<td>Which parts lose their air with a fan</td>
+<td>Those that the machine says are behind it, by <code dir="auto">Walls</code>. Invented, and results behind a dead fan hang on it</td>
+</tr>
+<tr>
+<td>Where the air of a dead fan goes</td>
+<td>Past the parts. No other part gains or loses any, though both were seen</td>
+</tr>
+<tr>
+<td>What a stopped fan lets through</td>
+<td><code dir="auto">Hole</code> and <code dir="auto">Chassis</code>, both invented. Where a file leaves out <code dir="auto">walls</code>, <code dir="auto">chassis</code> or <code dir="auto">hole</code> they are 0: no part is behind one fan alone, and one that is out takes its share of the air and no more</td>
+</tr>
+<tr>
+<td>Where the air is that no pressure is known to stop</td>
+<td>A device without <code dir="auto">stops</code> takes that of the open room, and not of its aisle. <code dir="auto">updraft check</code> and the answer to a load name it</td>
+</tr>
+<tr>
+<td>What moves heat where air hardly does</td>
+<td>Nothing. Below 1 % of the full flow exhaust stays on the hot side, and a device stands in the air of its cold side. Invented</td>
+</tr>
+<tr>
+<td>How an open aisle that nothing passes changes its air</td>
+<td>With the room, in 10 minutes. Invented</td>
+</tr>
+<tr>
+<td>When a fan inside a supply turns</td>
+<td>While that is plugged in and works. An overload that takes the supply off leaves it on. So a specification asks for: Open Rack V3 HPR V2 12kW PSU, revision 1.0.0, source 5 of <a href="/pr-preview/pr-19/updraft/docs/math/limits/">limits</a>, page 33. That it stands without the feed is our reading: another may live off the other supplies</td>
+</tr>
+<tr>
+<td>What a valve in a loose circuit does</td>
+<td>Without a <code dir="auto">Chassis</code> for that stream it has nothing to work against, and lets all through at 1 % open</td>
+</tr>
+<tr>
+<td>How streams of one device share the air that a room gives it</td>
+<td>By one pressure on all. None flows against the others</td>
+</tr>
+<tr>
+<td>When a flow stops</td>
+<td>At once with its fans or pumps, though pumps were seen to take 10 to 20 s. Below 1 cm3/s or so of air there is none</td>
+</tr>
+<tr>
+<td>What a part does in a flow that runs backwards</td>
+<td>The same as in one that runs forwards</td>
+</tr>
+<tr>
+<td>How dense the air is</td>
+<td>1206 J/(m3 K) always. No height above the sea, no humidity</td>
+</tr>
+<tr>
+<td>What the parts of a later stage are told within a step</td>
+<td>The mean over the step of what the earlier ones give</td>
+</tr>
+<tr>
+<td>How far leakage goes</td>
+<td>Up to 150 C. Then it stops growing, and the result is marked as out of range</td>
+</tr>
+<tr>
+<td>What a sensor at the inlet reads</td>
+<td>More than the truth by a straight line in the pressure, if a machine has a number for it. Invented</td>
+</tr>
+<tr>
+<td>What a generator gives</td>
+<td>All that is asked for from one instant to the next, for ever, until its breaker opens. No fuel, no dip</td>
+</tr>
+<tr>
+<td>When a transfer switch turns, and for how long it gives nothing</td>
+<td>What the file says, each time the same</td>
+</tr>
+<tr>
+<td>When a program sheds load for a generator</td>
+<td>Never by itself. A scenario does it</td>
+</tr>
+<tr>
+<td>Which line an outlet of a PDU is on</td>
+<td>That of its bank, or of its PDU. If neither names one, it draws from three alike</td>
+</tr>
+<tr>
+<td>What a PDU draws itself</td>
+<td>Nothing. Nor does an outlet take time to switch, or to come back after a loss</td>
+</tr>
+<tr>
+<td>Which outlet a cord gets that names none</td>
+<td>A free one of the bank that has the most, in the order of the devices</td>
+</tr>
+<tr>
+<td>What a machine that is off does with a fan inside a supply</td>
+<td>It stands, though the supply is plugged in</td>
+</tr>
+<tr>
+<td>The valve on the far side of an exchanger</td>
+<td>It passes what holds the set point, at once. The return that is told is of all the water that comes, mixed</td>
+</tr>
+<tr>
+<td>What a chiller does</td>
+<td>All that it can or what is asked for, at one COP. It stops and starts from one instant to the next</td>
+</tr>
+<tr>
+<td>What it rejects its heat to</td>
+<td>Nothing that is told. Neither weather nor a tower changes what it does</td>
+</tr>
+<tr>
+<td>How long a chiller takes to start again</td>
+<td>What the file says, each time the same, also after a gap of milliseconds</td>
+</tr>
+<tr>
+<td>How warm it is by height in front of a rack</td>
+<td>The same everywhere. A probe can have an <code dir="auto">error</code> for it</td>
+</tr>
+<tr>
+<td>What a probe behind a rack reads</td>
+<td>The mean of what the device at its height blows out, or that of the rack if nothing does</td>
+</tr>
+<tr>
+<td>What a loop that caps devices knows</td>
+<td>Exact means, at every instant. No reading is lost, late by itself, or wrong</td>
+</tr>
+<tr>
+<td>How long a cap takes</td>
+<td>One time, the same for all devices and each time</td>
+</tr>
+<tr>
+<td>Whom a loop caps</td>
+<td>All by their weights at once, and no group before another. Two loops know nothing of each other</td>
+</tr>
+<tr>
+<td>When a loop lets go, and by how much</td>
+<td>After a time and in steps that are told. Both are invented wherever they are not somebody’s own</td>
+</tr>
+<tr>
+<td>How a controller takes the mean for a limit with a time</td>
+<td>Over the last seconds, and exactly. Makers do not say how. After a retry it begins from 0</td>
+</tr>
+<tr>
+<td>What a UPS does over its limit</td>
+<td>It is dark. No bypass</td>
+</tr>
+<tr>
+<td>How a battery adds up a load that changes</td>
+<td>Each moment uses the part that a steady load would. No age, no cold, no rest, no loss without a load</td>
+</tr>
+<tr>
+<td>How long a short outage is charged</td>
+<td>In proportion to it, which is too short: 10 min after a tenth was used, a third of the measured draw is there</td>
+</tr>
+<tr>
+<td>What a gap leaves in a supply</td>
+<td>All of its hold-up, for the next gap too</td>
+</tr>
+<tr>
+<td>When supplies go off that are nearly alike</td>
+<td>Within a millisecond of each other at once, with the last of them</td>
+</tr>
+<tr>
+<td>What the limit of a supply or a UPS sees of a job with short waves</td>
+<td>The mean, and not the tops. A breaker gets the mean square</td>
+</tr>
+<tr>
+<td>What a device loses while its load swings within a step</td>
+<td>What it loses at the mean</td>
+</tr>
+<tr>
+<td>What a UPS does to a swing</td>
+<td>It passes it on while its feed has power, and smooths nothing</td>
+</tr>
+<tr>
+<td>How the draw of a device that is outside goes with a job</td>
+<td>All of it goes up and down, in proportion to <code dir="auto">high</code> and <code dir="auto">low</code>. What is told is its mean</td>
+</tr>
+<tr>
+<td>Whom a program in a plant caps, and how far</td>
+<td>All of its group, by the same part of what lies between the least and the most that each may draw</td>
+</tr>
+<tr>
+<td>Where in an aisle it is hot</td>
+<td>One temperature for each aisle, and one behind each rack</td>
+</tr>
+<tr>
+<td>How the share of hot air in an open row goes with the supply</td>
+<td>It stays, or the share of the mix does, by a switch. Nobody measured it</td>
+</tr>
+<tr>
+<td>What a door’s fans push</td>
+<td>What the drop of the door at its rated flow is, unless somebody has their curve</td>
+</tr>
+<tr>
+<td>What air handlers do against a pressure</td>
+<td>They move a fixed flow up to a pressure, and share a plenum evenly</td>
+</tr>
+<tr>
+<td>A closed aisle without supply</td>
+<td>No answer. It is marked as out of range when less than half of what the machines move comes from anything but their own racks, and no temperature above 100 C or below -40 C is told. The half is ours</td>
+</tr>
+<tr>
+<td>What stores heat in a hall</td>
+<td>Two bodies of one temperature each: one touches the open room, the other the air that units blow. Fitted in one laboratory, invented for any other hall</td>
+</tr>
+<tr>
+<td>Warm air that rises, moisture</td>
+<td>None. A coil is dry</td>
+</tr>
+<tr>
+<td>Coolers that stand in a row of racks</td>
+<td>None</td>
+</tr>
+<tr>
+<td>How slots of a manifold differ</td>
+<td>They do not</td>
+</tr>
+<tr>
+<td>How coolant travels</td>
+<td>Two mixed halves, there and back. Flow comes and goes at once</td>
+</tr>
+<tr>
+<td>Heat of pumps, a bypass, the resistance of a pump that stands</td>
+<td>None</td>
+</tr>
+<tr>
+<td>How the two sides of an exchanger share its resistance</td>
+<td>Half each, by the flow to the power of 0.7, unless given</td>
+</tr>
+<tr>
+<td>When a device feels what a room, a loop or a feed does</td>
+<td>One step later</td>
+</tr>
+<tr>
+<td>What the far side of a door and of an air handler is</td>
+<td>Water, also if it hangs on a loop of water with glycol</td>
+</tr>
+<tr>
+<td>What cools a loop</td>
+<td>Water of a given flow and temperature, another loop, or chillers with a fixed COP</td>
+</tr>
+<tr>
+<td>What fans, pumps and air handlers do about heat</td>
+<td>Nothing. They keep the speed that they were given</td>
+</tr>
+<tr>
+<td>What a machine does when it is too hot</td>
+<td>Nothing. A limit that is passed is told</td>
+</tr>
+<tr>
+<td>Where the losses of a feed go</td>
+<td>Into no room</td>
+</tr>
+<tr>
+<td>What updraft fills in where a plant says nothing</td>
+<td>One number for each key, by our choice, and <code dir="auto">updraft check</code> lists it</td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/sineferro/updraft/blob/main/docs/stand-ins.md" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3></div></footer><nav aria-label="Footer" data-astro-cid-jo6i4kqk><a href="/pr-preview/pr-19/about/" data-astro-cid-jo6i4kqk>About</a><a href="https://github.com/sineferro" data-astro-cid-jo6i4kqk>GitHub</a></nav><div class="theme" data-astro-cid-jo6i4kqk><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div><p class="copyright" data-astro-cid-jo6i4kqk>© 2026 Nick Cammorato. These docs are part of updraft, licensed under <a rel="license" href="https://github.com/sineferro/updraft/blob/v0.2.0/LICENSE" data-astro-cid-jo6i4kqk>Apache-2.0</a>.</p></div></div></main></div></div></div></div></body></html>
