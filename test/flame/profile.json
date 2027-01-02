@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "kind": "profile",
+  "commit": "0a1b2c3",
+  "tree": {"name": "all", "kind": "all", "seconds": 1, "children": [
+    {"name": "tests", "kind": "run", "seconds": 1, "children": [
+      {"name": "net/wire", "kind": "package", "seconds": 1, "children": [
+        {"name": "testing.tRunner", "kind": "function", "seconds": 1, "children": [
+          {"name": "github.com/o/a/net.(*Conn[go.shape.int]).read", "kind": "function", "seconds": 0.75}
+        ]}
+      ]}
+    ]}
+  ]}
+}

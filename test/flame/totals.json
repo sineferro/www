@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "kind": "timings",
+  "commit": "0a1b2c3",
+  "tree": {"name": "all", "kind": "all", "seconds": 10, "children": [
+    {"name": "ci", "kind": "workflow", "seconds": 10, "children": [
+      {"name": "unit / tests", "kind": "job", "seconds": 10, "elapsed_seconds": 8, "children": [
+        {"name": "(between steps)", "kind": "rest", "seconds": 0.001},
+        {"name": "github.com/o/a/wire", "kind": "package", "seconds": 6, "children": [
+          {"name": "Test<script>\"&'", "kind": "test", "seconds": 5, "children": [{"name": "one", "kind": "subtest", "seconds": 2}]}
+        ]},
+        {"name": "github.com/o/a/slow", "kind": "package", "seconds": 3.999}
+      ]}
+    ]}
+  ]},
+  "packages": [
+    {"import_path": "github.com/o/a/wire", "work_seconds": 6, "elapsed_seconds": 5, "slowest": [{"name": "TestA", "seconds": 3}]},
+    {"import_path": "github.com/o/a/<b>", "work_seconds": 7, "elapsed_seconds": 75, "slowest": [{"name": "Test<i>", "seconds": 4}]}
+  ]
+}
