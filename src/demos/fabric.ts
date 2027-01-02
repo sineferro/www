@@ -1,6 +1,6 @@
 // Lines of what `flightpath report` prints for examples/networks/rails.yaml and swapped.yaml, and for each of them without the cable
 // from leaf 1 to spine 1. Run it anew before you change the version.
-export const ran = { flightpath: 'v0.3.0' };
+export const ran = { flightpath: 'v0.4.0' };
 
 export const switches = {
   swap: { on: 'Swap two cables', off: 'Swap them back' },
