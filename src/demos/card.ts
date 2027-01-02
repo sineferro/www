@@ -3,7 +3,7 @@
 // anew before you change the version.
 import type { Switches } from './switches.ts';
 
-export const ran = { cuckoo: 'v0.5.3' };
+export const ran = { cuckoo: 'v0.5.4' };
 
 export const first = '"up":true,"connected":true';
 
