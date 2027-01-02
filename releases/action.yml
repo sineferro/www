@@ -5,12 +5,12 @@ description: The releases whose docs the site has
 runs:
   using: composite
   steps:
-    - uses: sineferro/libhootl@d5b2922d200bff9712cf5c222aeef22284228a6a # v0.4.0
-    - uses: sineferro/tyto@b034721a8145dfc0ed97ef7d8caaf236067c7f93 # v0.18.0
-    - uses: sineferro/roost@2237465f46976c4ada762073e6e383b7fd817a4f # v0.11.0
-    - uses: sineferro/qemu-build@65eacb93d3f71f89297399c9e2387e63f95aeff5 # 11.2.0-sineferro-6
-    - uses: sineferro/parliament@a39b0e42e7f03d2724497bdbcaebfc21b8aca096 # v0.8.0
-    - uses: sineferro/flightpath@8c9a7166c80d418ba98de32d3e40f06416ab30b3 # v0.3.0
-    - uses: sineferro/updraft@79927e5fe459d1920b1106e6fd8181528edddec4 # v0.2.0
-    - uses: sineferro/owlet@e401ee6e961dc269235d555d3da63cf8a1502841 # v0.3.3
-    - uses: sineferro/cuckoo@35a828748f8c586db5606730f7939ff73b0926de # v0.5.3
+    - uses: sineferro/libhootl@b962e6c65f478ba5c4e9225e5d3adeeeac485d79 # v0.5.0
+    - uses: sineferro/tyto@4e0ec9e1e608355baa22f471c83a4d113cce0221 # v0.19.0
+    - uses: sineferro/roost@916e50c818aa9303743cdb5503bc2fae6f9de3e3 # v0.12.0
+    - uses: sineferro/qemu-build@3068b25016b886dd4add49cf75af468a9fb36f48 # 11.2.0-sineferro-7
+    - uses: sineferro/parliament@bdfd3505d3a9d22d7470f77068bf4969712b3a36 # v0.9.0
+    - uses: sineferro/flightpath@df7629dbc3b0e00cf53cbd7f57a4d8868704eae9 # v0.4.0
+    - uses: sineferro/updraft@b00ee7df517b75d3b53d14573fb734b143e50ed5 # v0.3.0
+    - uses: sineferro/owlet@97b00cc9d6a623c09f01388c65dd3c3aa7ecdd46 # v0.3.4
+    - uses: sineferro/cuckoo@6a9c411ec2f52da70bb121a7a50645e701cf22d0 # v0.5.4
