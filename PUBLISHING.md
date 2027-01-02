@@ -38,6 +38,22 @@ Each works with `make` and as a repository variable in CI.
 
 Without the last two the pages load nothing from elsewhere.
 
+## Flame graphs
+
+The page at `/flamegraphs/` is drawn from artifacts of the projects' CI: `timings` of the run of `ci.yml`, and `profile` of that of
+`profile.yml`, both on `main` or on the tag, for the commit in `releases/action.yml`. GitHub gives an artifact only to a request with a
+token. The workflow uses its own. GitHub's docs say that it is limited to this repository and do not say that it can fetch artifacts of
+others, so look at the page after the first run. If it says that GitHub did not let the build fetch the data, add a repository secret
+`ARTIFACTS_TOKEN`: a fine-grained token with read access to public repositories and nothing else.
+
+What was fetched is kept in `.cache/flame/` and not asked for again until the pin moves. CI keeps that directory in the Actions cache,
+which drops what nobody used for 7 days; the nightly build uses it. It is not committed, and `make clean` removes it. GitHub keeps the
+artifacts themselves for 90 days at most, and some workflows for 14. If both are gone, the page says so. Run `ci` again on the tag
+(`gh workflow run ci.yml -R OWNER/NAME --ref vX.Y.Z`, and the same for `profile.yml`), and the next build of the site has the data.
+
+To see the page here, run `GITHUB_TOKEN=$(gh auth token) make`. A container build keeps what its first step fetched until the pin
+changes; build with `--no-cache` to ask again.
+
 ## The docs of one project alone
 
 `make PROJECT=tyto` builds only the docs of tyto, with the same look, as a site of their own. Its README is the home page, and its

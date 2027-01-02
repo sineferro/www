@@ -15,6 +15,9 @@ CF_ANALYTICS ?=
 # SENTRY_DSN=<dsn> has the built pages report their errors to Sentry.
 SENTRY_DSN  ?=
 export SITE CF_ANALYTICS SENTRY_DSN
+# GITHUB_TOKEN=<token> has the build fetch the data of the flame graphs. A container build gets it as a secret.
+comma := ,
+SECRETS      = $(if $(GITHUB_TOKEN),--secret id=github_token$(comma)env=GITHUB_TOKEN)
 SITEARGS     = --build-arg SITE='$(SITE)' --build-arg CF_ANALYTICS='$(CF_ANALYTICS)' --build-arg SENTRY_DSN='$(SENTRY_DSN)'
 # On Linux the servers share the host's network and listen on loopback, because firewalld can refuse rootless nerdctl a
 # bridge. Elsewhere containers run in a VM, so the port is published instead.
@@ -68,15 +71,15 @@ clean: ## remove what the targets here write, but for node_modules
 
 .PHONY: docker-dev docker-build docker-serve docker-stop
 docker-dev: ## dev, in a container
-	$(ENGINE) build --target dev -t $(IMAGE):dev .
+	$(ENGINE) build $(SECRETS) --target dev -t $(IMAGE):dev .
 	$(RUN) --name sineferro-dev $(EDITOR_ENV) $(MOUNTS) $(IMAGE):dev $(SERVER)
 
 docker-build: ## everything CI runs, in a container; the site goes into dist/
 	rm -rf dist
-	$(ENGINE) build --target dist $(SITEARGS) --output type=local,dest=dist .
+	$(ENGINE) build $(SECRETS) --target dist $(SITEARGS) --output type=local,dest=dist .
 
 docker-serve: ## preview, in a container
-	$(ENGINE) build --target serve $(SITEARGS) -t $(IMAGE):serve .
+	$(ENGINE) build $(SECRETS) --target serve $(SITEARGS) -t $(IMAGE):serve .
 	$(RUN) --name sineferro-serve $(IMAGE):serve $(SERVER)
 
 docker-stop: ## stop the servers that docker-dev and docker-serve started

@@ -8,7 +8,8 @@ COPY lib ./lib
 COPY projects ./projects
 COPY releases ./releases
 COPY scripts ./scripts
-RUN npm run sync
+# The token for the flame graphs is a build secret, so that it is in no layer. Without one they say so.
+RUN --mount=type=secret,id=github_token GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null)" npm run sync
 
 FROM deps AS dev
 COPY . .
@@ -19,7 +20,8 @@ ARG SITE
 ARG CF_ANALYTICS
 ARG SENTRY_DSN
 COPY . .
-RUN npm test && npm run check && npm run build
+RUN npm test && npm run check
+RUN --mount=type=secret,id=github_token GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null)" npm run build
 
 FROM scratch AS dist
 COPY --from=build /site/dist /

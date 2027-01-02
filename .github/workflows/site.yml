@@ -18,6 +18,9 @@ jobs:
   build:
     if: github.event.action != 'closed'
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      actions: read # for the artifacts that the flame graphs are drawn from
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,6 +31,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # What was fetched for the flame graphs outlives GitHub's artifacts here.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/flame*
+          key: flame
+          restore-keys: flame-
+      # Only this step has the token. The builds after it use what it left.
+      - run: npm run sync
+        env:
+          # github.token reads public data. A secret ARTIFACTS_TOKEN stands in if GitHub refuses it for another repository.
+          GITHUB_TOKEN: ${{ secrets.ARTIFACTS_TOKEN || github.token }}
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/flame*
+          key: flame-${{ hashFiles('.cache/flame/**', '.cache/flame.json') }}
       - run: npm run check
       - run: npm run build
         env:

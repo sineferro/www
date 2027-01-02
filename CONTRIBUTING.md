@@ -80,7 +80,7 @@ the piece is out, as links to it would break.
 | `docs/` | the pages of the site itself |
 | `copy/` | the words of the home page, and of the layers on the About page |
 | `projects/` | a file for each project: its docs, API and sidebar. [How to add one or take a release](projects/README.md) |
-| `releases/` | the release of each project whose docs the site has |
+| `releases/` | the release of each project whose docs the site has. The build also draws from its files and CI data |
 | `src/` | the look and the components |
 | `lib/`, `scripts/`, `test/` | what turns a project's docs into pages, the editor, the build commands, and the tests |
 | `src/content/docs/` | all pages as the build reads them. Every build rewrites it, so edit nothing there |
