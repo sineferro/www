@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { crc32, deflateRawSync } from 'node:zlib';
-import { limits, timedOf, unzip } from '../lib/artifacts.mjs';
+import { limits, timedOf, unzip, parsed } from '../lib/artifacts.mjs';
 
 const read = (name) => readFile(new URL(`flame/${name}`, import.meta.url), 'utf8');
 const [totals, profile] = await Promise.all([read('totals.json'), read('profile.json')]);
@@ -214,4 +214,10 @@ test('a zip gives a file of it, stored or deflated, up to a size', () => {
     assert.equal(unzip(zip, 'b.txt', 6).toString(), 'second');
     assert.throws(() => unzip(zip, 'b.txt', 5), { state: 'large' });
   }
+});
+
+test('a CPU profile of half a million calls is taken', () => {
+  const children = Array.from({ length: 500_000 }, () => ({ name: 'f', kind: 'function', seconds: 0 }));
+  const text = JSON.stringify({ kind: 'profile', version: 1, tree: { name: 'tests', kind: 'run', seconds: 1, children } });
+  assert.equal(parsed(text, 'profile').tree.children.length, children.length);
 });
